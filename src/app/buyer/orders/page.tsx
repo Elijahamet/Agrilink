@@ -55,7 +55,7 @@ export default function BuyerOrdersPage() {
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.4px] text-[#1a1c19]">
+          <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
             My orders
           </h1>
           <p className="mt-1 text-[14px] leading-[20px] text-[#3f493f]">
@@ -105,7 +105,7 @@ export default function BuyerOrdersPage() {
       </div>
 
       {/* Buyer Orders List */}
-      <section className="mt-6 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white px-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+      <section className="mt-6 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white px-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-6">
         {filtered.length === 0 ? (
           <p className="py-10 text-center text-[14px] text-[#3f493f]">
             No orders match your filter.
@@ -147,7 +147,7 @@ export default function BuyerOrdersPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-4 sm:justify-end">
+              <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
                 <span className="font-mono-num text-[15px] font-semibold text-[#1a1c19]">
                   GH₵ {order.amountGhs.toLocaleString()}
                 </span>
