@@ -1,0 +1,179 @@
+"use client";
+
+import React, { useState } from "react";
+import { Search } from "lucide-react";
+import { PortalShell } from "@/components/PortalShell";
+import { useAgrilink } from "@/components/AgrilinkStore";
+import { FarmerOrderItem } from "@/data/agrilink";
+
+type OrderFilter = "All" | FarmerOrderItem["status"];
+
+export default function FarmerOrdersPage() {
+  const { farmerOrders, updateFarmerOrderStatus } = useAgrilink();
+  const [filter, setFilter] = useState<OrderFilter>("All");
+  const [search, setSearch] = useState("");
+
+  const counts = {
+    All: farmerOrders.length,
+    Pending: farmerOrders.filter((o) => o.status === "Pending").length,
+    Confirmed: farmerOrders.filter((o) => o.status === "Confirmed").length,
+    Completed: farmerOrders.filter((o) => o.status === "Completed").length,
+  };
+
+  const filtered = farmerOrders.filter((order) => {
+    const matchesStatus = filter === "All" || order.status === filter;
+    const q = search.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      order.buyerName.toLowerCase().includes(q) ||
+      order.produce.toLowerCase().includes(q) ||
+      order.hub.toLowerCase().includes(q);
+    return matchesStatus && matchesSearch;
+  });
+
+  return (
+    <PortalShell role="farmer">
+      {/* Header Row */}
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.4px] text-[#1a1c19]">
+            My Orders
+          </h1>
+          <p className="mt-1 text-[14px] leading-[20px] text-[#3f493f]">
+            Confirm incoming requests, prepare crates for pickup, and track
+            completed dispatches.
+          </p>
+        </div>
+
+        <label className="relative w-full sm:w-[270px]">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6f7a6e]" />
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search buyer or produce..."
+            className="w-full rounded-full border border-[#becabc] bg-white py-2.5 pl-10 pr-4 text-[13px] text-[#1a1c19] placeholder:text-[#6f7a6e] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+          />
+        </label>
+      </div>
+
+      {/* Status Filter Pills */}
+      <div
+        role="group"
+        aria-label="Filter orders by status"
+        className="mt-6 flex flex-wrap gap-2"
+      >
+        {(["All", "Pending", "Confirmed", "Completed"] as OrderFilter[]).map(
+          (status) => {
+            const active = filter === status;
+            return (
+              <button
+                key={status}
+                type="button"
+                onClick={() => setFilter(status)}
+                className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors ${
+                  active
+                    ? "bg-[#00652c] text-white"
+                    : "border border-[#becabc] bg-white text-[#1a1c19] hover:bg-[#f4f4ef]"
+                }`}
+              >
+                {status} ({counts[status]})
+              </button>
+            );
+          }
+        )}
+      </div>
+
+      {/* Orders List Card */}
+      <section className="mt-6 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white px-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+        {filtered.length === 0 ? (
+          <p className="py-10 text-center text-[14px] text-[#3f493f]">
+            No orders match your current filter.
+          </p>
+        ) : (
+          filtered.map((order) => (
+            <article
+              key={order.id}
+              className="flex flex-col justify-between gap-4 py-5 sm:flex-row sm:items-center"
+            >
+              <div className="flex items-center gap-4">
+                <img
+                  src={order.image}
+                  alt={order.produce}
+                  className="size-12 shrink-0 rounded-[10px] object-cover"
+                />
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-[15px] font-semibold text-[#1a1c19]">
+                      {order.buyerName}
+                    </h2>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        order.status === "Confirmed"
+                          ? "bg-[#c4edc6] text-[#496d4d]"
+                          : "bg-[#f4f4ef] text-[#3f493f]"
+                      }`}
+                    >
+                      {order.status}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[13px] text-[#3f493f]">
+                    {order.quantityLabel} {order.produce} • {order.scheduleLabel}{" "}
+                    • {order.hub}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 sm:justify-end">
+                <span className="font-mono-num text-[15px] font-semibold text-[#1a1c19]">
+                  GH₵ {order.amountGhs.toLocaleString()}
+                </span>
+
+                {order.status === "Pending" && (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateFarmerOrderStatus(order.id, "Completed")
+                      }
+                      className="rounded-full border border-[#becabc] bg-white px-4 py-1.5 text-[12px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
+                    >
+                      Decline
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateFarmerOrderStatus(order.id, "Confirmed")
+                      }
+                      className="rounded-full bg-[#00652c] px-4 py-1.5 text-[12px] font-semibold text-white hover:bg-[#005223]"
+                    >
+                      Confirm
+                    </button>
+                  </div>
+                )}
+
+                {order.status === "Confirmed" && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateFarmerOrderStatus(order.id, "Completed")
+                    }
+                    className="rounded-full border border-[#becabc] bg-white px-4 py-1.5 text-[12px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
+                  >
+                    Mark Dispatched
+                  </button>
+                )}
+
+                {order.status === "Completed" && (
+                  <span className="text-[12px] font-semibold text-[#00652c]">
+                    {order.paidNote || "Paid via MoMo"}
+                  </span>
+                )}
+              </div>
+            </article>
+          ))
+        )}
+      </section>
+    </PortalShell>
+  );
+}
