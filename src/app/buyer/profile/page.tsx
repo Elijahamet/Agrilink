@@ -39,12 +39,12 @@ export default function BuyerProfilePage() {
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
-            Buyer profile
+          <h1 className="font-display text-[26px] font-extrabold leading-tight tracking-[-0.03em] text-[#1a1c19] min-[380px]:text-[30px] sm:text-[38px]">
+            Settings
           </h1>
-          <p className="mt-1 text-[14px] leading-[20px] text-[#3f493f]">
-            Manage your business identity, preferred pickup hubs, and Mobile
-            Money escrow details.
+          <p className="mt-1 text-[14px] text-[#3f493f]">
+            Manage your business identity, pickup hubs, Mobile Money escrow
+            wallet, and alerts.
           </p>
         </div>
 
@@ -54,30 +54,30 @@ export default function BuyerProfilePage() {
           className="inline-flex items-center justify-center gap-2 rounded-full bg-[#00652c] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#005223]"
         >
           <Check className="h-4 w-4" />
-          <span>Save Changes</span>
+          <span>Save changes</span>
         </button>
       </div>
 
       {savedBanner && (
-        <div className="mt-4 rounded-[12px] border border-[#00652c]/30 bg-[#c4edc6] px-4 py-2.5 text-[13px] font-semibold text-[#1a1c19]">
-          Buyer profile changes saved.
+        <div className="animate-ag-card-pop mt-4 rounded-[16px] bg-[#c4edc6] px-4 py-3 text-[13px] font-semibold text-[#1a1c19]">
+          Buyer settings saved successfully.
         </div>
       )}
 
       {/* Buyer Identity Summary */}
-      <section className="mt-6 flex flex-col justify-between gap-6 rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:flex-row sm:items-center sm:p-6">
+      <section className="mt-6 flex flex-col justify-between gap-6 rounded-[24px] bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:p-6">
         <div className="flex items-center gap-4">
           <img
             src="/images/market-stall.png"
             alt={draft.businessName}
-            className="size-16 shrink-0 rounded-[14px] object-cover sm:size-20"
+            className="size-16 shrink-0 rounded-[18px] object-cover sm:size-20"
           />
           <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="font-display text-[20px] font-semibold text-[#1a1c19]">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="font-display text-[20px] font-bold text-[#1a1c19]">
                 {draft.businessName}
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#c4edc6] px-2.5 py-0.5 text-[11px] font-semibold text-[#496d4d]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#c4edc6] px-2.5 py-0.5 text-[11px] font-semibold text-[#00652c]">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Verified Buyer
               </span>
@@ -90,13 +90,13 @@ export default function BuyerProfilePage() {
 
         <div className="flex flex-wrap items-center gap-6 sm:gap-8">
           <div>
-            <p className="font-mono-num text-[20px] font-semibold text-[#1a1c19]">
+            <p className="font-mono-num text-[22px] font-bold text-[#1a1c19]">
               18
             </p>
             <p className="text-[12px] text-[#3f493f]">Orders completed</p>
           </div>
           <div>
-            <p className="font-mono-num text-[20px] font-semibold text-[#00652c]">
+            <p className="font-mono-num text-[22px] font-bold text-[#00652c]">
               6
             </p>
             <p className="text-[12px] text-[#3f493f]">Saved farms</p>
@@ -104,11 +104,10 @@ export default function BuyerProfilePage() {
         </div>
       </section>
 
-      {/* Two-Column Settings Grid */}
-      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        {/* Left: Business & contact details */}
-        <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6 lg:col-span-7">
-          <h2 className="font-display text-[17px] font-semibold text-[#1a1c19]">
+      {/* Stacked Settings Cards */}
+      <div className="mt-6 space-y-6">
+        <section className="rounded-[24px] bg-white p-5 shadow-xs sm:p-7">
+          <h2 className="font-display text-[19px] font-bold text-[#1a1c19]">
             Business &amp; contact details
           </h2>
 
@@ -124,7 +123,7 @@ export default function BuyerProfilePage() {
                   setDraft({ ...draft, businessName: e.target.value });
                   setSavedBanner(false);
                 }}
-                className="rounded-[12px] border border-[#becabc] px-3.5 py-2.5 text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+                className="rounded-[14px] border border-[#1a1c19] px-3.5 py-2.5 text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
               />
             </label>
 
@@ -139,7 +138,7 @@ export default function BuyerProfilePage() {
                   setDraft({ ...draft, buyerName: e.target.value });
                   setSavedBanner(false);
                 }}
-                className="rounded-[12px] border border-[#becabc] px-3.5 py-2.5 text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+                className="rounded-[14px] border border-[#1a1c19] px-3.5 py-2.5 text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
               />
             </label>
 
@@ -154,7 +153,7 @@ export default function BuyerProfilePage() {
                   setDraft({ ...draft, phone: e.target.value });
                   setSavedBanner(false);
                 }}
-                className="rounded-[12px] border border-[#becabc] px-3.5 py-2.5 font-mono-num text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+                className="rounded-[14px] border border-[#1a1c19] px-3.5 py-2.5 font-mono-num text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
               />
             </label>
 
@@ -168,7 +167,7 @@ export default function BuyerProfilePage() {
                   setDraft({ ...draft, marketZone: e.target.value });
                   setSavedBanner(false);
                 }}
-                className="rounded-[12px] border border-[#becabc] bg-white px-3.5 py-2.5 text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+                className="rounded-[14px] border border-[#1a1c19] bg-white px-3.5 py-2.5 text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
               >
                 <option>Accra Central (Makola)</option>
                 <option>Kumasi Central Market</option>
@@ -189,11 +188,11 @@ export default function BuyerProfilePage() {
                 setDraft({ ...draft, preferredHub: e.target.value });
                 setSavedBanner(false);
               }}
-              className="rounded-[12px] border border-[#becabc] px-3.5 py-2.5 text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+              className="rounded-[14px] border border-[#1a1c19] px-3.5 py-2.5 text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
             />
           </label>
 
-          <div className="mt-5 border-t border-[#becabc] pt-4">
+          <div className="mt-5 pt-2">
             <p className="mb-2.5 text-[12px] font-semibold text-[#1a1c19]">
               Produce regularly sourced
             </p>
@@ -205,10 +204,10 @@ export default function BuyerProfilePage() {
                     key={item}
                     type="button"
                     onClick={() => toggleProduce(item)}
-                    className={`rounded-full px-3.5 py-1 text-[12px] font-semibold transition-colors ${
+                    className={`rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
                       active
-                        ? "bg-[#c4edc6] text-[#1a1c19]"
-                        : "border border-[#becabc] bg-white text-[#3f493f]"
+                        ? "bg-[#00652c] text-white"
+                        : "bg-[#f4f4ef] text-[#3f493f] hover:bg-[#e4f5ea]"
                     }`}
                   >
                     {item}
@@ -219,39 +218,42 @@ export default function BuyerProfilePage() {
           </div>
         </section>
 
-        {/* Right: Payment Wallet & Alerts */}
-        <div className="flex flex-col gap-6 lg:col-span-5">
-          <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
+        {/* Wallet & Alerts */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <section className="rounded-[24px] bg-white p-5 shadow-xs sm:p-7">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-[17px] font-semibold text-[#1a1c19]">
+              <h2 className="font-display text-[19px] font-bold text-[#1a1c19]">
                 Payment wallet
               </h2>
-              <span className="rounded-full bg-[#c4edc6] px-2.5 py-0.5 text-[11px] font-semibold text-[#496d4d]">
-                Active
+              <span className="rounded-full bg-[#c4edc6] px-3 py-0.5 text-[11px] font-semibold text-[#00652c]">
+                MoMo Active
               </span>
             </div>
 
-            <div className="mt-4 rounded-[12px] bg-[#f4f4ef] p-4">
-              <p className="text-[13px] font-semibold text-[#1a1c19]">
+            <div className="mt-4 rounded-[18px] bg-[#00652c] p-5 text-white">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#c4edc6]">
                 MTN Mobile Money
               </p>
-              <p className="mt-1 font-mono-num text-[14px] text-[#3f493f]">
-                {draft.momoNumber} • {draft.businessName}
+              <p className="mt-1.5 font-mono-num text-[20px] font-semibold text-white">
+                {draft.momoNumber}
+              </p>
+              <p className="mt-0.5 text-[13px] text-[#d3ffd5]">
+                {draft.businessName}
               </p>
             </div>
 
-            <p className="mt-3 text-[12px] leading-[18px] text-[#3f493f]">
+            <p className="mt-4 text-[12px] leading-[18px] text-[#3f493f]">
               Escrow releases to the farmer only after you confirm your handover
               PIN at the hub.
             </p>
           </section>
 
-          <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
-            <h2 className="font-display text-[17px] font-semibold text-[#1a1c19]">
-              Alerts &amp; notifications
+          <section className="rounded-[24px] bg-white p-5 shadow-xs sm:p-7">
+            <h2 className="font-display text-[19px] font-bold text-[#1a1c19]">
+              Notifications
             </h2>
 
-            <div className="mt-3 divide-y divide-[#becabc]">
+            <div className="mt-3 divide-y divide-[#f4f4ef]">
               {[
                 {
                   key: "orderAlerts" as const,
@@ -273,10 +275,10 @@ export default function BuyerProfilePage() {
                 return (
                   <label
                     key={item.key}
-                    className="flex cursor-pointer items-center justify-between gap-3 py-3"
+                    className="flex cursor-pointer items-center justify-between gap-3 py-3.5"
                   >
                     <div>
-                      <p className="text-[13px] font-semibold text-[#1a1c19]">
+                      <p className="text-[14px] font-semibold text-[#1a1c19]">
                         {item.title}
                       </p>
                       <p className="text-[12px] text-[#3f493f]">{item.desc}</p>
@@ -289,13 +291,15 @@ export default function BuyerProfilePage() {
                         setDraft({ ...draft, [item.key]: !enabled });
                         setSavedBanner(false);
                       }}
-                      className={`flex size-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                        enabled
-                          ? "border-[#00652c] bg-[#00652c] text-white"
-                          : "border-[#becabc] bg-white text-transparent"
+                      className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors ${
+                        enabled ? "bg-[#00652c]" : "bg-[#d8dfd6]"
                       }`}
                     >
-                      <Check className="h-3.5 w-3.5" />
+                      <span
+                        className={`size-5 rounded-full bg-white shadow-xs transition-transform ${
+                          enabled ? "translate-x-5" : "translate-x-0"
+                        }`}
+                      />
                     </button>
                   </label>
                 );
