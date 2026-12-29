@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --ag-primary: #00652c;
+  --ag-primary-hover: #005223;
+  --ag-mint-wash: #e4f5ea;
+  --ag-mint-sidebar: #b2e7d2;
+  --ag-mint-badge: #c4edc6;
+  --ag-mint-badge-text: #496d4d;
+  --ag-mint-soft-text: #d3ffd5;
+  --ag-surface: #ffffff;
+  --ag-surface-warm: #f4f4ef;
+  --ag-ink: #1a1c19;
+  --ag-ink-muted: #3f493f;
+  --ag-ink-subtle: #6f7a6e;
+  --ag-border: #becabc;
+  --ag-terracotta: #c5430f;
+  --ag-terracotta-dark: #9f3000;
+  --ag-terracotta-tint: #fff1ed;
+}
+
+@theme inline {
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-red-hat-mono), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ag-surface);
+  color: var(--ag-ink);
+  font-family: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: var(--font-red-hat-mono), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+}
