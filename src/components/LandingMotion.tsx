@@ -2,36 +2,87 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-interface RevealOnScrollProps {
-  children: React.ReactNode;
-  delayMs?: number;
-  className?: string;
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+interface RevealOnScrollProps {
+  children: React.ReactNode;
+  variant?: "fade-up" | "sprout" | "slide-left";
+  delayMs?: number;
+  className?: string;
+  onReveal?: () => void;
+}
+
+/**
+ * Progressively animates elements when entering the viewport while keeping
+ * initial SSR/no-JS HTML completely visible (opacity: 1).
+ */
 export function RevealOnScroll({
   children,
+  variant = "fade-up",
   delayMs = 0,
   className = "",
+  onReveal,
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const onRevealRef = useRef(onReveal);
+
+  useEffect(() => {
+    onRevealRef.current = onReveal;
+  }, [onReveal]);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    if (typeof IntersectionObserver === "undefined") {
-      const rafId = requestAnimationFrame(() => setVisible(true));
-      return () => cancelAnimationFrame(rafId);
+    if (
+      prefersReducedMotion() ||
+      typeof IntersectionObserver === "undefined" ||
+      typeof el.animate !== "function"
+    ) {
+      onRevealRef.current?.();
+      return;
     }
+
+    const rect = el.getBoundingClientRect();
+    const isInitiallyBelowFold = rect.top > window.innerHeight * 0.94;
+    if (isInitiallyBelowFold) {
+      el.style.opacity = "0";
+    }
+
+    const fromTransform =
+      variant === "sprout"
+        ? "translateY(22px) scale(0.96)"
+        : variant === "slide-left"
+        ? "translateX(20px)"
+        : "translateY(16px)";
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+
+          const anim = el.animate(
+            [
+              { opacity: 0, transform: fromTransform },
+              { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+            ],
+            {
+              duration: variant === "sprout" ? 560 : 520,
+              delay: delayMs,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "both",
+            }
+          );
+
+          anim.onfinish = () => {
+            el.style.opacity = "";
+            anim.cancel();
+          };
+          onRevealRef.current?.();
         }
       },
       { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
@@ -39,15 +90,13 @@ export function RevealOnScroll({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [variant, delayMs]);
 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-out will-change-transform ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
-      } ${className}`}
+      style={variant === "sprout" ? { transformOrigin: "bottom center" } : undefined}
+      className={className}
     >
       {children}
     </div>
@@ -60,117 +109,66 @@ interface CountUpMetricProps {
   durationMs?: number;
 }
 
+/**
+ * Renders the real target value in SSR/no-JS HTML, then counts up smoothly
+ * once scrolled into view.
+ */
 export function CountUpMetric({
   target,
   suffix = "",
-  durationMs = 900,
+  durationMs = 950,
 }: CountUpMetricProps) {
-  const [value, setValue] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const [display, setDisplay] = useState(target);
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    let rafId = 0;
-    const start = performance.now();
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    if (typeof IntersectionObserver === "undefined") return;
 
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / durationMs);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(eased * target));
-      if (progress < 1) {
-        rafId = requestAnimationFrame(tick);
-      }
+    let rafId = 0;
+
+    const runCount = () => {
+      if (hasAnimatedRef.current) return;
+      hasAnimatedRef.current = true;
+      const start = performance.now();
+
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - start) / durationMs);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setDisplay(Math.round(eased * target));
+        if (progress < 1) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            observer.unobserve(entry.target);
+            runCount();
+          }
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [target, durationMs]);
 
   return (
-    <>
-      {value}
+    <span ref={ref} className="tabular-nums">
+      {display}
       {suffix}
-    </>
-  );
-}
-
-const TICKER_ITEMS = [
-  {
-    tag: "Live Harvest • Aburi Hub",
-    title: "Roma Tomatoes — 45 crates ready",
-    meta: "GHS 65.00 / 25 kg • Pickup 14:00 – 17:00",
-    alert: false,
-  },
-  {
-    tag: "Weather Watch • Ashanti Belt",
-    title: "Showers expected at Kumasi 16:00",
-    meta: "Complete open-crate loading before 14:30",
-    alert: true,
-  },
-  {
-    tag: "Verified Dispatch • Techiman",
-    title: "Apem Plantains & Yam • 4.8 ★",
-    meta: "GHS 110.00 / 50 kg • Abena Osei Co-op",
-    alert: false,
-  },
-];
-
-export function LiveHarvestPreviewCard() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % TICKER_ITEMS.length);
-    }, 4200);
-    return () => clearInterval(timer);
-  }, []);
-
-  const current = TICKER_ITEMS[index];
-
-  return (
-    <div className="animate-ag-float absolute bottom-4 left-4 right-4 z-10 rounded-[14px] border border-white/70 bg-white/92 p-3.5 shadow-lg backdrop-blur-md sm:right-auto sm:max-w-[360px]">
-      <div className="flex items-center justify-between gap-3">
-        <span
-          className={`inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.2px] ${
-            current.alert ? "text-[#9f3000]" : "text-[#00652c]"
-          }`}
-        >
-          <span className="relative flex size-2">
-            <span
-              className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${
-                current.alert ? "bg-[#c5430f]" : "bg-[#00652c]"
-              }`}
-            />
-            <span
-              className={`relative inline-flex size-2 rounded-full ${
-                current.alert ? "bg-[#c5430f]" : "bg-[#00652c]"
-              }`}
-            />
-          </span>
-          {current.tag}
-        </span>
-
-        <div className="flex items-center gap-1">
-          {TICKER_ITEMS.map((item, idx) => (
-            <button
-              key={item.tag}
-              type="button"
-              onClick={() => setIndex(idx)}
-              aria-label={`Show live update ${idx + 1}`}
-              className={`h-1.5 rounded-full transition-all ${
-                idx === index ? "w-4 bg-[#00652c]" : "w-1.5 bg-[#becabc]"
-              }`}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div key={current.tag} className="animate-ag-card-pop mt-1.5">
-        <p className="font-display text-[15px] font-semibold leading-tight text-[#1a1c19]">
-          {current.title}
-        </p>
-        <p className="mt-0.5 font-mono-num text-[11.5px] text-[#3f493f]">
-          {current.meta}
-        </p>
-      </div>
-    </div>
+    </span>
   );
 }
