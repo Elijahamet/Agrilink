@@ -72,7 +72,7 @@ export default function FarmerPickupsPage() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.4px] text-[#1a1c19]">
+            <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
               Pickup &amp; handover
             </h1>
             <span className="rounded-full bg-white px-3 py-1 font-mono-num text-[12px] font-medium text-[#3f493f]">
@@ -101,7 +101,7 @@ export default function FarmerPickupsPage() {
         <div className="flex flex-col gap-6 lg:col-span-8">
           {/* Next Arriving Driver Card */}
           {activeDriver && (
-            <section className="rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+            <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#00652c]">
                   <span className="size-2 rounded-full bg-[#00652c]" />
@@ -143,21 +143,21 @@ export default function FarmerPickupsPage() {
                   </div>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:shrink-0">
                   <button
                     type="button"
                     onClick={() => {
                       setPinInput(activeDriver.pin);
                       setPinFeedback(null);
                     }}
-                    className="rounded-full border border-[#becabc] bg-white px-4 py-2 text-[13px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
+                    className="flex-1 rounded-full border border-[#becabc] bg-white px-4 py-2 text-center text-[13px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef] sm:flex-none"
                   >
                     Verify PIN
                   </button>
                   <button
                     type="button"
                     onClick={() => markPickupHandedOver(activeDriver.id)}
-                    className="rounded-full bg-[#00652c] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#005223]"
+                    className="flex-1 rounded-full bg-[#00652c] px-4 py-2 text-center text-[13px] font-semibold text-white hover:bg-[#005223] sm:flex-none"
                   >
                     Hand Over
                   </button>
@@ -199,7 +199,7 @@ export default function FarmerPickupsPage() {
               </div>
             </div>
 
-            <div className="mt-4 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white px-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+            <div className="mt-4 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white px-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-6">
               {filtered.map((pickup) => (
                 <article
                   key={pickup.id}
@@ -268,7 +268,7 @@ export default function FarmerPickupsPage() {
 
         {/* Right 4 Cols: Handover PIN + Collection Points */}
         <aside className="flex flex-col gap-6 lg:col-span-4">
-          <section className="rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+          <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
             <div className="flex items-center gap-3">
               <div className="flex size-9 items-center justify-center rounded-[10px] bg-[#c4edc6] text-[#00652c]">
                 <KeyRound className="h-4 w-4" />
@@ -316,7 +316,7 @@ export default function FarmerPickupsPage() {
             )}
           </section>
 
-          <section className="rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+          <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
             <h2 className="font-display text-[17px] font-semibold text-[#1a1c19]">
               Collection points
             </h2>
@@ -344,7 +344,7 @@ export default function FarmerPickupsPage() {
                   <button
                     type="button"
                     onClick={() => toggleFarmerHub(hub.id)}
-                    className="rounded-full border border-[#becabc] bg-white px-3.5 py-1 text-[12px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
+                    className="shrink-0 rounded-full border border-[#becabc] bg-white px-3.5 py-1 text-[12px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
                   >
                     {hub.status === "Open" ? "Pause" : "Open"}
                   </button>
@@ -357,7 +357,7 @@ export default function FarmerPickupsPage() {
 
       {windowModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-[420px] rounded-[20px] border border-[#becabc] bg-white p-6 shadow-xl">
+          <div className="max-h-[90dvh] w-full max-w-[420px] overflow-y-auto rounded-[20px] border border-[#becabc] bg-white p-5 shadow-xl sm:p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-[20px] font-semibold text-[#1a1c19]">
                 Add Pickup Window
