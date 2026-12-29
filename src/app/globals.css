@@ -3,6 +3,8 @@
 :root {
   --ag-primary: #00652c;
   --ag-primary-hover: #005223;
+  --ag-forest-deep: #00652c;
+  --ag-forest-elevated: #005223;
   --ag-mint-wash: #e4f5ea;
   --ag-mint-sidebar: #b2e7d2;
   --ag-mint-badge: #c4edc6;
@@ -30,7 +32,7 @@ html {
 }
 
 body {
-  background-color: var(--ag-surface);
+  background-color: var(--ag-surface-warm);
   color: var(--ag-ink);
   font-family: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
@@ -60,7 +62,7 @@ body {
   }
 }
 
-/* 2. Hero line-by-line rise + vine + leaf clip reveal + gentle zoom */
+/* 2. Hero line-by-line rise + badge float + layered pass drift */
 @keyframes ag-line-rise {
   from {
     opacity: 0;
@@ -83,55 +85,56 @@ body {
   }
 }
 
-@keyframes ag-vine-draw {
-  from {
-    stroke-dashoffset: 340;
+@keyframes ag-badge-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
-  to {
-    stroke-dashoffset: 0;
+  50% {
+    transform: translate3d(0, -4px, 0);
   }
 }
 
-@keyframes ag-bud-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0);
+@keyframes ag-badge-icon {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
   }
-  70% {
-    opacity: 1;
-    transform: scale(1.2);
+  50% {
+    transform: rotate(8deg) scale(1.06);
+  }
+}
+
+@keyframes ag-hero-float-card {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* 3. Dual-row harvest marquee */
+@keyframes ag-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    opacity: 1;
-    transform: scale(1);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-@keyframes ag-leaf-reveal {
+@keyframes ag-marquee-right {
   0% {
-    opacity: 0.25;
-    clip-path: inset(18% 22% 18% 22% round 88% 8% 88% 8%);
-  }
-  55% {
-    opacity: 1;
-    clip-path: inset(5% 6% 5% 6% round 38% 12% 38% 12%);
+    transform: translate3d(-50%, 0, 0);
   }
   100% {
-    opacity: 1;
-    clip-path: inset(0% 0% 0% 0% round 19px 19px 19px 19px);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes ag-hero-zoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.055);
-  }
-}
-
-/* 4. Listings sprout & order modal success tick */
+/* 4. Card sprout & order modal success tick */
 @keyframes ag-card-pop {
   from {
     opacity: 0;
@@ -250,7 +253,7 @@ body {
   }
 }
 
-/* 8. Newsletter soft floating leaves */
+/* 8. Soft floating leaves */
 @keyframes ag-leaf-drift {
   0%,
   100% {
@@ -274,18 +277,29 @@ body {
   animation: ag-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-ag-vine-draw {
-  stroke-dasharray: 340;
-  animation: ag-vine-draw 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+.animate-ag-badge-float {
+  animation: ag-badge-float 5.2s ease-in-out 0.7s infinite;
 }
 
-.animate-ag-bud-pop {
-  transform-origin: center;
-  animation: ag-bud-pop 0.42s ease-out 1.05s both;
+.animate-ag-badge-icon {
+  animation: ag-badge-icon 5.2s ease-in-out 0.7s infinite;
 }
 
-.animate-ag-leaf-reveal {
-  animation: ag-leaf-reveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+.animate-ag-hero-card {
+  animation: ag-hero-float-card 6.5s ease-in-out infinite;
+}
+
+.animate-ag-marquee-left {
+  animation: ag-marquee-left 36s linear infinite;
+}
+
+.animate-ag-marquee-right {
+  animation: ag-marquee-right 40s linear infinite;
+}
+
+.ag-marquee-track:hover .animate-ag-marquee-left,
+.ag-marquee-track:hover .animate-ag-marquee-right {
+  animation-play-state: paused;
 }
 
 .animate-ag-card-pop {
@@ -319,21 +333,6 @@ body {
   animation: ag-icon-bell 0.7s ease-in-out both;
 }
 
-.group:hover .group-hover-shield {
-  animation: ag-icon-shield 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.group:hover .group-hover-lock {
-  animation: ag-icon-lock 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.group:hover .group-hover-gauge {
-  transform-origin: 50% 65%;
-  animation: ag-icon-gauge 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.group:hover .group-hover-bell {
-  transform-origin: top center;
-  animation: ag-icon-bell 0.7s ease-in-out;
-}
-
 .animate-ag-raindrop {
   animation: ag-raindrop 1.2s ease-in infinite;
 }
@@ -343,17 +342,8 @@ body {
 }
 
 @media (min-width: 768px) {
-  .animate-ag-hero-zoom-desktop {
-    animation: ag-hero-zoom 18s ease-out 0.9s forwards;
-  }
   .animate-ag-sun-spin-desktop {
     animation: ag-sun-spin 24s linear infinite;
-  }
-}
-
-@media (max-width: 767px) {
-  .animate-ag-leaf-reveal {
-    animation: ag-fade-up 0.55s ease-out both;
   }
 }
 
@@ -364,10 +354,11 @@ body {
   .animate-ag-leaf-unfurl,
   .animate-ag-line-rise,
   .animate-ag-fade-up,
-  .animate-ag-vine-draw,
-  .animate-ag-bud-pop,
-  .animate-ag-leaf-reveal,
-  .animate-ag-hero-zoom-desktop,
+  .animate-ag-badge-float,
+  .animate-ag-badge-icon,
+  .animate-ag-hero-card,
+  .animate-ag-marquee-left,
+  .animate-ag-marquee-right,
   .animate-ag-card-pop,
   .animate-ag-tick-draw,
   .animate-ag-step-pop,
