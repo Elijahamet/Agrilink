@@ -127,24 +127,24 @@ function SignupFlowContent({
     <div className="flex min-h-screen flex-col bg-white text-[#1a1c19]">
       {/* Minimal Onboarding Header */}
       <header className="border-b border-[#becabc] bg-white">
-        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-[10px] bg-[#00652c]">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:h-[72px] sm:px-6">
+          <Link href="/" className="flex shrink-0 items-center gap-2">
+            <div className="flex size-8 items-center justify-center rounded-[10px] bg-[#00652c] sm:size-9">
               <img
                 src="/assets/figma/99c2f18bc8660db2.svg"
                 alt="Agrilink"
                 width={20}
                 height={20}
-                className="h-5 w-5"
+                className="h-4.5 w-4.5 sm:h-5 sm:w-5"
               />
             </div>
-            <span className="font-display text-[20px] font-semibold text-[#1a1c19]">
+            <span className="font-display text-[18px] font-semibold text-[#1a1c19] sm:text-[20px]">
               Agrilink
             </span>
           </Link>
 
-          <div className="flex items-center gap-4">
-            <span className="rounded-full bg-[#c4edc6] px-3.5 py-1 font-mono-num text-[12px] font-medium text-[#496d4d]">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <span className="rounded-full bg-[#c4edc6] px-2.5 py-1 font-mono-num text-[11px] font-medium text-[#496d4d] sm:px-3.5 sm:text-[12px]">
               Step {step} of 2
             </span>
             {step === 1 ? (
@@ -211,11 +211,11 @@ function SignupFlowContent({
             </div>
           </aside>
 
-          <section className="flex flex-col justify-center bg-[#e4f5ea] px-6 py-10 sm:px-12 lg:px-16">
+          <section className="flex flex-col justify-center bg-[#e4f5ea] px-4 py-7 sm:px-12 sm:py-10 lg:px-16">
             <div className="mx-auto w-full max-w-[500px]">
               {/* Step Progress Bar */}
               <div className="mb-6">
-                <div className="mb-2 flex items-center justify-between text-[12px]">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-1 text-[12px]">
                   <span className="font-semibold text-[#00652c]">
                     {role === "farmer"
                       ? "Account & Role Selection"
@@ -456,11 +456,11 @@ function SignupFlowContent({
       ) : (
         /* STEP 2: Form Left, Image Right (Screens 158:513 & 158:641) */
         <main className="grid flex-1 grid-cols-1 lg:grid-cols-2">
-          <section className="flex flex-col justify-center bg-[#e4f5ea] px-6 py-10 sm:px-12 lg:px-16">
+          <section className="flex flex-col justify-center bg-[#e4f5ea] px-4 py-7 sm:px-12 sm:py-10 lg:px-16">
             <div className="mx-auto w-full max-w-[520px]">
               {/* Progress Bar */}
               <div className="mb-6">
-                <div className="mb-2 flex items-center justify-between text-[12px]">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-1 text-[12px]">
                   <span className="font-semibold text-[#00652c]">
                     {role === "farmer"
                       ? "Role-Specific Operational Setup"
@@ -473,9 +473,9 @@ function SignupFlowContent({
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#00652c]" />
               </div>
 
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                 <div>
-                  <h1 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.4px] text-[#1a1c19]">
+                  <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
                     {role === "farmer"
                       ? "Set up your farm profile"
                       : "Set up your buyer profile"}
@@ -587,18 +587,18 @@ function SignupFlowContent({
                           );
                         })}
                       </div>
-                      <div className="mt-3 flex gap-2">
+                      <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                         <input
                           type="text"
                           value={customCrop}
                           onChange={(e) => setCustomCrop(e.target.value)}
                           placeholder="Add another crop (e.g. Cassava, Okra, Pineapple)"
-                          className="flex-1 rounded-full border border-[#becabc] bg-white px-4 py-2 text-[13px] text-[#1a1c19] placeholder:text-[#6f7a6e] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+                          className="min-w-0 flex-1 rounded-full border border-[#becabc] bg-white px-4 py-2 text-[13px] text-[#1a1c19] placeholder:text-[#6f7a6e] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
                         />
                         <button
                           type="button"
                           onClick={addCustomFarmerCrop}
-                          className="inline-flex items-center gap-1 rounded-full border border-[#becabc] bg-white px-4 py-2 text-[13px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
+                          className="inline-flex shrink-0 items-center justify-center gap-1 rounded-full border border-[#becabc] bg-white px-4 py-2 text-[13px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
                         >
                           <Plus className="h-3.5 w-3.5" />
                           Add Produce
@@ -719,18 +719,18 @@ function SignupFlowContent({
                           );
                         })}
                       </div>
-                      <div className="mt-3 flex gap-2">
+                      <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                         <input
                           type="text"
                           value={customProduce}
                           onChange={(e) => setCustomProduce(e.target.value)}
                           placeholder="Add another produce item (e.g. Ginger, Sweet Potato)"
-                          className="flex-1 rounded-full border border-[#becabc] bg-white px-4 py-2 text-[13px] text-[#1a1c19] placeholder:text-[#6f7a6e] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+                          className="min-w-0 flex-1 rounded-full border border-[#becabc] bg-white px-4 py-2 text-[13px] text-[#1a1c19] placeholder:text-[#6f7a6e] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
                         />
                         <button
                           type="button"
                           onClick={addCustomBuyerProduce}
-                          className="inline-flex items-center gap-1 rounded-full border border-[#becabc] bg-white px-4 py-2 text-[13px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
+                          className="inline-flex shrink-0 items-center justify-center gap-1 rounded-full border border-[#becabc] bg-white px-4 py-2 text-[13px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
                         >
                           <Plus className="h-3.5 w-3.5" />
                           Add Produce
