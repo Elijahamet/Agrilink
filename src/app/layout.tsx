@@ -6,7 +6,7 @@ import "./globals.css";
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const instrumentSans = Instrument_Sans({
@@ -38,7 +38,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${outfit.variable} ${instrumentSans.variable} ${redHatMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-white text-[#1a1c19] font-sans">
+      <body className="min-h-full bg-[#f4f4ef] text-[#1a1c19] font-sans">
         <AgrilinkProvider>{children}</AgrilinkProvider>
       </body>
     </html>
