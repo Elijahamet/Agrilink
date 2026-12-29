@@ -251,30 +251,47 @@ export function ThreeStepJourney({ steps }: ThreeStepJourneyProps) {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {steps.map((step, idx) => {
             const arrived = arrivedIndex >= idx;
+            const numberColor =
+              idx === 0
+                ? "text-[#00652c]"
+                : idx === 1
+                ? "text-[#c5430f]"
+                : "text-[#496d4d]";
             return (
               <RevealOnScroll key={step.title} delayMs={idx * 90} className="h-full">
-                <article className="group flex h-full flex-col gap-4 rounded-[12px] border border-[#becabc] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#00652c]/45 hover:shadow-md sm:p-6">
-                  <div
-                    className={`flex size-11 items-center justify-center rounded-[8px] transition-transform duration-300 group-hover:scale-105 ${
-                      step.accent === "terracotta"
-                        ? "bg-[#c5430f]"
-                        : "bg-[#c4edc6]"
-                    } ${arrived ? "animate-ag-step-pop" : ""}`}
-                  >
-                    <img
-                      src={step.icon}
-                      alt=""
-                      width={22}
-                      height={22}
-                      className="h-[22px] w-[22px]"
-                    />
+                <article className="group flex h-full flex-col justify-between gap-4 rounded-[22px] bg-white p-6 shadow-[0_2px_10px_rgba(13,34,22,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(13,34,22,0.08)] sm:p-7">
+                  <div>
+                    <div className="mb-4 flex items-center justify-between">
+                      <span
+                        className={`font-display text-[36px] font-extrabold leading-none ${numberColor} ${
+                          arrived ? "animate-ag-step-pop" : ""
+                        }`}
+                      >
+                        {idx + 1}
+                      </span>
+                      <div
+                        className={`flex size-10 items-center justify-center rounded-[12px] transition-transform duration-300 group-hover:scale-105 ${
+                          step.accent === "terracotta"
+                            ? "bg-[#c5430f]"
+                            : "bg-[#c4edc6]"
+                        } ${arrived ? "animate-ag-step-pop" : ""}`}
+                      >
+                        <img
+                          src={step.icon}
+                          alt=""
+                          width={20}
+                          height={20}
+                          className="h-5 w-5"
+                        />
+                      </div>
+                    </div>
+                    <h3 className="font-display text-[20px] font-bold leading-[26px] text-[#1a1c19]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-[21px] text-[#3f493f]">
+                      {step.description}
+                    </p>
                   </div>
-                  <h3 className="font-display text-[20px] font-semibold leading-[26px] text-[#1a1c19]">
-                    {step.title}
-                  </h3>
-                  <p className="text-[15px] leading-[22px] text-[#3f493f]">
-                    {step.description}
-                  </p>
                 </article>
               </RevealOnScroll>
             );
