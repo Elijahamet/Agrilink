@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ChevronRight, Menu, X } from "lucide-react";
 import { CountUpMetric, RevealOnScroll } from "@/components/LandingMotion";
 import { ThreeStepJourney } from "@/components/ThreeStepJourney";
 import {
@@ -21,74 +21,205 @@ const CATEGORIES: ProduceCategory[] = [
 
 const FLOW_STEPS = [
   {
-    title: "Publish standardized listings",
+    title: "List your harvest",
     description:
-      "Farmers enter harvest quantity, crate weight, price, and photos using a simple guided form that loads fast on any connection.",
+      "Add crate weight, farm-gate price, and harvest photos in under two minutes — built for fast mobile uploads.",
     icon: "/assets/figma/6ab4225d8db646ce.svg",
     accent: "mint" as const,
   },
   {
-    title: "Submit & confirm order requests",
+    title: "Reserve & pay safely",
     description:
-      "Buyers review verified farm badges and past ratings, send structured order requests, and receive instant status updates.",
-    icon: "/assets/figma/e203c15af43965e2.svg",
-    accent: "mint" as const,
-  },
-  {
-    title: "Schedule weather-safe pickups",
-    description:
-      "Reserve a farmer-approved pickup slot with automatic severe-weather alerts so produce stays fresh from farm gate to market.",
-    icon: "/assets/figma/6a519489a3cf66ab.svg",
+      "Market buyers browse standardized weights, lock pickup windows, and hold funds securely via Mobile Money.",
+    icon: "/assets/figma/4c1f406b17748706.svg",
     accent: "terracotta" as const,
   },
-];
-
-const TRUST_FEATURES = [
   {
-    key: "shield" as const,
-    title: "Verified Seller Badges",
-    description: "Admin-reviewed farm profiles and moderated buyer reviews.",
-    icon: "/assets/figma/8a286ccfd16dcfd7.svg",
-  },
-  {
-    key: "lock" as const,
-    title: "Protected Contact Data",
-    description: "Role-scoped permissions with full order-status audit logs.",
-    icon: "/assets/figma/a6e84d72ddc9db68.svg",
-  },
-  {
-    key: "gauge" as const,
-    title: "Low-Bandwidth Ready",
-    description: "Compressed produce photos and fast, paginated search.",
-    icon: "/assets/figma/04732c76e1a66869.svg",
-  },
-  {
-    key: "bell" as const,
-    title: "Instant Order Alerts",
-    description: "In-app and SMS notifications for pickup confirmations.",
-    icon: "/assets/figma/bd7b46c0e6450849.svg",
+    title: "Handover with PIN",
+    description:
+      "Match 4-digit pickup codes at Aburi, Kumasi, or Techiman hubs — weather alerts warn before storms hit.",
+    icon: "/assets/figma/e479ed2e6b050918.svg",
+    accent: "mint" as const,
   },
 ];
 
-const ICON_REVEAL_CLASS: Record<(typeof TRUST_FEATURES)[number]["key"], string> =
+const FEATURE_CARDS = [
   {
-    shield: "animate-ag-icon-shield",
-    lock: "animate-ag-icon-lock",
-    gauge: "animate-ag-icon-gauge",
-    bell: "animate-ag-icon-bell",
-  };
-
-const ICON_HOVER_CLASS: Record<(typeof TRUST_FEATURES)[number]["key"], string> =
+    title: "Standardized crate pricing",
+    description: "Fixed 15 kg, 25 kg, and 50 kg weights with instant GH₵ comparison.",
+    bg: "bg-[#00652c]",
+    text: "text-white",
+    muted: "text-[#d3ffd5]",
+    icon: "/assets/figma/8811604d57ef4fd8.svg",
+    iconAnim: "animate-ag-icon-shield",
+    key: "shield",
+  },
   {
-    shield: "group-hover-shield",
-    lock: "group-hover-lock",
-    gauge: "group-hover-gauge",
-    bell: "group-hover-bell",
-  };
+    title: "Verified farm gates",
+    description: "Trusted smallholder cooperatives rated on quality and timely loading.",
+    bg: "bg-[#c4edc6]",
+    text: "text-[#1a1c19]",
+    muted: "text-[#3f493f]",
+    icon: "/assets/figma/c9c62a6845231572.svg",
+    iconAnim: "animate-ag-icon-lock",
+    key: "lock",
+  },
+  {
+    title: "4-digit pickup PINs",
+    description: "Verify driver arrival offline or online and release payout upon handover.",
+    bg: "bg-[#c5430f]",
+    text: "text-white",
+    muted: "text-[#fff1ed]",
+    icon: "/assets/figma/c28eb778440e6087.svg",
+    iconAnim: "animate-ag-icon-gauge",
+    key: "gauge",
+  },
+  {
+    title: "Live route weather",
+    description: "Rain and temperature advisories timed directly to your collection window.",
+    bg: "bg-[#b2e7d2]",
+    text: "text-[#1a1c19]",
+    muted: "text-[#3f493f]",
+    icon: "/assets/figma/bf5f53184569e6d0.svg",
+    iconAnim: "animate-ag-icon-bell",
+    key: "bell",
+  },
+];
 
-export default function LandingPage() {
+const MARQUEE_ROW_ONE = [
+  {
+    tag: "TODAY · KUMASI",
+    title: "Fresh Roma Tomatoes",
+    sub: "GH₵ 65 · 25 kg crate",
+    bg: "bg-[#c5430f] text-white",
+    subClass: "text-[#fff1ed]",
+    listingId: "roma-tomatoes",
+  },
+  {
+    tag: "SAT · TECHIMAN",
+    title: "Apem Plantains & Yam",
+    sub: "GH₵ 110 · 50 kg bunch",
+    bg: "bg-[#c4edc6] text-[#1a1c19]",
+    subClass: "text-[#3f493f]",
+    listingId: "apem-plantains",
+  },
+  {
+    tag: "TUE · EJISU",
+    title: "Red & Green Pepper",
+    sub: "GH₵ 42 · 15 kg crate",
+    bg: "bg-[#00652c] text-white",
+    subClass: "text-[#d3ffd5]",
+    listingId: "pepper",
+  },
+  {
+    tag: "WED · ABURI HUB",
+    title: "Irish Potatoes Grade A",
+    sub: "GH₵ 145 · 30 kg basket",
+    bg: "bg-[#b2e7d2] text-[#1a1c19]",
+    subClass: "text-[#3f493f]",
+    listingId: "roma-tomatoes",
+  },
+  {
+    tag: "THU · FARM GATE",
+    title: "Fresh Picked Okra",
+    sub: "GH₵ 95 · 15 kg crate",
+    bg: "bg-[#00652c] text-white",
+    subClass: "text-[#c4edc6]",
+    listingId: "pepper",
+  },
+  {
+    tag: "FRI · NSAWAM DROP",
+    title: "Green Bell Peppers",
+    sub: "GH₵ 130 · 20 kg crate",
+    bg: "bg-white text-[#1a1c19] border border-[#becabc]/60",
+    subClass: "text-[#3f493f]",
+    listingId: "pepper",
+  },
+];
+
+const MARQUEE_ROW_TWO = [
+  {
+    tag: "ABURI RIDGE",
+    title: "Early Dry Window · 14:00",
+    sub: "18 farms loading",
+    bg: "bg-[#b2e7d2] text-[#1a1c19]",
+    subClass: "text-[#3f493f]",
+  },
+  {
+    tag: "KUMASI CENTRAL",
+    title: "Wholesale Tomato Slots",
+    sub: "Showers after 16:00",
+    bg: "bg-[#c5430f] text-white",
+    subClass: "text-[#fff1ed]",
+  },
+  {
+    tag: "MAKOLA MARKET",
+    title: "Confirmed Buyer Hub",
+    sub: "PIN verified payouts",
+    bg: "bg-white text-[#1a1c19] border border-[#becabc]/60",
+    subClass: "text-[#3f493f]",
+  },
+  {
+    tag: "TECHIMAN YARD",
+    title: "Tuber & Plantain Bay",
+    sub: "31°C · Clear breeze",
+    bg: "bg-[#e4f5ea] text-[#1a1c19]",
+    subClass: "text-[#3f493f]",
+  },
+  {
+    tag: "EJISU HUB",
+    title: "Spice & Chili Sorting",
+    sub: "GH₵ escrow active",
+    bg: "bg-[#00652c] text-white",
+    subClass: "text-[#d3ffd5]",
+  },
+  {
+    tag: "TEMA CORRIDOR",
+    title: "Direct Coastal Dispatch",
+    sub: "Daily 07:00 window",
+    bg: "bg-[#c4edc6] text-[#1a1c19]",
+    subClass: "text-[#3f493f]",
+  },
+];
+
+const REGIONAL_PILLS = [
+  { name: "Aburi", style: "bg-[#c4edc6] text-[#1a1c19]" },
+  { name: "Kumasi", style: "bg-[#c5430f] text-white" },
+  { name: "Techiman", style: "bg-[#b2e7d2] text-[#1a1c19]" },
+  { name: "Ejisu", style: "bg-white text-[#00652c]" },
+  { name: "Accra Makola", style: "bg-[#005223] text-[#c4edc6]" },
+  { name: "Nsawam", style: "bg-[#c4edc6] text-[#1a1c19]" },
+  { name: "Tema", style: "bg-[#c5430f] text-white" },
+  { name: "Sunyani", style: "bg-white text-[#1a1c19]" },
+];
+
+const FAQ_ITEMS = [
+  {
+    q: "How do farmers get paid?",
+    a: "Buyers hold payment via MTN Mobile Money when booking crates. Funds release automatically to the farmer's wallet as soon as the 4-digit handover PIN is verified at pickup.",
+  },
+  {
+    q: "How do standardized crate weights work?",
+    a: "Every produce category uses standard weights (15 kg, 25 kg, or 50 kg) so market traders can compare per-kilogram value accurately before driving to a hub.",
+  },
+  {
+    q: "How do 4-digit pickup PINs protect orders?",
+    a: "Each confirmed order generates a unique 4-digit code. Farmers verify the driver's PIN before loading crates, preventing mix-ups or unconfirmed releases.",
+  },
+  {
+    q: "How do weather alerts help coordinate harvests?",
+    a: "Regional forecasts track rain along the Ashanti and Eastern belts, alerting farmers and buyers early so open-crate loads depart during dry windows.",
+  },
+  {
+    q: "Can restaurants and wholesale traders book recurring supply?",
+    a: "Yes. Verified buyers can save preferred cooperatives, re-order previous crates in two clicks, and schedule weekly hub slots.",
+  },
+];
+
+export default function HomePage() {
   const [selectedCategory, setSelectedCategory] =
     useState<ProduceCategory>("All Produce");
+  const [digestName, setDigestName] = useState("");
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [activeRequest, setActiveRequest] = useState<LandingListing | null>(
@@ -97,7 +228,8 @@ export default function LandingPage() {
   const [requestQty, setRequestQty] = useState(5);
   const [requestSubmitted, setRequestSubmitted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOverlayOpen, setMenuOverlayOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number>(0);
   const [revealedTrust, setRevealedTrust] = useState<Record<string, boolean>>(
     {}
   );
@@ -139,843 +271,1024 @@ export default function LandingPage() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOverlayOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOverlayOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOverlayOpen]);
+
   const visibleListings =
     selectedCategory === "All Produce"
       ? LANDING_LISTINGS
       : LANDING_LISTINGS.filter((item) => item.category === selectedCategory);
 
+  const openQuickRequestById = (id: string) => {
+    const match =
+      LANDING_LISTINGS.find((l) => l.id === id) || LANDING_LISTINGS[0];
+    setActiveRequest(match);
+    setRequestQty(5);
+    setRequestSubmitted(false);
+  };
+
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newsletterEmail.trim()) return;
     setSubscribed(true);
+    setDigestName("");
     setNewsletterEmail("");
   };
 
   return (
-    <div
-      className="min-h-screen w-full text-[#1a1c19]"
-      style={{
-        backgroundImage:
-          "linear-gradient(90deg, rgba(34, 200, 142, 0.2) 0%, rgba(34, 200, 142, 0.2) 100%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)",
-      }}
-    >
-      {/* 1. Navbar */}
+    <div className="min-h-screen w-full bg-[#f4f4ef] text-[#1a1c19]">
+      {/* 1. Clean Warm-Cream Navigation Bar */}
       <header
-        className={`sticky top-0 z-30 w-full border-b border-[#becabc] transition-all duration-300 ${
+        className={`sticky top-0 z-30 w-full transition-all duration-300 ${
           scrolled
-            ? "bg-white/90 shadow-[0_4px_18px_rgba(0,0,0,0.06)] backdrop-blur-md"
-            : "bg-white"
+            ? "border-b border-[#becabc]/60 bg-[#f4f4ef]/95 shadow-[0_6px_24px_rgba(13,34,22,0.06)] backdrop-blur-md"
+            : "bg-[#f4f4ef]"
         }`}
       >
-        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-2 px-4 sm:h-[80px] sm:px-6">
-          <Link href="/" className="flex min-w-0 items-center gap-2 rounded-[8px]">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-[12px] bg-[#00652c] sm:size-10">
+        <div className="mx-auto flex h-[64px] max-w-[1280px] items-center justify-between gap-2 px-4 sm:h-[78px] sm:gap-3 sm:px-6">
+          <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <div className="flex size-8 items-center justify-center rounded-[10px] bg-[#00652c] shadow-sm sm:size-10 sm:rounded-[11px]">
               <img
                 src="/assets/figma/99c2f18bc8660db2.svg"
                 alt="Agrilink"
-                width={22}
-                height={22}
-                className="animate-ag-leaf-unfurl h-5 w-5 sm:h-[22px] sm:w-[22px]"
+                width={20}
+                height={20}
+                className="animate-ag-leaf-unfurl h-4.5 w-4.5 sm:h-5 sm:w-5"
               />
             </div>
-            <div className="flex min-w-0 flex-col">
-              <span className="font-display text-[18px] font-semibold leading-[19px] text-[#1a1c19] sm:text-[20px] sm:leading-[20px]">
-                Agrilink
-              </span>
-              <span className="hidden text-[11px] font-semibold leading-[14px] tracking-[0.3px] text-[#3f493f] min-[380px]:block sm:text-[12px]">
-                Produce Exchange
-              </span>
-            </div>
+            <span className="font-display text-[18px] font-bold tracking-[-0.02em] text-[#1a1c19] sm:text-[22px]">
+              Agrilink<span className="text-[#00652c]">.</span>
+            </span>
           </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex">
+          <nav className="hidden items-center gap-7 lg:flex">
             <a
               href="#market"
-              className="text-[15px] font-semibold tracking-[0.1px] text-[#3f493f] transition-colors hover:text-[#00652c]"
+              className="text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
             >
-              Produce Market
+              Market
+            </a>
+            <a
+              href="#features"
+              className="text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
+            >
+              Features
             </a>
             <a
               href="#how-it-works"
-              className="text-[15px] font-semibold tracking-[0.1px] text-[#3f493f] transition-colors hover:text-[#00652c]"
+              className="text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
             >
-              How It Works
+              How it works
             </a>
             <a
-              href="#weather-alerts"
-              className="text-[15px] font-semibold tracking-[0.1px] text-[#3f493f] transition-colors hover:text-[#00652c]"
+              href="#faq"
+              className="text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
             >
-              Weather Alerts
-            </a>
-            <a
-              href="#newsletter"
-              className="text-[15px] font-semibold tracking-[0.1px] text-[#3f493f] transition-colors hover:text-[#00652c]"
-            >
-              Newsletter
+              FAQ
             </a>
           </nav>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <span className="hidden rounded-full border border-[#becabc] bg-white px-3.5 py-1.5 font-mono-num text-[12px] font-semibold text-[#3f493f] md:inline-flex">
+              EN · GHS
+            </span>
             <Link
               href="/login"
-              className="rounded-full px-3 py-2 text-[12px] font-semibold tracking-[0.2px] text-[#1a1c19] transition-colors hover:bg-[#f4f4ef] sm:px-4 sm:py-2.5 sm:text-[13px]"
+              className="hidden rounded-full px-3.5 py-2 text-[13px] font-semibold text-[#1a1c19] transition-colors hover:bg-white min-[400px]:inline-flex sm:px-4"
             >
-              Sign In
+              Log in
             </Link>
             <Link
               href="/signup"
-              className="rounded-full border border-[#becabc] bg-white px-3.5 py-2 text-[12px] font-semibold tracking-[0.2px] text-[#1a1c19] transition-colors hover:bg-[#f4f4ef] sm:px-6 sm:py-2.5 sm:text-[13px]"
+              className="rounded-full bg-[#00652c] px-3.5 py-1.5 text-[12px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#005223] sm:px-5 sm:py-2 sm:text-[13px]"
             >
-              Sign Up
-            </Link>
-            <Link
-              href="/buyer/browse"
-              className="hidden rounded-full bg-[#00652c] px-6 py-2.5 text-[13px] font-semibold tracking-[0.2px] text-white transition-all hover:-translate-y-0.5 hover:bg-[#005223] sm:inline-flex"
-            >
-              Browse Produce
+              Sign up
             </Link>
             <button
               type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="flex size-9 items-center justify-center rounded-[10px] border border-[#becabc] bg-white text-[#1a1c19] transition-colors hover:bg-[#f4f4ef] lg:hidden"
-              aria-label={
-                mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
-              }
-              aria-expanded={mobileMenuOpen}
+              onClick={() => setMenuOverlayOpen(true)}
+              aria-label="Open full-screen menu"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-[#becabc] bg-white text-[#1a1c19] transition-colors hover:bg-[#c4edc6]"
             >
-              {mobileMenuOpen ? (
-                <X className="h-4.5 w-4.5" />
-              ) : (
-                <Menu className="h-4.5 w-4.5" />
-              )}
+              <Menu className="h-4.5 w-4.5" />
             </button>
           </div>
         </div>
-
-        {mobileMenuOpen && (
-          <div className="border-t border-[#becabc] bg-white px-4 py-3 shadow-sm lg:hidden">
-            <nav
-              aria-label="Mobile navigation"
-              className="flex flex-col gap-1"
-            >
-              {[
-                { href: "#market", label: "Produce Market" },
-                { href: "#how-it-works", label: "How It Works" },
-                { href: "#weather-alerts", label: "Weather Alerts" },
-                { href: "#newsletter", label: "Newsletter" },
-              ].map((navItem) => (
-                <a
-                  key={navItem.href}
-                  href={navItem.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-[10px] px-3 py-2.5 text-[14px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#f4f4ef]"
-                >
-                  {navItem.label}
-                </a>
-              ))}
-              <Link
-                href="/buyer/browse"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-[#00652c] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#005223] sm:hidden"
-              >
-                Browse Produce
-              </Link>
-            </nav>
-          </div>
-        )}
       </header>
 
-      {/* Main Content */}
-      <main className="flex w-full flex-col items-center bg-[#22c88e1a] py-10 sm:py-16">
-        {/* 2. Editorial Split Hero & 3. Stats */}
-        <section className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-8 px-4 pb-12 sm:gap-12 sm:px-6 sm:pb-16 lg:grid-cols-12">
-          <div className="flex flex-col items-start gap-5 sm:gap-6 lg:col-span-6">
-            <div className="animate-ag-fade-up inline-flex items-center gap-1.5 rounded-[8px] bg-[#c4edc6] px-3 py-1.5">
-              <img
-                src="/assets/figma/5280dbf8dea41a94.svg"
-                alt=""
-                width={16}
-                height={16}
-                className="h-4 w-4"
-              />
-              <span className="text-[12px] font-semibold leading-[14px] tracking-[0.3px] text-[#496d4d]">
-                Direct Farm-to-Market Exchange
-              </span>
-            </div>
+      {/* Full-Screen Emerald Navigation Overlay */}
+      {menuOverlayOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+          className="animate-ag-card-pop fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#00652c] px-5 py-5 text-white sm:px-10 sm:py-8"
+        >
+          <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between">
+            <Link
+              href="/"
+              onClick={() => setMenuOverlayOpen(false)}
+              className="font-display text-[22px] font-bold tracking-[-0.02em] text-white"
+            >
+              Agrilink<span className="text-[#c4edc6]">.</span>
+            </Link>
 
-            <h1 className="font-display text-[32px] font-bold leading-[40px] tracking-[-0.75px] text-[#1a1c19] sm:text-[44px] sm:leading-[52px] lg:text-[52px] lg:leading-[58px]">
-              <span className="block overflow-hidden">
-                <span className="animate-ag-line-rise block">
-                  Fresh harvests, direct
-                </span>
+            <div className="flex items-center gap-2.5">
+              <span className="hidden rounded-full bg-[#005223] px-3.5 py-1.5 font-mono-num text-[12px] text-[#c4edc6] sm:inline-flex">
+                ESC to close
               </span>
-              <span className="block overflow-hidden pb-2">
-                <span
-                  style={{ animationDelay: "120ms" }}
-                  className="animate-ag-line-rise block"
-                >
-                  from{" "}
-                  <span className="relative inline-block">
-                    verified local farms.
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 320 16"
-                      fill="none"
-                      className="pointer-events-none absolute -bottom-1.5 left-0 h-[13px] w-full overflow-visible"
-                    >
-                      <path
-                        d="M 3 10 Q 88 3, 172 10 T 308 7"
-                        stroke="#00652c"
-                        strokeWidth="2.8"
-                        strokeLinecap="round"
-                        className="animate-ag-vine-draw"
-                      />
-                      <path
-                        d="M 308 7 C 312 2, 318 3, 316 9 C 312 10, 309 9, 308 7 Z"
-                        fill="#00652c"
-                        className="animate-ag-bud-pop"
-                      />
-                      <path
-                        d="M 297 9 C 294 14, 289 14, 291 9 C 294 8, 296 8, 297 9 Z"
-                        fill="#496d4d"
-                        className="animate-ag-bud-pop"
-                      />
-                    </svg>
+              <button
+                type="button"
+                onClick={() => setMenuOverlayOpen(false)}
+                className="rounded-full bg-[#c4edc6] px-5 py-2 text-[13px] font-semibold text-[#1a1c19] transition-transform hover:scale-105"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+
+          <nav className="mx-auto flex w-full max-w-[1280px] flex-col divide-y divide-white/10">
+            {[
+              {
+                num: "01",
+                label: "Produce Market",
+                sub: "Standardized daily crates & pricing",
+                href: "/buyer/browse",
+              },
+              {
+                num: "02",
+                label: "Sell a Harvest",
+                sub: "List produce & get paid via MoMo",
+                href: "/farmer",
+              },
+              {
+                num: "03",
+                label: "Pickup Schedule",
+                sub: "Hub slots & 4-digit handover PINs",
+                href: "/buyer/pickups",
+              },
+              {
+                num: "04",
+                label: "Weather & FAQ",
+                sub: "Live belt advisories & trade help",
+                href: "#regional-weather",
+              },
+            ].map((item) => (
+              <Link
+                key={item.num}
+                href={item.href}
+                onClick={() => setMenuOverlayOpen(false)}
+                className="group flex flex-col justify-between gap-1 py-4 transition-colors hover:text-[#c4edc6] sm:flex-row sm:items-baseline sm:py-6"
+              >
+                <div className="flex items-baseline gap-4 sm:gap-7">
+                  <span className="font-mono-num text-[12px] font-medium text-[#b2e7d2]/70">
+                    {item.num}
+                  </span>
+                  <span className="font-display text-[26px] font-bold leading-tight tracking-[-0.03em] min-[380px]:text-[32px] sm:text-[52px]">
+                    {item.label}
+                  </span>
+                </div>
+                <span className="pl-7 text-[13px] text-white/70 sm:pl-0 sm:text-[15px]">
+                  {item.sub}
+                </span>
+              </Link>
+            ))}
+          </nav>
+
+          <div className="mx-auto mt-6 flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-[13px] text-white/75">
+            <span>Agrilink · Aburi &amp; Kumasi · EN · GHS</span>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/login"
+                onClick={() => setMenuOverlayOpen(false)}
+                className="rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[#00652c] hover:bg-[#c4edc6]"
+              >
+                Log in
+              </Link>
+              <Link
+                href="/signup"
+                onClick={() => setMenuOverlayOpen(false)}
+                className="rounded-full bg-[#c4edc6] px-4 py-2 text-[13px] font-semibold text-[#1a1c19] hover:bg-white"
+              >
+                Sign up
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <main className="w-full">
+        {/* 2. Hero Split Section with Layered Tilted Harvest Pass Stack */}
+        <section className="relative overflow-hidden pb-12 pt-8 sm:pb-16 sm:pt-14">
+          {/* Ambient drifting botanical leaves */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <svg
+              viewBox="0 0 22 22"
+              fill="none"
+              style={{ animationDelay: "0s", animationDuration: "9s" }}
+              className="animate-ag-leaf-drift absolute left-[3%] top-[10%] h-8 w-8 text-[#00652c] opacity-[0.07]"
+            >
+              <path
+                d="M10.3 20.1C7.2 19.7 2.8 17 2.8 12.8c0-4.2 3.8-7.4 15.4-8 .3 6.2-.5 10.6-2.5 13-1.4 1.6-3.3 2.3-5.4 2.3Z"
+                fill="currentColor"
+              />
+            </svg>
+            <svg
+              viewBox="0 0 22 22"
+              fill="none"
+              style={{ animationDelay: "2s", animationDuration: "11s" }}
+              className="animate-ag-leaf-drift absolute left-[46%] top-[6%] hidden h-9 w-9 text-[#496d4d] opacity-[0.06] md:block"
+            >
+              <path
+                d="M10.3 20.1C7.2 19.7 2.8 17 2.8 12.8c0-4.2 3.8-7.4 15.4-8 .3 6.2-.5 10.6-2.5 13-1.4 1.6-3.3 2.3-5.4 2.3Z"
+                fill="currentColor"
+              />
+            </svg>
+            <svg
+              viewBox="0 0 22 22"
+              fill="none"
+              style={{ animationDelay: "1.2s", animationDuration: "10s" }}
+              className="animate-ag-leaf-drift absolute bottom-[12%] right-[6%] h-9 w-9 text-[#00652c] opacity-[0.07]"
+            >
+              <path
+                d="M10.3 20.1C7.2 19.7 2.8 17 2.8 12.8c0-4.2 3.8-7.4 15.4-8 .3 6.2-.5 10.6-2.5 13-1.4 1.6-3.3 2.3-5.4 2.3Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+
+          <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+            {/* Hero Copy */}
+            <div className="flex flex-col items-start gap-5 sm:gap-6 lg:col-span-6">
+              <div className="animate-ag-fade-up">
+                <div className="animate-ag-badge-float inline-flex items-center gap-1.5 rounded-full bg-[#c4edc6] px-3.5 py-1.5">
+                  <img
+                    src="/assets/figma/5280dbf8dea41a94.svg"
+                    alt=""
+                    width={15}
+                    height={15}
+                    className="animate-ag-badge-icon h-[15px] w-[15px]"
+                  />
+                  <span className="text-[12px] font-semibold leading-[14px] tracking-[0.2px] text-[#00652c]">
+                    Born in Ghana. Direct from local farms.
+                  </span>
+                </div>
+              </div>
+
+              <h1 className="font-display text-[34px] font-extrabold leading-[39px] tracking-[-0.03em] text-[#1a1c19] min-[390px]:text-[40px] min-[390px]:leading-[44px] sm:text-[54px] sm:leading-[58px] lg:text-[62px] lg:leading-[64px]">
+                <span className="block overflow-hidden">
+                  <span className="animate-ag-line-rise block">
+                    Fresh harvests,
                   </span>
                 </span>
-              </span>
-            </h1>
+                <span className="block overflow-hidden">
+                  <span
+                    style={{ animationDelay: "100ms" }}
+                    className="animate-ag-line-rise block"
+                  >
+                    direct from
+                  </span>
+                </span>
+                <span className="block overflow-hidden">
+                  <span
+                    style={{ animationDelay: "200ms" }}
+                    className="animate-ag-line-rise block text-[#00652c]"
+                  >
+                    verified farms.
+                  </span>
+                </span>
+              </h1>
 
-            <p
-              style={{ animationDelay: "200ms" }}
-              className="animate-ag-fade-up max-w-[560px] text-[15px] leading-[24px] text-[#3f493f] sm:text-[18px] sm:leading-[28px]"
-            >
-              Skip scattered phone calls and guesswork. Browse standardized
-              produce listings, reserve confirmed farm-gate pickup slots, and
-              plan around live weather alerts in one fast, low-bandwidth
-              platform.
-            </p>
-
-            <div
-              style={{ animationDelay: "270ms" }}
-              className="animate-ag-fade-up flex w-full flex-col items-stretch gap-3 pt-1 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
-            >
-              <Link
-                href="/buyer/browse"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#00652c] px-6 py-3 text-[15px] font-semibold tracking-[0.1px] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005223] hover:shadow-md active:translate-y-0 sm:px-8 sm:py-3.5"
+              <p
+                style={{ animationDelay: "240ms" }}
+                className="animate-ag-fade-up max-w-[500px] text-[16px] leading-[25px] text-[#3f493f] sm:text-[18px] sm:leading-[28px]"
               >
-                <span>Browse Fresh Produce</span>
-                <img
-                  src="/assets/figma/e57d47dae8d82e14.svg"
-                  alt=""
-                  width={20}
-                  height={20}
-                  className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1.5"
-                />
-              </Link>
-              <Link
-                href="/signup?role=farmer"
-                className="inline-flex items-center justify-center rounded-full border border-[#becabc] bg-white px-6 py-3 text-[15px] font-semibold tracking-[0.1px] text-[#1a1c19] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f4f4ef] hover:shadow-sm active:translate-y-0 sm:px-8 sm:py-3.5"
-              >
-                List Your Harvest
-              </Link>
-            </div>
+                Skip scattered phone calls and middlemen. Browse standardized
+                crates, reserve farm-gate pickups with 4-digit PINs, and plan
+                around live regional rain alerts.
+              </p>
 
-            {/* 3. Stats */}
-            <div
-              style={{ animationDelay: "340ms" }}
-              className="animate-ag-fade-up w-full pt-2"
-            >
-              <div className="grid grid-cols-3 gap-2.5 border-t border-[#becabc] pt-5 sm:gap-4 sm:pt-6">
-                <div className="flex flex-col gap-1">
-                  <span className="font-mono-num text-[20px] font-semibold leading-[26px] tracking-[-0.1px] text-[#00652c] sm:text-[24px] sm:leading-[30px]">
+              <div
+                style={{ animationDelay: "300ms" }}
+                className="animate-ag-fade-up flex w-full flex-col items-stretch gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center"
+              >
+                <Link
+                  href="/buyer/browse"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#00652c] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_6px_18px_rgba(0,101,44,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005223]"
+                >
+                  <span>Browse produce</span>
+                  <img
+                    src="/assets/figma/e57d47dae8d82e14.svg"
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="h-[18px] w-[18px] transition-transform duration-200 group-hover:translate-x-1"
+                  />
+                </Link>
+                <Link
+                  href="/signup?role=farmer"
+                  className="inline-flex items-center justify-center rounded-full border border-[#1a1c19] bg-white px-7 py-3.5 text-[15px] font-semibold text-[#1a1c19] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e4f5ea]"
+                >
+                  List a harvest
+                </Link>
+              </div>
+
+              {/* Clean Stats Row */}
+              <div
+                style={{ animationDelay: "360ms" }}
+                className="animate-ag-fade-up grid w-full max-w-[500px] grid-cols-3 gap-2 pt-2 sm:gap-5"
+              >
+                <div>
+                  <span className="font-mono-num text-[19px] font-semibold text-[#00652c] min-[380px]:text-[22px] sm:text-[26px]">
                     <CountUpMetric target={148} />
                   </span>
-                  <span className="text-[11.5px] leading-[16px] tracking-[0.1px] text-[#3f493f] sm:text-[13px] sm:leading-[18px]">
-                    Verified smallholder farms
-                  </span>
+                  <p className="text-[11px] leading-[15px] text-[#3f493f] min-[380px]:text-[12px] sm:text-[13px]">
+                    Verified farms
+                  </p>
                 </div>
-                <div className="flex flex-col gap-1">
-                  <span className="font-mono-num text-[20px] font-semibold leading-[26px] tracking-[-0.1px] text-[#00652c] sm:text-[24px] sm:leading-[30px]">
+                <div>
+                  <span className="font-mono-num text-[19px] font-semibold text-[#00652c] min-[380px]:text-[22px] sm:text-[26px]">
                     <CountUpMetric target={96} suffix="%" />
                   </span>
-                  <span className="text-[11.5px] leading-[16px] tracking-[0.1px] text-[#3f493f] sm:text-[13px] sm:leading-[18px]">
-                    On-time pickup rate
-                  </span>
+                  <p className="text-[11px] leading-[15px] text-[#3f493f] min-[380px]:text-[12px] sm:text-[13px]">
+                    On-time pickups
+                  </p>
                 </div>
-                <div className="flex flex-col gap-1">
-                  <span className="font-mono-num text-[20px] font-semibold leading-[26px] tracking-[-0.1px] text-[#9f3000] sm:text-[24px] sm:leading-[30px]">
+                <div>
+                  <span className="font-mono-num text-[19px] font-semibold text-[#c5430f] min-[380px]:text-[22px] sm:text-[26px]">
                     <CountUpMetric target={24} suffix="h" />
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-[11.5px] leading-[16px] tracking-[0.1px] text-[#3f493f] sm:text-[13px] sm:leading-[18px]">
+                  <p className="inline-flex items-center gap-1 text-[11px] leading-[15px] text-[#3f493f] min-[380px]:gap-1.5 min-[380px]:text-[12px] sm:text-[13px]">
                     <span className="relative flex size-2 shrink-0" aria-hidden="true">
                       <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c5430f] opacity-75" />
                       <span className="relative inline-flex size-2 rounded-full bg-[#c5430f]" />
                     </span>
-                    <span>Live weather alerts</span>
+                    <span>Weather alerts</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Layered Tilted Harvest Pass Stack (Z.Events Page 1 Inspiration in Agrilink Palette) */}
+            <div className="lg:col-span-6">
+              <div className="relative mx-auto flex min-h-[300px] max-w-[520px] items-center justify-center py-2 sm:min-h-[410px] sm:py-4">
+                {/* Left tilted terracotta pass */}
+                <button
+                  type="button"
+                  onClick={() => openQuickRequestById("pepper")}
+                  className="absolute left-1 top-3 z-10 w-[144px] -rotate-6 rounded-[20px] bg-[#c5430f] p-3.5 text-left text-white shadow-[0_18px_36px_rgba(197,67,15,0.22)] transition-transform duration-300 hover:-translate-y-1.5 hover:-rotate-3 sm:left-2 sm:top-6 sm:w-[225px] sm:rounded-[24px] sm:p-6"
+                >
+                  <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.06em] text-[#fff1ed] sm:text-[11px]">
+                    TODAY · EJISU
                   </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[20px] border border-[#becabc] bg-[#f4f4ef] p-px shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
-              <div className="animate-ag-leaf-reveal relative h-[280px] w-full overflow-hidden rounded-[19px] sm:h-[400px] lg:h-[440px]">
-                <img
-                  src="/assets/figma/ebe7ec1f2aaa0ef1.png"
-                  alt="Farm workers harvesting cassava"
-                  className="animate-ag-hero-zoom-desktop h-full w-full object-cover will-change-transform"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Featured Produce Listings Strip */}
-        <section id="market" className="w-full border-t border-[#becabc]">
-          <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 pb-12 pt-14 sm:gap-8 sm:px-6 sm:pb-16 sm:pt-24">
-            <RevealOnScroll>
-              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                <div className="flex max-w-[672px] flex-col gap-2">
-                  <h2 className="font-display text-[26px] font-semibold leading-[32px] tracking-[-0.25px] text-[#1a1c19] sm:text-[34px] sm:leading-[40px]">
-                    Today&apos;s standardized listings
-                  </h2>
-                  <p className="text-[15px] leading-[22px] text-[#3f493f]">
-                    Every listing uses standard weights, clear crate pricing,
-                    and verified seller ratings so buyers can compare quality at
-                    a glance.
-                  </p>
-                </div>
-
-                {/* Category Filter Group with Sliding Highlight */}
-                <div
-                  ref={filterGroupRef}
-                  className="relative flex flex-wrap items-center gap-2"
-                  role="group"
-                  aria-label="Filter produce by category"
-                >
-                  {pillRect.width > 0 && (
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        width: `${pillRect.width}px`,
-                        height: `${pillRect.height}px`,
-                        transform: `translate3d(${pillRect.left}px, ${pillRect.top}px, 0)`,
-                      }}
-                      className="pointer-events-none absolute left-0 top-0 z-0 rounded-full bg-[#00652c] transition-all duration-300 ease-out"
-                    />
-                  )}
-                  {CATEGORIES.map((category) => {
-                    const active = selectedCategory === category;
-                    const fallbackBg =
-                      pillRect.width === 0 && active
-                        ? "bg-[#00652c]"
-                        : active
-                        ? "bg-transparent"
-                        : "border border-[#becabc] bg-white hover:bg-[#f4f4ef]";
-                    return (
-                      <button
-                        key={category}
-                        ref={(el) => {
-                          filterBtnRefs.current[category] = el;
-                        }}
-                        type="button"
-                        onClick={() => setSelectedCategory(category)}
-                        className={`relative z-10 rounded-full px-4 py-2 text-[13px] font-semibold tracking-[0.2px] transition-colors duration-200 ${fallbackBg} ${
-                          active ? "text-white" : "text-[#1a1c19]"
-                        }`}
-                      >
-                        {category}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </RevealOnScroll>
-
-            {visibleListings.length === 0 ? (
-              <div className="animate-ag-card-pop flex flex-col items-center justify-between gap-4 rounded-[16px] border border-[#becabc] bg-white p-8 text-center sm:flex-row sm:text-left">
-                <div>
-                  <p className="font-display text-[20px] font-semibold text-[#1a1c19]">
-                    No featured {selectedCategory.toLowerCase()} in today&apos;s
-                    strip
-                  </p>
-                  <p className="text-[14px] text-[#3f493f]">
-                    Open the live buyer marketplace to see Fresh Okra and more
-                    seasonal harvests across regional hubs.
-                  </p>
-                </div>
-                <Link
-                  href="/buyer/browse"
-                  className="rounded-full bg-[#00652c] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#005223]"
-                >
-                  Open Marketplace
-                </Link>
-              </div>
-            ) : (
-              <div
-                key={selectedCategory}
-                className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-              >
-                {visibleListings.map((item, idx) => (
-                  <RevealOnScroll
-                    key={item.id}
-                    variant="sprout"
-                    delayMs={idx * 110}
-                    className="h-full"
-                  >
-                    <article className="animate-ag-card-pop group flex h-full flex-col justify-between overflow-hidden rounded-[16px] border border-[#becabc] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_28px_rgba(0,101,44,0.08)]">
-                      <div>
-                        <div className="relative h-[200px] w-full overflow-hidden bg-[#f4f4ef] sm:h-[224px]">
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                          />
-                          {item.rating && (
-                            <div className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
-                              <img
-                                src="/assets/figma/c99e63842e1e62fd.svg"
-                                alt=""
-                                width={14}
-                                height={14}
-                                className="h-[14px] w-[14px]"
-                              />
-                              <span className="font-mono-num text-[12px] font-medium leading-4 tracking-[0.1px] text-[#1a1c19]">
-                                {item.rating}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="flex flex-col gap-1 p-4 sm:p-6">
-                          <h3 className="font-display text-[20px] font-semibold leading-[26px] text-[#1a1c19]">
-                            {item.name}
-                          </h3>
-                          <p className="text-[13px] leading-[18px] tracking-[0.1px] text-[#3f493f]">
-                            {item.farm} • {item.location}
-                          </p>
-                          <div className="flex items-center justify-between pt-2">
-                            <span className="font-mono-num text-[14px] font-medium leading-5 text-[#00652c]">
-                              GHS {item.priceGhs.toFixed(2)} / {item.weightKg}{" "}
-                              kg
-                            </span>
-                            {item.verified && (
-                              <span className="inline-flex items-center gap-1 rounded-[8px] bg-[#c4edc6] px-2.5 py-1">
-                                <img
-                                  src="/assets/figma/44d4fbf57677130e.svg"
-                                  alt=""
-                                  width={14}
-                                  height={14}
-                                  className="h-[14px] w-[14px]"
-                                />
-                                <span className="text-[12px] font-semibold leading-[14px] tracking-[0.3px] text-[#496d4d]">
-                                  Verified
-                                </span>
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#becabc] px-4 py-3.5 sm:px-6 sm:py-4">
-                        <span className="text-[13px] leading-[18px] tracking-[0.1px] text-[#3f493f]">
-                          {item.pickupWindow}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setActiveRequest(item);
-                            setRequestQty(5);
-                            setRequestSubmitted(false);
-                          }}
-                          className="rounded-full bg-[#00652c] px-4 py-1.5 text-[13px] font-semibold leading-[18px] tracking-[0.2px] text-white transition-all hover:bg-[#005223] active:scale-[0.97]"
-                        >
-                          Request Order
-                        </button>
-                      </div>
-                    </article>
-                  </RevealOnScroll>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* 5. Three-Step Listing-to-Pickup Flow (Signature Scroll Effect) */}
-        <section
-          id="how-it-works"
-          className="w-full border-y border-[#becabc] bg-[#f4f4ef] py-12 sm:py-16"
-        >
-          <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 sm:px-6">
-            <RevealOnScroll>
-              <div className="flex max-w-[672px] flex-col gap-2">
-                <h2 className="font-display text-[26px] font-semibold leading-[32px] tracking-[-0.25px] text-[#1a1c19] sm:text-[34px] sm:leading-[40px]">
-                  One structured flow from listing to pickup
-                </h2>
-                <p className="text-[15px] leading-[22px] text-[#3f493f]">
-                  Built for clarity and low-bandwidth speed, replacing
-                  fragmented phone calls and informal market visits.
-                </p>
-              </div>
-            </RevealOnScroll>
-
-            <ThreeStepJourney steps={FLOW_STEPS} />
-          </div>
-        </section>
-
-        {/* 6. Trust Feature Cards & 7. Weather Panel */}
-        <section
-          id="weather-alerts"
-          className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-start gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12"
-        >
-          <div className="flex flex-col gap-6 lg:col-span-6">
-            <RevealOnScroll>
-              <div className="flex flex-col gap-2">
-                <h2 className="font-display text-[26px] font-semibold leading-[32px] tracking-[-0.25px] text-[#1a1c19] sm:text-[34px] sm:leading-[40px]">
-                  Built for accountability
-                  <br />
-                  and farmer privacy
-                </h2>
-                <p className="text-[15px] leading-[22px] text-[#3f493f]">
-                  Role-based access protects personal contact and farm location
-                  details until an order is confirmed, while admin moderation
-                  keeps ratings fair.
-                </p>
-              </div>
-            </RevealOnScroll>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {TRUST_FEATURES.map((feat, idx) => (
-                <RevealOnScroll
-                  key={feat.title}
-                  delayMs={idx * 90}
-                  onReveal={() =>
-                    setRevealedTrust((prev) =>
-                      prev[feat.key] ? prev : { ...prev, [feat.key]: true }
-                    )
-                  }
-                >
-                  <div className="group flex h-full flex-col gap-1 rounded-[12px] border border-[#becabc] bg-white p-4 transition-colors hover:border-[#00652c]/50">
-                    <img
-                      src={feat.icon}
-                      alt=""
-                      width={22}
-                      height={22}
-                      className={`h-[22px] w-[22px] ${
-                        revealedTrust[feat.key]
-                          ? ICON_REVEAL_CLASS[feat.key]
-                          : ""
-                      } ${ICON_HOVER_CLASS[feat.key]}`}
-                    />
-                    <h3 className="text-[16px] font-semibold leading-[24px] text-[#1a1c19]">
-                      {feat.title}
-                    </h3>
-                    <p className="text-[13px] leading-[18px] tracking-[0.1px] text-[#3f493f]">
-                      {feat.description}
+                  <div className="mt-6 sm:mt-14">
+                    <p className="font-display text-[15px] font-bold leading-tight sm:text-[22px]">
+                      Fresh Pepper Crates
+                    </p>
+                    <p className="mt-1 font-mono-num text-[11px] text-[#fff1ed] sm:text-[12px]">
+                      GH₵ 42 · 15 kg
                     </p>
                   </div>
+                </button>
+
+                {/* Right tilted mint pass */}
+                <button
+                  type="button"
+                  onClick={() => openQuickRequestById("apem-plantains")}
+                  className="absolute right-1 top-2 z-10 w-[148px] rotate-6 rounded-[20px] bg-[#c4edc6] p-3.5 text-left text-[#1a1c19] shadow-[0_18px_36px_rgba(13,34,22,0.1)] transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-3 sm:right-2 sm:top-4 sm:w-[235px] sm:rounded-[24px] sm:p-6"
+                >
+                  <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.06em] text-[#00652c] sm:text-[11px]">
+                    SAT · TECHIMAN
+                  </span>
+                  <div className="mt-6 sm:mt-16">
+                    <p className="font-display text-[15px] font-bold leading-tight sm:text-[22px]">
+                      Apem Plantains &amp; Yam
+                    </p>
+                    <p className="mt-1 font-mono-num text-[11px] text-[#3f493f] sm:text-[12px]">
+                      GH₵ 110 · 50 kg
+                    </p>
+                  </div>
+                </button>
+
+                {/* Center elevated foreground harvest pass with sharp photograph */}
+                <div className="animate-ag-hero-card relative z-20 mt-14 w-[206px] rounded-[22px] border border-[#becabc]/60 bg-white p-3.5 shadow-[0_26px_54px_rgba(13,34,22,0.16)] min-[390px]:w-[228px] sm:mt-20 sm:w-[290px] sm:rounded-[26px] sm:p-5">
+                  <div className="relative h-[106px] w-full overflow-hidden rounded-[16px] bg-[#f4f4ef] sm:h-[150px] sm:rounded-[18px]">
+                    <img
+                      src="/assets/figma/ebe7ec1f2aaa0ef1.png"
+                      alt="Farm workers harvesting fresh local produce"
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="absolute left-2 top-2 rounded-full bg-[#00652c]/90 px-2.5 py-0.5 font-mono-num text-[10px] font-medium text-white backdrop-blur-xs sm:left-2.5 sm:top-2.5 sm:text-[11px]">
+                      TODAY · KUMASI
+                    </span>
+                  </div>
+                  <div className="mt-3 sm:mt-3.5">
+                    <p className="font-display text-[17px] font-bold leading-tight text-[#1a1c19] sm:text-[22px]">
+                      Fresh Roma Tomatoes
+                    </p>
+                    <p className="mt-1 font-mono-num text-[12px] font-semibold text-[#00652c] sm:text-[13px]">
+                      GH₵ 65.00 · 25 kg crate
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => openQuickRequestById("roma-tomatoes")}
+                      className="mt-2.5 inline-flex items-center rounded-full bg-[#00652c] px-3.5 py-1.5 text-[12px] font-semibold text-white transition-all hover:bg-[#005223] active:scale-95 sm:mt-3.5 sm:px-4 sm:py-2 sm:text-[13px]"
+                    >
+                      Request crate
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Full-Bleed Dual-Row Harvest & Hub Marquee */}
+        <section className="ag-marquee-track w-full overflow-hidden py-4">
+          {/* Row 1 scrolling left */}
+          <div className="flex w-max animate-ag-marquee-left gap-4 px-2">
+            {[...MARQUEE_ROW_ONE, ...MARQUEE_ROW_ONE].map((card, i) => (
+              <button
+                key={`r1-${i}`}
+                type="button"
+                onClick={() => openQuickRequestById(card.listingId)}
+                className={`flex min-w-[205px] flex-col justify-between rounded-[20px] p-4 text-left shadow-xs transition-transform duration-200 hover:-translate-y-1 sm:min-w-[265px] sm:p-5 ${card.bg}`}
+              >
+                <span
+                  className={`font-mono-num text-[11px] font-semibold uppercase tracking-[0.04em] ${card.subClass}`}
+                >
+                  {card.tag}
+                </span>
+                <div className="mt-7">
+                  <p className="font-display text-[19px] font-bold leading-snug">
+                    {card.title}
+                  </p>
+                  <p className={`mt-1 text-[12px] ${card.subClass}`}>
+                    {card.sub}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Row 2 scrolling right */}
+          <div className="mt-4 flex w-max animate-ag-marquee-right gap-4 px-2">
+            {[...MARQUEE_ROW_TWO, ...MARQUEE_ROW_TWO].map((card, i) => (
+              <Link
+                key={`r2-${i}`}
+                href="/buyer/browse"
+                className={`flex min-w-[205px] flex-col justify-between rounded-[20px] p-4 shadow-xs transition-transform duration-200 hover:-translate-y-1 sm:min-w-[265px] sm:p-5 ${card.bg}`}
+              >
+                <span
+                  className={`font-mono-num text-[11px] font-semibold uppercase tracking-[0.04em] ${card.subClass}`}
+                >
+                  {card.tag}
+                </span>
+                <div className="mt-7">
+                  <p className="font-display text-[19px] font-bold leading-snug">
+                    {card.title}
+                  </p>
+                  <p className={`mt-1 text-[12px] ${card.subClass}`}>
+                    {card.sub}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. Everything You Need to Trade (4 Bold Color-Blocked Feature Bento Cards) */}
+        <section
+          id="features"
+          className="mx-auto w-full max-w-[1280px] px-4 pb-10 pt-14 sm:px-6 sm:pb-14 sm:pt-20"
+        >
+          <RevealOnScroll>
+            <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-[#1a1c19] sm:text-[42px] sm:leading-[48px]">
+              Everything you need to harvest &amp; buy.
+            </h2>
+          </RevealOnScroll>
+
+          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURE_CARDS.map((card, idx) => (
+              <RevealOnScroll
+                key={card.title}
+                delayMs={idx * 90}
+                onReveal={() =>
+                  setRevealedTrust((prev) =>
+                    prev[card.key] ? prev : { ...prev, [card.key]: true }
+                  )
+                }
+              >
+                <div
+                  className={`group flex h-full min-h-[205px] flex-col justify-between rounded-[24px] p-6 shadow-xs transition-transform duration-300 hover:-translate-y-1.5 ${card.bg} ${card.text}`}
+                >
+                  <div className="flex items-start justify-between">
+                    <h3 className="font-display text-[22px] font-bold leading-[27px]">
+                      {card.title}
+                    </h3>
+                    <div className="ml-3 flex size-9 shrink-0 items-center justify-center rounded-full bg-white/90">
+                      <img
+                        src={card.icon}
+                        alt=""
+                        width={18}
+                        height={18}
+                        className={`h-[18px] w-[18px] ${
+                          revealedTrust[card.key] ? card.iconAnim : ""
+                        }`}
+                      />
+                    </div>
+                  </div>
+                  <p className={`mt-5 text-[14px] leading-[21px] ${card.muted}`}>
+                    {card.description}
+                  </p>
+                </div>
+              </RevealOnScroll>
+            ))}
+          </div>
+        </section>
+
+        {/* 5. Today's Standardized Produce Listings (Clean Cards + Animated Filter Pill) */}
+        <section
+          id="market"
+          className="mx-auto flex w-full max-w-[1280px] flex-col gap-7 px-4 py-12 sm:px-6 sm:py-16"
+        >
+          <RevealOnScroll>
+            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+              <div>
+                <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-[#1a1c19] sm:text-[40px] sm:leading-[46px]">
+                  What&apos;s fresh today
+                </h2>
+                <p className="mt-2 max-w-[580px] text-[15px] leading-[22px] text-[#3f493f]">
+                  Transparent weights, verified farm gates, and instant crate
+                  booking across Ghana&apos;s regional markets.
+                </p>
+              </div>
+
+              <div
+                ref={filterGroupRef}
+                className="relative flex flex-wrap items-center gap-2"
+                role="group"
+                aria-label="Filter produce by category"
+              >
+                {pillRect.width > 0 && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: `${pillRect.width}px`,
+                      height: `${pillRect.height}px`,
+                      transform: `translate3d(${pillRect.left}px, ${pillRect.top}px, 0)`,
+                    }}
+                    className="pointer-events-none absolute left-0 top-0 z-0 rounded-full bg-[#00652c] transition-all duration-300 ease-out"
+                  />
+                )}
+                {CATEGORIES.map((category) => {
+                  const active = selectedCategory === category;
+                  const fallbackBg =
+                    pillRect.width === 0 && active
+                      ? "bg-[#00652c]"
+                      : active
+                      ? "bg-transparent"
+                      : "bg-white hover:bg-[#e4f5ea]";
+                  return (
+                    <button
+                      key={category}
+                      ref={(el) => {
+                        filterBtnRefs.current[category] = el;
+                      }}
+                      type="button"
+                      onClick={() => setSelectedCategory(category)}
+                      className={`relative z-10 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors duration-200 ${fallbackBg} ${
+                        active ? "text-white" : "text-[#1a1c19]"
+                      }`}
+                    >
+                      {category}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </RevealOnScroll>
+
+          {visibleListings.length === 0 ? (
+            <div className="animate-ag-card-pop flex flex-col items-center justify-between gap-4 rounded-[22px] bg-white p-7 text-center shadow-xs sm:flex-row sm:text-left">
+              <div>
+                <p className="font-display text-[20px] font-bold text-[#1a1c19]">
+                  More {selectedCategory.toLowerCase()} in the live marketplace
+                </p>
+                <p className="text-[14px] text-[#3f493f]">
+                  Open Buyer Marketplace for Fresh Okra, leafy greens, and
+                  today&apos;s farm-gate crates.
+                </p>
+              </div>
+              <Link
+                href="/buyer/browse"
+                className="rounded-full bg-[#00652c] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#005223]"
+              >
+                Open Marketplace
+              </Link>
+            </div>
+          ) : (
+            <div
+              key={selectedCategory}
+              className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+            >
+              {visibleListings.map((item, idx) => (
+                <RevealOnScroll
+                  key={item.id}
+                  variant="sprout"
+                  delayMs={idx * 100}
+                  className="h-full"
+                >
+                  <article className="animate-ag-card-pop group flex h-full flex-col justify-between overflow-hidden rounded-[24px] bg-white shadow-[0_4px_16px_rgba(13,34,22,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(13,34,22,0.1)]">
+                    <div>
+                      <div className="relative h-[220px] w-full overflow-hidden bg-[#e4f5ea]">
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                        />
+                        {item.rating && (
+                          <div className="absolute right-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 shadow-xs backdrop-blur-xs">
+                            <img
+                              src="/assets/figma/c99e63842e1e62fd.svg"
+                              alt=""
+                              width={14}
+                              height={14}
+                              className="h-[14px] w-[14px]"
+                            />
+                            <span className="font-mono-num text-[12px] font-semibold text-[#1a1c19]">
+                              {item.rating}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="p-6">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-full bg-[#c4edc6] px-2.5 py-0.5 text-[11px] font-semibold text-[#00652c]">
+                            {item.location}
+                          </span>
+                          {item.verified && (
+                            <span className="text-[11px] font-semibold text-[#496d4d]">
+                              Verified Grower
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="mt-3 font-display text-[22px] font-bold leading-tight text-[#1a1c19]">
+                          {item.name}
+                        </h3>
+                        <p className="mt-1 text-[13px] text-[#3f493f]">
+                          {item.farm}
+                        </p>
+                        <p className="mt-3 font-mono-num text-[16px] font-semibold text-[#00652c]">
+                          GH₵ {item.priceGhs.toFixed(2)}{" "}
+                          <span className="text-[13px] font-normal text-[#3f493f]">
+                            / {item.weightKg} kg
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 border-t border-[#f4f4ef] px-6 py-4">
+                      <span className="text-[12px] font-medium text-[#3f493f]">
+                        {item.pickupWindow}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveRequest(item);
+                          setRequestQty(5);
+                          setRequestSubmitted(false);
+                        }}
+                        className="rounded-full bg-[#00652c] px-4 py-2 text-[13px] font-semibold text-white transition-all hover:bg-[#005223] active:scale-95"
+                      >
+                        Request order
+                      </button>
+                    </div>
+                  </article>
                 </RevealOnScroll>
               ))}
             </div>
-          </div>
+          )}
+        </section>
 
-          {/* 7. Weather Panel */}
-          <div className="flex flex-col gap-5 rounded-[20px] border border-[#becabc] bg-white p-5 shadow-[0_1px_1px_rgba(0,0,0,0.05)] sm:gap-6 sm:p-8 lg:col-span-6">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex flex-col gap-1">
-                <span className="text-[12px] font-semibold leading-[14px] tracking-[0.3px] text-[#9f3000]">
-                  Weather-Informed Planning
-                </span>
-                <h3 className="font-display text-[21px] font-semibold leading-[28px] tracking-[-0.1px] text-[#1a1c19] sm:text-[24px] sm:leading-[30px]">
-                  Regional Harvest &amp; Pickup Outlook
-                </h3>
-              </div>
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#c5430f] sm:size-11">
-                <img
-                  src="/assets/figma/9185892984e84dc2.svg"
-                  alt=""
-                  width={24}
-                  height={24}
-                  className="h-5 w-5 sm:h-6 sm:w-6"
-                />
+        {/* 6. Direct in 3 Steps (Signature Animated Truck Path + Z-Style Numbered Cards) */}
+        <section
+          id="how-it-works"
+          className="mx-auto w-full max-w-[1280px] px-4 py-12 sm:px-6 sm:py-16"
+        >
+          <RevealOnScroll>
+            <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-[#1a1c19] sm:text-[42px] sm:leading-[48px]">
+              Live in 3 steps.
+            </h2>
+          </RevealOnScroll>
+
+          <ThreeStepJourney steps={FLOW_STEPS} />
+        </section>
+
+        {/* 7. Wide Emerald Showcase Banner + Regional Weather Hubs */}
+        <section
+          id="regional-weather"
+          className="mx-auto w-full max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14"
+        >
+          <div className="rounded-[24px] bg-[#00652c] p-5 text-white shadow-[0_18px_40px_rgba(0,101,44,0.18)] sm:rounded-[28px] sm:p-12">
+            <div className="mx-auto max-w-[680px] text-center">
+              <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-white sm:text-[44px] sm:leading-[50px]">
+                From Aburi to every market.
+              </h2>
+              <p className="mt-3 text-[15px] leading-[24px] text-[#d3ffd5] sm:text-[17px]">
+                Local farmers, standardized weights, and live Mobile Money
+                settlements connected across Ghana&apos;s agricultural corridors.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+                {REGIONAL_PILLS.map((hub) => (
+                  <span
+                    key={hub.name}
+                    className={`rounded-full px-4 py-1.5 text-[13px] font-semibold shadow-xs ${hub.style}`}
+                  >
+                    {hub.name}
+                  </span>
+                ))}
               </div>
             </div>
 
-            <RevealOnScroll variant="slide-left">
-              <div className="flex items-start gap-3 rounded-[12px] bg-[#c5430f] p-3.5 sm:gap-4 sm:p-4">
-                <img
-                  src="/assets/figma/b60ee1547bfe9fd6.svg"
-                  alt=""
-                  width={22}
-                  height={22}
-                  className="mt-0.5 h-[22px] w-[22px] shrink-0"
-                />
-                <div className="flex flex-col gap-1 text-[#fff1ed]">
-                  <p className="text-[16px] font-semibold leading-6">
-                    Afternoon Rain Advisory • Ashanti Belt
-                  </p>
-                  <p className="text-[13px] leading-[18px] tracking-[0.1px]">
-                    Moderate showers expected between 16:00 and 18:30. Farmers
-                    and buyers are advised to complete open-crate pickups before
-                    14:30.
-                  </p>
-                </div>
-              </div>
-            </RevealOnScroll>
-
-            <div className="divide-y divide-[#becabc] border-t border-[#becabc]">
+            {/* Live Weather Hub Outlook */}
+            <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
               {WEATHER_HUBS.map((hub) => (
                 <div
                   key={hub.name}
-                  className="flex flex-wrap items-center justify-between gap-2 py-3"
+                  className={`flex items-center justify-between gap-3 rounded-[18px] p-4 ${
+                    hub.alert
+                      ? "bg-[#c5430f] text-white"
+                      : "bg-[#005223] text-white"
+                  }`}
                 >
-                  <div className="flex items-center gap-2">
-                    <div className="relative flex size-5 items-center justify-center">
+                  <div className="flex items-center gap-3">
+                    <div className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-white">
                       <img
                         src={hub.icon}
                         alt=""
-                        width={20}
-                        height={20}
-                        className={`h-5 w-5 ${
+                        width={18}
+                        height={18}
+                        className={`h-[18px] w-[18px] ${
                           hub.alert ? "" : "animate-ag-sun-spin-desktop"
                         }`}
                       />
                       {hub.alert && (
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute -bottom-1.5 left-0.5 flex gap-[3px]"
+                          className="pointer-events-none absolute -bottom-1.5 left-1.5 flex gap-[3px]"
                         >
-                          <span className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#9f3000]" />
+                          <span className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#fff1ed]" />
                           <span
                             style={{ animationDelay: "0.35s" }}
-                            className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#9f3000]"
-                          />
-                          <span
-                            style={{ animationDelay: "0.7s" }}
-                            className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#9f3000]"
+                            className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#fff1ed]"
                           />
                         </div>
                       )}
                     </div>
-                    <span className="text-[16px] font-semibold leading-6 text-[#1a1c19]">
-                      {hub.name}
-                    </span>
+                    <div>
+                      <p className="text-[14px] font-semibold">{hub.name}</p>
+                      <p className="font-mono-num text-[12px] text-white/85">
+                        {hub.forecast}
+                      </p>
+                    </div>
                   </div>
-                  <span
-                    className={`font-mono-num text-[12px] font-medium leading-4 tracking-[0.1px] ${
-                      hub.alert ? "text-[#9f3000]" : "text-[#3f493f]"
-                    }`}
-                  >
-                    {hub.forecast}
-                  </span>
+                  {hub.alert && (
+                    <span className="shrink-0 rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold">
+                      Load early
+                    </span>
+                  )}
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 8. Agriculture Newsletter & Digest */}
-        <section id="newsletter" className="mx-auto w-full max-w-[1280px] px-4 sm:px-6">
-          <div className="relative grid grid-cols-1 items-center gap-6 overflow-hidden rounded-[20px] bg-[#00652c] p-6 sm:gap-8 sm:p-12 lg:grid-cols-12">
-            {/* Soft floating background leaves */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 overflow-hidden"
-            >
-              <svg
-                viewBox="0 0 22 22"
-                fill="none"
-                className="animate-ag-leaf-drift absolute left-[8%] top-[14%] h-9 w-9 text-[#d3ffd5] opacity-[0.09]"
-              >
-                <path
-                  d="M10.3 20.1C7.2 19.7 2.8 17 2.8 12.8c0-4.2 3.8-7.4 15.4-8 .3 6.2-.5 10.6-2.5 13-1.4 1.6-3.3 2.3-5.4 2.3Z"
-                  fill="currentColor"
-                />
-              </svg>
-              <svg
-                viewBox="0 0 22 22"
-                fill="none"
-                style={{ animationDelay: "2s", animationDuration: "10s" }}
-                className="animate-ag-leaf-drift absolute bottom-[12%] left-[44%] hidden h-12 w-12 text-[#d3ffd5] opacity-[0.08] sm:block"
-              >
-                <path
-                  d="M10.3 20.1C7.2 19.7 2.8 17 2.8 12.8c0-4.2 3.8-7.4 15.4-8 .3 6.2-.5 10.6-2.5 13-1.4 1.6-3.3 2.3-5.4 2.3Z"
-                  fill="currentColor"
-                />
-              </svg>
-              <svg
-                viewBox="0 0 22 22"
-                fill="none"
-                style={{ animationDelay: "3.5s", animationDuration: "9s" }}
-                className="animate-ag-leaf-drift absolute right-[12%] top-[16%] h-8 w-8 text-[#d3ffd5] opacity-[0.1]"
-              >
-                <path
-                  d="M10.3 20.1C7.2 19.7 2.8 17 2.8 12.8c0-4.2 3.8-7.4 15.4-8 .3 6.2-.5 10.6-2.5 13-1.4 1.6-3.3 2.3-5.4 2.3Z"
-                  fill="currentColor"
-                />
-              </svg>
-              <svg
-                viewBox="0 0 22 22"
-                fill="none"
-                style={{ animationDelay: "1.2s", animationDuration: "11s" }}
-                className="animate-ag-leaf-drift absolute bottom-[10%] right-[6%] hidden h-10 w-10 text-[#d3ffd5] opacity-[0.08] sm:block"
-              >
-                <path
-                  d="M10.3 20.1C7.2 19.7 2.8 17 2.8 12.8c0-4.2 3.8-7.4 15.4-8 .3 6.2-.5 10.6-2.5 13-1.4 1.6-3.3 2.3-5.4 2.3Z"
-                  fill="currentColor"
-                />
-              </svg>
-            </div>
+        {/* 8. Split FAQ Accordion + Harvest Digest Card */}
+        <section
+          id="faq"
+          className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-start gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12"
+        >
+          {/* Left 7 cols: Interactive FAQ Accordion */}
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-[#1a1c19] sm:text-[40px] sm:leading-[46px]">
+              Got questions?
+            </h2>
 
-            <div className="relative z-10 flex flex-col gap-2 lg:col-span-7">
-              <span className="text-[12px] font-semibold leading-[14px] tracking-[0.3px] text-[#d3ffd5]">
-                Agriculture News &amp; Market Updates
-              </span>
-              <h2 className="font-display text-[26px] font-semibold leading-[32px] tracking-[-0.5px] text-white sm:text-[40px] sm:leading-[46px]">
-                Get weekly harvest prices
-                <br />
-                and weather notices.
-              </h2>
-              <p className="max-w-[560px] text-[15px] leading-[22px] text-[#d3ffd5]">
-                Join local farmers and market buyers receiving plain-language
-                crop price summaries, seasonal planting tips, and severe-weather
-                alerts.
-              </p>
+            <div className="mt-6 flex flex-col gap-3">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={item.q}
+                    className="overflow-hidden rounded-[18px] bg-white shadow-[0_2px_8px_rgba(13,34,22,0.04)]"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left text-[15px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea]/40"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <ChevronRight
+                          className={`h-4 w-4 shrink-0 text-[#00652c] transition-transform duration-200 ${
+                            isOpen ? "rotate-90" : ""
+                          }`}
+                        />
+                        <span>{item.q}</span>
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-4 pl-11 text-[14px] leading-[21px] text-[#3f493f]">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
+          </div>
 
-            <div className="relative z-10 lg:col-span-5">
-              {subscribed ? (
-                <div className="animate-ag-card-pop flex items-start gap-3.5 rounded-[16px] border border-[#c4edc6]/45 bg-[#004e22] p-5 text-white shadow-sm">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#c4edc6] text-[#00652c]">
+          {/* Right 5 cols: Harvest Digest Card (Page 2 Say Hi Inspiration in Mint/Terracotta) */}
+          <div className="relative overflow-hidden rounded-[24px] bg-[#c4edc6] p-5 text-[#1a1c19] shadow-[0_8px_24px_rgba(13,34,22,0.06)] sm:rounded-[26px] sm:p-8 lg:col-span-5">
+            <h3 className="font-display text-[24px] font-extrabold leading-tight text-[#1a1c19] sm:text-[26px]">
+              Still curious? Get our Monday digest.
+            </h3>
+            <p className="mt-2 text-[14px] leading-[20px] text-[#3f493f]">
+              Weekly regional crate prices and early storm notices straight to
+              your inbox.
+            </p>
+
+            {subscribed ? (
+              <div className="animate-ag-card-pop mt-6 rounded-[18px] bg-[#00652c] p-5 text-white">
+                <div className="flex items-center gap-3">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#c4edc6] text-[#00652c]">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
-                      className="h-5 w-5"
+                      className="h-4.5 w-4.5"
                       aria-hidden="true"
                     >
                       <path
                         d="M5 13l4 4L19 7"
                         stroke="currentColor"
-                        strokeWidth="2.4"
+                        strokeWidth="2.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         className="animate-ag-tick-draw"
                       />
                     </svg>
                   </span>
-                  <div className="flex-1">
-                    <p className="font-display text-[17px] font-semibold leading-tight text-white">
-                      You&apos;re subscribed!
+                  <div>
+                    <p className="font-display text-[17px] font-bold">
+                      Subscribed cleanly!
                     </p>
-                    <p className="mt-1 text-[13px] leading-[18px] text-[#d3ffd5]">
-                      Your first Monday morning harvest price &amp; weather
-                      digest is on the way.
+                    <p className="text-[12px] text-[#c4edc6]">
+                      Your Monday market price brief is on the way.
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setSubscribed(false)}
-                      className="mt-2.5 text-[12px] font-semibold text-[#c4edc6] underline-offset-2 hover:underline"
-                    >
-                      Add another email address
-                    </button>
                   </div>
                 </div>
-              ) : (
-                <form
-                  onSubmit={handleSubscribe}
-                  className="flex flex-col gap-2"
+                <button
+                  type="button"
+                  onClick={() => setSubscribed(false)}
+                  className="mt-3 text-[12px] font-semibold text-[#c4edc6] underline-offset-2 hover:underline"
                 >
-                  <label className="flex flex-col gap-1.5">
-                    <span className="text-[13px] font-semibold leading-[18px] tracking-[0.2px] text-white">
-                      Email address
-                    </span>
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                      <div className="relative flex-1">
-                        <img
-                          src="/assets/figma/521ff9c19e4e9f19.svg"
-                          alt=""
-                          width={20}
-                          height={20}
-                          className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2"
-                        />
-                        <input
-                          type="email"
-                          required
-                          value={newsletterEmail}
-                          onChange={(e) => setNewsletterEmail(e.target.value)}
-                          placeholder="you@example.com"
-                          className="w-full rounded-full border border-[#becabc] bg-white py-3.5 pl-11 pr-4 text-[15px] text-[#1a1c19] placeholder:text-[#6f7a6e] focus:outline-none focus:ring-2 focus:ring-[#c4edc6]"
-                        />
-                      </div>
-                      <button
-                        type="submit"
-                        className="rounded-full bg-[#9f3000] px-6 py-3.5 text-[15px] font-semibold leading-5 tracking-[0.1px] text-white transition-all hover:bg-[#822700] active:scale-[0.98]"
-                      >
-                        Subscribe
-                      </button>
-                    </div>
-                  </label>
-                  <p className="text-[13px] leading-[18px] tracking-[0.1px] text-[#d3ffd5]">
-                    One concise digest every Monday morning. Unsubscribe
-                    anytime.
-                  </p>
-                </form>
-              )}
+                  Add another email
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="mt-6 space-y-3.5">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[12px] font-semibold text-[#1a1c19]">
+                    Your name or farm
+                  </span>
+                  <input
+                    type="text"
+                    value={digestName}
+                    onChange={(e) => setDigestName(e.target.value)}
+                    placeholder="Kofi Mensah Farms"
+                    className="w-full rounded-[14px] border border-[#1a1c19] bg-white px-4 py-2.5 text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[12px] font-semibold text-[#1a1c19]">
+                    Email address
+                  </span>
+                  <input
+                    type="email"
+                    required
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full rounded-[14px] border border-[#1a1c19] bg-white px-4 py-2.5 text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+                  />
+                </label>
+                <button
+                  type="submit"
+                  className="mt-1 w-full rounded-full bg-[#00652c] py-3 text-[14px] font-semibold text-white transition-all hover:bg-[#005223] active:scale-[0.98]"
+                >
+                  Send &amp; subscribe
+                </button>
+              </form>
+            )}
+          </div>
+        </section>
+
+        {/* 9. Bottom Emerald CTA Banner */}
+        <section className="mx-auto w-full max-w-[1280px] px-4 pb-12 pt-4 sm:px-6 sm:pb-20">
+          <div className="rounded-[24px] bg-[#00652c] px-5 py-10 text-center text-white sm:rounded-[28px] sm:px-12 sm:py-16">
+            <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-white sm:text-[44px] sm:leading-[50px]">
+              Ready to harvest &amp; trade direct?
+            </h2>
+            <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link
+                href="/signup"
+                className="rounded-full bg-[#c4edc6] px-7 py-3.5 text-[15px] font-semibold text-[#1a1c19] transition-transform hover:-translate-y-0.5 hover:bg-white"
+              >
+                Create free account
+              </Link>
+              <Link
+                href="/buyer/browse"
+                className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/20"
+              >
+                Explore marketplace
+              </Link>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="w-full border-t border-[#becabc] bg-[#f4f4ef] pb-12 pt-px sm:pb-20">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-6 px-4 py-8 sm:flex-row sm:items-center sm:px-6 sm:py-10">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-[#00652c]">
-              <img
-                src="/assets/figma/9fc26512be9393e0.svg"
-                alt="Agrilink"
-                width={18}
-                height={18}
-                className="h-[18px] w-[18px]"
-              />
-            </div>
-            <span className="font-display text-[16px] font-semibold text-[#1a1c19]">
-              Agrilink
-            </span>
-            <span className="text-[13px] tracking-[0.1px] text-[#3f493f]">
-              • Farm-to-Market Produce Exchange
-            </span>
+      {/* Bold Editorial Footer (Normal Green) */}
+      <footer className="w-full bg-[#00652c] py-10 text-white sm:py-16">
+        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-8 px-4 sm:gap-10 sm:px-6 lg:flex-row lg:items-end">
+          <div>
+            <p className="font-display text-[30px] font-extrabold leading-none tracking-[-0.03em] text-[#c4edc6] sm:text-[54px]">
+              See you at pickup.
+            </p>
+            <p className="mt-3 text-[13px] text-white/75 sm:mt-4">
+              Agrilink Produce Exchange · Ghana Direct Farm-to-Market
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-[13px] tracking-[0.1px] text-[#3f493f] sm:gap-6">
-            <Link href="/buyer/browse" className="hover:text-[#00652c]">
-              Produce Listings
-            </Link>
-            <Link href="/buyer/pickups" className="hover:text-[#00652c]">
-              Pickup Scheduling
-            </Link>
-            <Link href="/signup?role=farmer" className="hover:text-[#00652c]">
-              Seller Verification
-            </Link>
-            <a href="#weather-alerts" className="hover:text-[#00652c]">
-              Weather Digest
-            </a>
+          <div className="grid grid-cols-2 gap-6 text-[13px] sm:grid-cols-3 sm:gap-12">
+            <div className="flex flex-col gap-2">
+              <span className="font-semibold text-[#ffb399]">Market</span>
+              <Link href="/buyer/browse" className="text-white/80 hover:text-white">
+                Produce listings
+              </Link>
+              <Link href="/buyer/pickups" className="text-white/80 hover:text-white">
+                Pickup hubs
+              </Link>
+              <Link href="/signup?role=farmer" className="text-white/80 hover:text-white">
+                List a harvest
+              </Link>
+            </div>
+            <div className="flex flex-col gap-2">
+              <span className="font-semibold text-[#c4edc6]">Portals</span>
+              <Link href="/farmer" className="text-white/80 hover:text-white">
+                Farmer dashboard
+              </Link>
+              <Link href="/buyer" className="text-white/80 hover:text-white">
+                Buyer dashboard
+              </Link>
+              <Link href="/login" className="text-white/80 hover:text-white">
+                Sign in
+              </Link>
+            </div>
+            <div className="flex flex-col gap-2">
+              <span className="font-semibold text-[#b2e7d2]">Support</span>
+              <a href="#faq" className="text-white/80 hover:text-white">
+                FAQ
+              </a>
+              <a href="#regional-weather" className="text-white/80 hover:text-white">
+                Weather outlook
+              </a>
+            </div>
           </div>
         </div>
       </footer>
 
-      {/* Quick Request Order Modal (Animated tick ONLY on successful submission) */}
+      {/* Quick Request Order Modal (Animated checkmark on submit) */}
       {activeRequest && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[2px]">
-          <div className="animate-ag-card-pop max-h-[90dvh] w-full max-w-[440px] overflow-y-auto rounded-[20px] border border-[#becabc] bg-white p-5 shadow-xl sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-xs">
+          <div className="animate-ag-card-pop max-h-[90dvh] w-full max-w-[440px] overflow-y-auto rounded-[24px] bg-white p-5 shadow-2xl sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="rounded-[8px] bg-[#c4edc6] px-2.5 py-1 text-[12px] font-semibold text-[#496d4d]">
+                <span className="rounded-full bg-[#c4edc6] px-3 py-1 text-[11px] font-semibold text-[#00652c]">
                   Order Request
                 </span>
-                <h3 className="mt-2 font-display text-[22px] font-semibold text-[#1a1c19]">
+                <h3 className="mt-2 font-display text-[22px] font-bold text-[#1a1c19]">
                   {activeRequest.name}
                 </h3>
                 <p className="text-[13px] text-[#3f493f]">
@@ -985,15 +1298,15 @@ export default function LandingPage() {
               <button
                 type="button"
                 onClick={() => setActiveRequest(null)}
-                className="rounded-full p-1.5 text-[#3f493f] hover:bg-[#f4f4ef]"
+                className="flex size-8 items-center justify-center rounded-full bg-[#f4f4ef] text-[#1a1c19] hover:bg-[#e4f5ea]"
                 aria-label="Close modal"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
             {requestSubmitted ? (
-              <div className="animate-ag-card-pop mt-5 flex flex-col gap-4 rounded-[12px] bg-[#e4f5ea] p-4">
+              <div className="animate-ag-card-pop mt-5 flex flex-col gap-4 rounded-[18px] bg-[#e4f5ea] p-4">
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#00652c] text-white">
                     <svg
@@ -1039,12 +1352,12 @@ export default function LandingPage() {
               </div>
             ) : (
               <div className="mt-5 flex flex-col gap-4">
-                <div className="flex items-center justify-between rounded-[12px] bg-[#f4f4ef] p-3.5">
+                <div className="flex items-center justify-between rounded-[14px] bg-[#f4f4ef] p-3.5">
                   <span className="text-[13px] text-[#3f493f]">
                     Unit price ({activeRequest.weightKg} kg)
                   </span>
                   <span className="font-mono-num text-[15px] font-semibold text-[#00652c]">
-                    GHS {activeRequest.priceGhs.toFixed(2)}
+                    GH₵ {activeRequest.priceGhs.toFixed(2)}
                   </span>
                 </div>
                 <label className="flex flex-col gap-1.5">
@@ -1059,15 +1372,15 @@ export default function LandingPage() {
                     onChange={(e) =>
                       setRequestQty(Math.max(1, Number(e.target.value) || 1))
                     }
-                    className="rounded-[10px] border border-[#becabc] px-3.5 py-2.5 font-mono-num text-[15px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+                    className="rounded-[12px] border border-[#1a1c19] px-3.5 py-2.5 font-mono-num text-[15px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
                   />
                 </label>
-                <div className="flex items-center justify-between border-t border-[#becabc] pt-3">
+                <div className="flex items-center justify-between border-t border-[#f4f4ef] pt-3">
                   <span className="text-[14px] font-medium text-[#3f493f]">
                     Estimated total
                   </span>
                   <span className="font-mono-num text-[18px] font-semibold text-[#00652c]">
-                    GHS {(activeRequest.priceGhs * requestQty).toFixed(2)}
+                    GH₵ {(activeRequest.priceGhs * requestQty).toFixed(2)}
                   </span>
                 </div>
                 <button
