@@ -179,14 +179,19 @@ export function PortalShell({ role, children }: PortalShellProps) {
           </Link>
         </div>
 
-        <div className="flex items-center justify-between text-[11px] font-semibold text-[#3f493f]">
+        <div className="flex items-center justify-between text-[12px] font-semibold text-[#3f493f]">
           <Link
             href={role === "farmer" ? "/buyer" : "/farmer"}
-            className="hover:text-[#00652c] hover:underline"
+            onClick={() => setMobileOpen(false)}
+            className="py-1.5 hover:text-[#00652c] hover:underline"
           >
             Switch to {role === "farmer" ? "Buyer" : "Farmer"}
           </Link>
-          <Link href="/login" className="hover:text-[#00652c] hover:underline">
+          <Link
+            href="/login"
+            onClick={() => setMobileOpen(false)}
+            className="py-1.5 hover:text-[#00652c] hover:underline"
+          >
             Sign out
           </Link>
         </div>
@@ -197,7 +202,7 @@ export function PortalShell({ role, children }: PortalShellProps) {
   return (
     <div className="flex min-h-screen w-full flex-col bg-[#e4f5ea] lg:flex-row">
       {/* Mobile Header */}
-      <header className="flex h-16 items-center justify-between border-b border-[#becabc] bg-[#b2e7d2] px-4 lg:hidden">
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#becabc] bg-[#b2e7d2]/95 px-4 backdrop-blur-sm lg:hidden">
         <Link href="/" className="flex items-center gap-2">
           <div className="flex size-8 items-center justify-center rounded-[8px] bg-[#00652c]">
             <img
@@ -216,7 +221,7 @@ export function PortalShell({ role, children }: PortalShellProps) {
         <button
           type="button"
           onClick={() => setMobileOpen((o) => !o)}
-          className="rounded-lg bg-white/70 p-2 text-[#1a1c19]"
+          className="flex size-10 items-center justify-center rounded-lg bg-white/75 text-[#1a1c19]"
           aria-label="Toggle navigation menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -226,7 +231,7 @@ export function PortalShell({ role, children }: PortalShellProps) {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="w-[256px] border-r border-[#becabc] bg-[#b2e7d2]">
+          <div className="h-dvh w-[264px] max-w-[82vw] overflow-y-auto border-r border-[#becabc] bg-[#b2e7d2]">
             {sidebarContent}
           </div>
           <button
@@ -244,7 +249,7 @@ export function PortalShell({ role, children }: PortalShellProps) {
       </aside>
 
       {/* Main Workspace */}
-      <main className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
         <div className="mx-auto w-full max-w-[960px]">{children}</div>
       </main>
     </div>
