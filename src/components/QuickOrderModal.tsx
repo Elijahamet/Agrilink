@@ -27,7 +27,7 @@ export function QuickOrderModal({ item, onClose }: QuickOrderModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-[440px] rounded-[20px] border border-[#becabc] bg-white p-6 shadow-xl">
+      <div className="max-h-[90dvh] w-full max-w-[440px] overflow-y-auto rounded-[20px] border border-[#becabc] bg-white p-5 shadow-xl sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
@@ -102,7 +102,7 @@ export function QuickOrderModal({ item, onClose }: QuickOrderModalProps) {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="flex flex-col gap-1">
                 <span className="text-[12px] font-semibold text-[#1a1c19]">
                   Quantity
