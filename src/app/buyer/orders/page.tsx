@@ -55,10 +55,10 @@ export default function BuyerOrdersPage() {
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
-            My orders
+          <h1 className="font-display text-[26px] font-extrabold leading-tight tracking-[-0.03em] text-[#1a1c19] min-[380px]:text-[30px] sm:text-[38px]">
+            My Orders
           </h1>
-          <p className="mt-1 text-[14px] leading-[20px] text-[#3f493f]">
+          <p className="mt-1 text-[14px] text-[#3f493f]">
             Track farmer approvals, active handover PINs, and completed market
             deliveries.
           </p>
@@ -93,46 +93,47 @@ export default function BuyerOrdersPage() {
                 className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors ${
                   active
                     ? "bg-[#00652c] text-white"
-                    : "border border-[#becabc] bg-white text-[#1a1c19] hover:bg-[#f4f4ef]"
+                    : "bg-white text-[#1a1c19] hover:bg-[#e4f5ea]"
                 }`}
               >
-                {status === "Confirmed" ? "Confirmed" : status} ({counts[status]}
-                )
+                {status} ({counts[status]})
               </button>
             );
           }
         )}
       </div>
 
-      {/* Buyer Orders List */}
-      <section className="mt-6 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white px-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-6">
+      {/* Pill-Row Orders List (Page 15 Inspired) */}
+      <section className="mt-6 space-y-3">
         {filtered.length === 0 ? (
-          <p className="py-10 text-center text-[14px] text-[#3f493f]">
+          <div className="rounded-[20px] bg-white py-10 text-center text-[14px] text-[#3f493f] shadow-xs">
             No orders match your filter.
-          </p>
+          </div>
         ) : (
           filtered.map((order) => (
             <article
               key={order.id}
-              className="flex flex-col justify-between gap-4 py-5 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgba(13,34,22,0.04)] sm:flex-row sm:items-center sm:px-6 sm:py-4"
             >
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3.5">
                 <img
                   src={order.image}
                   alt={order.produce}
-                  className="size-12 shrink-0 rounded-[10px] object-cover"
+                  className="size-12 shrink-0 rounded-[12px] object-cover"
                 />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-[15px] font-semibold text-[#1a1c19]">
+                    <h2 className="text-[15px] font-bold text-[#1a1c19]">
                       {order.farmName}
                     </h2>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         order.status === "Ready for Pickup" ||
                         order.status === "Confirmed"
-                          ? "bg-[#c4edc6] text-[#496d4d]"
-                          : "bg-[#f4f4ef] text-[#3f493f]"
+                          ? "bg-[#c4edc6] text-[#1a1c19]"
+                          : order.status === "Pending Approval"
+                          ? "bg-[#c5430f] text-white"
+                          : "bg-[#b2e7d2] text-[#1a1c19]"
                       }`}
                     >
                       {order.status}
@@ -156,10 +157,10 @@ export default function BuyerOrdersPage() {
                   order.status === "Confirmed") && (
                   <Link
                     href="/buyer/pickups"
-                    className={`rounded-full px-3.5 py-1.5 font-mono-num text-[12px] font-semibold ${
+                    className={`rounded-full px-4 py-1.5 font-mono-num text-[12px] font-semibold ${
                       order.status === "Ready for Pickup"
                         ? "bg-[#00652c] text-white hover:bg-[#005223]"
-                        : "border border-[#becabc] bg-white text-[#1a1c19] hover:bg-[#f4f4ef]"
+                        : "bg-[#f4f4ef] text-[#00652c] hover:bg-[#c4edc6]"
                     }`}
                   >
                     PIN {order.pin}
@@ -170,7 +171,7 @@ export default function BuyerOrdersPage() {
                   <button
                     type="button"
                     onClick={() => cancelBuyerOrder(order.id)}
-                    className="rounded-full border border-[#becabc] bg-white px-4 py-1.5 text-[12px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
+                    className="rounded-full bg-[#f4f4ef] px-4 py-1.5 text-[12px] font-semibold text-[#1a1c19] hover:bg-[#fff1ed]"
                   >
                     Cancel
                   </button>
@@ -180,7 +181,7 @@ export default function BuyerOrdersPage() {
                   <button
                     type="button"
                     onClick={() => handleReorder(order.produce)}
-                    className="rounded-full border border-[#00652c] bg-white px-4 py-1.5 text-[12px] font-semibold text-[#00652c] hover:bg-[#e4f5ea]"
+                    className="rounded-full bg-[#00652c] px-4 py-1.5 text-[12px] font-semibold text-white hover:bg-[#005223]"
                   >
                     Reorder
                   </button>
