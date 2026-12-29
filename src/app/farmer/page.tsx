@@ -62,7 +62,7 @@ export default function FarmerOverviewPage() {
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.4px] text-[#1a1c19]">
+          <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
             Today&apos;s overview
           </h1>
           <p className="mt-1 text-[14px] leading-[20px] text-[#3f493f]">
@@ -81,33 +81,33 @@ export default function FarmerOverviewPage() {
       </div>
 
       {/* Key Metrics */}
-      <section className="mt-7 grid grid-cols-1 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div className="p-6">
+      <section className="mt-5 grid grid-cols-1 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:mt-7 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="p-4 sm:p-6">
           <p className="text-[13px] text-[#3f493f]">Earned This Month</p>
-          <p className="mt-1.5 font-mono-num text-[26px] font-semibold leading-[32px] text-[#1a1c19]">
+          <p className="mt-1.5 font-mono-num text-[22px] font-semibold leading-[28px] text-[#1a1c19] sm:text-[26px] sm:leading-[32px]">
             GH₵ 14,820
           </p>
         </div>
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <p className="text-[13px] text-[#3f493f]">Live Harvest Stock</p>
-          <p className="mt-1.5 font-mono-num text-[26px] font-semibold leading-[32px] text-[#1a1c19]">
+          <p className="mt-1.5 font-mono-num text-[22px] font-semibold leading-[28px] text-[#1a1c19] sm:text-[26px] sm:leading-[32px]">
             {totalLiveCrates} crates
           </p>
         </div>
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <p className="text-[13px] text-[#3f493f]">Next Pickup</p>
-          <p className="mt-1.5 font-mono-num text-[26px] font-semibold leading-[32px] text-[#00652c]">
+          <p className="mt-1.5 font-mono-num text-[22px] font-semibold leading-[28px] text-[#00652c] sm:text-[26px] sm:leading-[32px]">
             Today, 14:00
           </p>
         </div>
       </section>
 
       {/* Single Focused Tabbed Action Card */}
-      <section className="mt-6 rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+      <section className="mt-6 rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
         <div
           role="tablist"
           aria-label="Dashboard sections"
-          className="flex flex-wrap gap-6 border-b border-[#becabc]"
+          className="flex flex-wrap gap-x-5 gap-y-2 border-b border-[#becabc] sm:gap-6"
         >
           <button
             type="button"
@@ -191,7 +191,7 @@ export default function FarmerOverviewPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 sm:justify-end">
+                  <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
                     <span className="font-mono-num text-[15px] font-semibold text-[#1a1c19]">
                       GH₵ {order.amountGhs.toLocaleString()}
                     </span>
@@ -253,7 +253,7 @@ export default function FarmerOverviewPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                   <span className="font-mono-num text-[14px] font-semibold text-[#00652c]">
                     GH₵ {item.priceGhs} / {item.unitPlural.replace("s", "")}
                   </span>
@@ -300,7 +300,7 @@ export default function FarmerOverviewPage() {
 
       {/* Bottom 2-Column Row: Fresh on the market + Aburi Farm Gate */}
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section className="rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] lg:col-span-7">
+        <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6 lg:col-span-7">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-[20px] font-semibold text-[#1a1c19]">
               Fresh on the market
@@ -414,7 +414,7 @@ export default function FarmerOverviewPage() {
       {/* Add Harvest Modal */}
       {newHarvestOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-[440px] rounded-[20px] border border-[#becabc] bg-white p-6 shadow-xl">
+          <div className="max-h-[90dvh] w-full max-w-[440px] overflow-y-auto rounded-[20px] border border-[#becabc] bg-white p-5 shadow-xl sm:p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-[20px] font-semibold text-[#1a1c19]">
                 New Harvest Listing
@@ -441,7 +441,7 @@ export default function FarmerOverviewPage() {
                 />
               </label>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <label className="flex flex-col gap-1">
                   <span className="text-[12px] font-semibold">Category</span>
                   <select
@@ -476,7 +476,7 @@ export default function FarmerOverviewPage() {
                 </label>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <label className="flex flex-col gap-1">
                   <span className="text-[12px] font-semibold">
                     Price (GH₵ / crate)
