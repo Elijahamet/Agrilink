@@ -42,3 +42,58 @@ body {
 .font-mono-num {
   font-family: var(--font-red-hat-mono), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
 }
+
+@keyframes ag-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ag-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes ag-card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-ag-fade-up {
+  animation: ag-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ag-float {
+  animation: ag-float 5s ease-in-out infinite;
+}
+
+.animate-ag-card-pop {
+  animation: ag-card-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ag-fade-up,
+  .animate-ag-float,
+  .animate-ag-card-pop {
+    animation: none !important;
+  }
+}

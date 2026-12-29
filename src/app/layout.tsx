@@ -35,6 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${outfit.variable} ${instrumentSans.variable} ${redHatMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-white text-[#1a1c19] font-sans">
