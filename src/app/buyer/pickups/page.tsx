@@ -50,7 +50,7 @@ export default function BuyerPickupsPage() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.4px] text-[#1a1c19]">
+            <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
               Pickup schedule
             </h1>
             <span className="rounded-full bg-white px-3 py-1 font-mono-num text-[12px] font-medium text-[#3f493f]">
@@ -77,7 +77,7 @@ export default function BuyerPickupsPage() {
         {/* Left 8 Cols: Next Ready Pickup + Schedule */}
         <div className="flex flex-col gap-6 lg:col-span-8">
           {spotlight && (
-            <section className="rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+            <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#00652c]">
                   <span className="size-2 rounded-full bg-[#00652c]" />
@@ -119,17 +119,17 @@ export default function BuyerPickupsPage() {
                   </div>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:shrink-0">
                   <a
                     href={`tel:${spotlight.phone || "0244128890"}`}
-                    className="rounded-full border border-[#becabc] bg-white px-4 py-2 text-[13px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
+                    className="flex-1 rounded-full border border-[#becabc] bg-white px-4 py-2 text-center text-[13px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef] sm:flex-none"
                   >
                     Call Hub
                   </a>
                   <button
                     type="button"
                     onClick={() => setSelectedPin(spotlight.pin)}
-                    className="rounded-full bg-[#00652c] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#005223]"
+                    className="flex-1 rounded-full bg-[#00652c] px-4 py-2 text-center text-[13px] font-semibold text-white hover:bg-[#005223] sm:flex-none"
                   >
                     Show PIN {spotlight.pin}
                   </button>
@@ -170,7 +170,7 @@ export default function BuyerPickupsPage() {
               </div>
             </div>
 
-            <div className="mt-4 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white px-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+            <div className="mt-4 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white px-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-6">
               {filtered.map((pickup) => (
                 <article
                   key={pickup.id}
@@ -236,7 +236,7 @@ export default function BuyerPickupsPage() {
 
         {/* Right 4 Cols: Active Handover PIN + Hubs & driver */}
         <aside className="flex flex-col gap-6 lg:col-span-4">
-          <section className="rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+          <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-[17px] font-semibold text-[#1a1c19]">
                 Active handover PIN
@@ -279,7 +279,7 @@ export default function BuyerPickupsPage() {
             </button>
           </section>
 
-          <section className="rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+          <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
             <h2 className="font-display text-[17px] font-semibold text-[#1a1c19]">
               Hubs &amp; driver
             </h2>
