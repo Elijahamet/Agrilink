@@ -37,7 +37,7 @@ export default function BuyerOverviewPage() {
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.4px] text-[#1a1c19]">
+          <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
             Welcome back, {buyerProfile.businessName}
           </h1>
           <p className="mt-1 text-[14px] leading-[20px] text-[#3f493f]">
@@ -56,28 +56,28 @@ export default function BuyerOverviewPage() {
       </div>
 
       {/* Buying Summary */}
-      <section className="mt-7 grid grid-cols-1 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div className="p-6">
+      <section className="mt-5 grid grid-cols-1 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:mt-7 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="p-4 sm:p-6">
           <p className="text-[13px] text-[#3f493f]">Active Orders</p>
-          <p className="mt-1.5 font-mono-num text-[26px] font-semibold leading-[32px] text-[#1a1c19]">
+          <p className="mt-1.5 font-mono-num text-[22px] font-semibold leading-[28px] text-[#1a1c19] sm:text-[26px] sm:leading-[32px]">
             {upcomingOrders.length}
           </p>
           <p className="mt-1 text-[12px] font-medium text-[#00652c]">
             1 ready for pickup today
           </p>
         </div>
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <p className="text-[13px] text-[#3f493f]">Spent This Month</p>
-          <p className="mt-1.5 font-mono-num text-[26px] font-semibold leading-[32px] text-[#1a1c19]">
+          <p className="mt-1.5 font-mono-num text-[22px] font-semibold leading-[28px] text-[#1a1c19] sm:text-[26px] sm:leading-[32px]">
             GH₵ 8,450
           </p>
           <p className="mt-1 text-[12px] text-[#3f493f]">
             4 completed deliveries
           </p>
         </div>
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <p className="text-[13px] text-[#3f493f]">Saved Farms</p>
-          <p className="mt-1.5 font-mono-num text-[26px] font-semibold leading-[32px] text-[#1a1c19]">
+          <p className="mt-1.5 font-mono-num text-[22px] font-semibold leading-[28px] text-[#1a1c19] sm:text-[26px] sm:leading-[32px]">
             6
           </p>
           <p className="mt-1 text-[12px] text-[#3f493f]">
@@ -87,7 +87,7 @@ export default function BuyerOverviewPage() {
       </section>
 
       {/* Active Orders and Pickups Tabbed Card */}
-      <section className="mt-6 rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+      <section className="mt-6 rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
         <div className="border-b border-[#becabc] pb-4">
           <div
             role="tablist"
@@ -174,7 +174,7 @@ export default function BuyerOverviewPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 sm:justify-end">
+                <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
                   <span className="font-mono-num text-[15px] font-semibold text-[#1a1c19]">
                     GH₵ {order.amountGhs.toLocaleString()}
                   </span>
@@ -238,7 +238,7 @@ export default function BuyerOverviewPage() {
                 </span>
               </div>
 
-              <div className="p-5">
+              <div className="p-4 sm:p-5">
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-display text-[17px] font-semibold text-[#1a1c19]">
                     {item.name}
