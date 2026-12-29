@@ -33,32 +33,33 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
     <div className="flex min-h-screen flex-col bg-white text-[#1a1c19]">
       {/* Minimal Auth Header */}
       <header className="border-b border-[#becabc] bg-white">
-        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-[10px] bg-[#00652c]">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:h-[72px] sm:px-6">
+          <Link href="/" className="flex shrink-0 items-center gap-2">
+            <div className="flex size-8 items-center justify-center rounded-[10px] bg-[#00652c] sm:size-9">
               <img
                 src="/assets/figma/99c2f18bc8660db2.svg"
                 alt="Agrilink"
                 width={20}
                 height={20}
-                className="h-5 w-5"
+                className="h-4.5 w-4.5 sm:h-5 sm:w-5"
               />
             </div>
-            <span className="font-display text-[20px] font-semibold text-[#1a1c19]">
+            <span className="font-display text-[18px] font-semibold text-[#1a1c19] sm:text-[20px]">
               Agrilink
             </span>
           </Link>
 
-          <div className="flex items-center gap-4">
-            <span className="rounded-full bg-[#c4edc6] px-3.5 py-1 text-[12px] font-semibold text-[#496d4d]">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <span className="rounded-full bg-[#c4edc6] px-2.5 py-1 text-[11px] font-semibold text-[#496d4d] sm:px-3.5 sm:text-[12px]">
               {role === "farmer" ? "Farmer Portal" : "Buyer Portal"}
             </span>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#3f493f] hover:text-[#00652c]"
+              className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#3f493f] hover:text-[#00652c] sm:text-[13px]"
             >
-              <ArrowLeft className="h-4 w-4" />
-              Back to Home
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              <span className="hidden min-[380px]:inline">Back to Home</span>
+              <span className="min-[380px]:hidden">Home</span>
             </Link>
           </div>
         </div>
@@ -109,7 +110,7 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
         </aside>
 
         {/* Right Side: Login Form */}
-        <section className="flex flex-col justify-center bg-[#e4f5ea] px-6 py-12 sm:px-12 lg:px-20">
+        <section className="flex flex-col justify-center bg-[#e4f5ea] px-4 py-8 sm:px-12 sm:py-12 lg:px-20">
           <div className="mx-auto w-full max-w-[420px]">
             {/* Portal Switcher */}
             <nav
@@ -146,7 +147,7 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
               </button>
             </nav>
 
-            <h1 className="font-display text-[32px] font-bold tracking-[-0.4px] text-[#1a1c19]">
+            <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
               {role === "farmer"
                 ? "Sign in to your farm account"
                 : "Sign in to your buyer account"}
