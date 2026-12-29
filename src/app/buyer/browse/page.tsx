@@ -51,7 +51,7 @@ export default function BuyerBrowsePage() {
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.4px] text-[#1a1c19]">
+          <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
             Browse produce
           </h1>
           <p className="mt-1 text-[14px] leading-[20px] text-[#3f493f]">
@@ -176,12 +176,12 @@ export default function BuyerBrowsePage() {
                   </button>
                 </div>
 
-                <div className="p-5">
+                <div className="p-4 sm:p-5">
                   <div className="flex items-baseline justify-between gap-2">
                     <h2 className="font-display text-[17px] font-semibold text-[#1a1c19]">
                       {item.name}
                     </h2>
-                    <span className="font-mono-num text-[15px] font-semibold text-[#00652c]">
+                    <span className="shrink-0 font-mono-num text-[15px] font-semibold text-[#00652c]">
                       GH₵ {item.priceGhs}
                     </span>
                   </div>
@@ -194,7 +194,7 @@ export default function BuyerBrowsePage() {
                 </div>
               </div>
 
-              <div className="px-5 pb-5">
+              <div className="px-4 pb-4 sm:px-5 sm:pb-5">
                 <button
                   type="button"
                   onClick={() => setQuickOrderItem(item)}
