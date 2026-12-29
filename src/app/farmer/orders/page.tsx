@@ -36,12 +36,12 @@ export default function FarmerOrdersPage() {
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
+          <h1 className="font-display text-[26px] font-extrabold leading-tight tracking-[-0.03em] text-[#1a1c19] min-[380px]:text-[30px] sm:text-[38px]">
             My Orders
           </h1>
-          <p className="mt-1 text-[14px] leading-[20px] text-[#3f493f]">
-            Confirm incoming requests, prepare crates for pickup, and track
-            completed dispatches.
+          <p className="mt-1 text-[14px] text-[#3f493f]">
+            Confirm incoming requests, prepare crates, and track completed
+            dispatches.
           </p>
         </div>
 
@@ -74,7 +74,7 @@ export default function FarmerOrdersPage() {
                 className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors ${
                   active
                     ? "bg-[#00652c] text-white"
-                    : "border border-[#becabc] bg-white text-[#1a1c19] hover:bg-[#f4f4ef]"
+                    : "bg-white text-[#1a1c19] hover:bg-[#e4f5ea]"
                 }`}
               >
                 {status} ({counts[status]})
@@ -84,34 +84,36 @@ export default function FarmerOrdersPage() {
         )}
       </div>
 
-      {/* Orders List Card */}
-      <section className="mt-6 divide-y divide-[#becabc] rounded-[16px] border border-[#becabc] bg-white px-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-6">
+      {/* Pill-Row Orders List (Page 15 Inspired) */}
+      <section className="mt-6 space-y-3">
         {filtered.length === 0 ? (
-          <p className="py-10 text-center text-[14px] text-[#3f493f]">
+          <div className="rounded-[20px] bg-white py-10 text-center text-[14px] text-[#3f493f] shadow-xs">
             No orders match your current filter.
-          </p>
+          </div>
         ) : (
           filtered.map((order) => (
             <article
               key={order.id}
-              className="flex flex-col justify-between gap-4 py-5 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgba(13,34,22,0.04)] sm:flex-row sm:items-center sm:px-6 sm:py-4"
             >
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3.5">
                 <img
                   src={order.image}
                   alt={order.produce}
-                  className="size-12 shrink-0 rounded-[10px] object-cover"
+                  className="size-12 shrink-0 rounded-[12px] object-cover"
                 />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-[15px] font-semibold text-[#1a1c19]">
+                    <h2 className="text-[15px] font-bold text-[#1a1c19]">
                       {order.buyerName}
                     </h2>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         order.status === "Confirmed"
-                          ? "bg-[#c4edc6] text-[#496d4d]"
-                          : "bg-[#f4f4ef] text-[#3f493f]"
+                          ? "bg-[#c4edc6] text-[#1a1c19]"
+                          : order.status === "Pending"
+                          ? "bg-[#c5430f] text-white"
+                          : "bg-[#b2e7d2] text-[#1a1c19]"
                       }`}
                     >
                       {order.status}
@@ -136,7 +138,7 @@ export default function FarmerOrdersPage() {
                       onClick={() =>
                         updateFarmerOrderStatus(order.id, "Completed")
                       }
-                      className="rounded-full border border-[#becabc] bg-white px-4 py-1.5 text-[12px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
+                      className="rounded-full bg-[#f4f4ef] px-4 py-1.5 text-[12px] font-semibold text-[#1a1c19] hover:bg-[#fff1ed]"
                     >
                       Decline
                     </button>
@@ -158,14 +160,14 @@ export default function FarmerOrdersPage() {
                     onClick={() =>
                       updateFarmerOrderStatus(order.id, "Completed")
                     }
-                    className="rounded-full border border-[#becabc] bg-white px-4 py-1.5 text-[12px] font-semibold text-[#1a1c19] hover:bg-[#f4f4ef]"
+                    className="rounded-full border border-[#1a1c19] bg-white px-4 py-1.5 text-[12px] font-semibold text-[#1a1c19] hover:bg-[#e4f5ea]"
                   >
                     Mark Dispatched
                   </button>
                 )}
 
                 {order.status === "Completed" && (
-                  <span className="text-[12px] font-semibold text-[#00652c]">
+                  <span className="rounded-full bg-[#c4edc6] px-3 py-1 text-[11px] font-semibold text-[#00652c]">
                     {order.paidNote || "Paid via MoMo"}
                   </span>
                 )}
