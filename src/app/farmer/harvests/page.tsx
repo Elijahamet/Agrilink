@@ -77,7 +77,7 @@ export default function FarmerHarvestsPage() {
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.4px] text-[#1a1c19]">
+          <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
             My harvests
           </h1>
           <p className="mt-1 text-[14px] leading-[20px] text-[#3f493f]">
@@ -164,12 +164,12 @@ export default function FarmerHarvestsPage() {
               </span>
             </div>
 
-            <div className="p-5">
+            <div className="p-4 sm:p-5">
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="font-display text-[17px] font-semibold text-[#1a1c19]">
                   {item.name}
                 </h2>
-                <span className="font-mono-num text-[15px] font-semibold text-[#00652c]">
+                <span className="shrink-0 font-mono-num text-[15px] font-semibold text-[#00652c]">
                   GH₵ {item.priceGhs}
                 </span>
               </div>
@@ -177,7 +177,7 @@ export default function FarmerHarvestsPage() {
                 {item.grade} • {item.unitLabel} • {item.hub}
               </p>
 
-              <div className="mt-4 flex items-center justify-between border-t border-[#becabc] pt-3.5">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#becabc] pt-3.5">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -188,7 +188,7 @@ export default function FarmerHarvestsPage() {
                     <Minus className="h-3.5 w-3.5" />
                   </button>
                   <span
-                    className={`min-w-[82px] text-center font-mono-num text-[12px] font-semibold ${
+                    className={`min-w-[72px] text-center font-mono-num text-[12px] font-semibold sm:min-w-[82px] ${
                       item.status === "Low Stock"
                         ? "text-[#9f3000]"
                         : "text-[#1a1c19]"
@@ -225,7 +225,7 @@ export default function FarmerHarvestsPage() {
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-[440px] rounded-[20px] border border-[#becabc] bg-white p-6 shadow-xl">
+          <div className="max-h-[90dvh] w-full max-w-[440px] overflow-y-auto rounded-[20px] border border-[#becabc] bg-white p-5 shadow-xl sm:p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-[20px] font-semibold text-[#1a1c19]">
                 Add Harvest Listing
@@ -250,7 +250,7 @@ export default function FarmerHarvestsPage() {
                   className="rounded-[10px] border border-[#becabc] px-3 py-2 text-[14px]"
                 />
               </label>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <label className="flex flex-col gap-1">
                   <span className="text-[12px] font-semibold">Grade</span>
                   <input
@@ -270,7 +270,7 @@ export default function FarmerHarvestsPage() {
                   />
                 </label>
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <label className="flex flex-col gap-1">
                   <span className="text-[12px] font-semibold">Hub</span>
                   <select
