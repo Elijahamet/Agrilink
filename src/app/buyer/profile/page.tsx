@@ -39,7 +39,7 @@ export default function BuyerProfilePage() {
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.4px] text-[#1a1c19]">
+          <h1 className="font-display text-[26px] font-bold leading-[32px] tracking-[-0.4px] text-[#1a1c19] sm:text-[32px] sm:leading-[38px]">
             Buyer profile
           </h1>
           <p className="mt-1 text-[14px] leading-[20px] text-[#3f493f]">
@@ -65,12 +65,12 @@ export default function BuyerProfilePage() {
       )}
 
       {/* Buyer Identity Summary */}
-      <section className="mt-6 flex flex-col justify-between gap-6 rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:flex-row sm:items-center">
+      <section className="mt-6 flex flex-col justify-between gap-6 rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:flex-row sm:items-center sm:p-6">
         <div className="flex items-center gap-4">
           <img
             src="/images/market-stall.png"
             alt={draft.businessName}
-            className="size-20 shrink-0 rounded-[14px] object-cover"
+            className="size-16 shrink-0 rounded-[14px] object-cover sm:size-20"
           />
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -88,7 +88,7 @@ export default function BuyerProfilePage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-8">
+        <div className="flex flex-wrap items-center gap-6 sm:gap-8">
           <div>
             <p className="font-mono-num text-[20px] font-semibold text-[#1a1c19]">
               18
@@ -107,7 +107,7 @@ export default function BuyerProfilePage() {
       {/* Two-Column Settings Grid */}
       <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* Left: Business & contact details */}
-        <section className="rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] lg:col-span-7">
+        <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6 lg:col-span-7">
           <h2 className="font-display text-[17px] font-semibold text-[#1a1c19]">
             Business &amp; contact details
           </h2>
@@ -221,7 +221,7 @@ export default function BuyerProfilePage() {
 
         {/* Right: Payment Wallet & Alerts */}
         <div className="flex flex-col gap-6 lg:col-span-5">
-          <section className="rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+          <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-[17px] font-semibold text-[#1a1c19]">
                 Payment wallet
@@ -246,7 +246,7 @@ export default function BuyerProfilePage() {
             </p>
           </section>
 
-          <section className="rounded-[16px] border border-[#becabc] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+          <section className="rounded-[16px] border border-[#becabc] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
             <h2 className="font-display text-[17px] font-semibold text-[#1a1c19]">
               Alerts &amp; notifications
             </h2>
@@ -289,7 +289,7 @@ export default function BuyerProfilePage() {
                         setDraft({ ...draft, [item.key]: !enabled });
                         setSavedBanner(false);
                       }}
-                      className={`flex size-6 items-center justify-center rounded-full border transition-colors ${
+                      className={`flex size-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
                         enabled
                           ? "border-[#00652c] bg-[#00652c] text-white"
                           : "border-[#becabc] bg-white text-transparent"
