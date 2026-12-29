@@ -33,6 +33,7 @@ body {
   background-color: var(--ag-surface);
   color: var(--ag-ink);
   font-family: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
 }
 
 .font-display {
@@ -43,10 +44,27 @@ body {
   font-family: var(--font-red-hat-mono), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-@keyframes ag-fade-up {
+/* 1. Navbar leaf unfurl */
+@keyframes ag-leaf-unfurl {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-22deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* 2. Hero line-by-line rise + vine + leaf clip reveal + gentle zoom */
+@keyframes ag-line-rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(105%);
   }
   to {
     opacity: 1;
@@ -54,20 +72,70 @@ body {
   }
 }
 
-@keyframes ag-float {
-  0%,
-  100% {
-    transform: translateY(0);
+@keyframes ag-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
-  50% {
-    transform: translateY(-5px);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
+@keyframes ag-vine-draw {
+  from {
+    stroke-dashoffset: 340;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ag-bud-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ag-leaf-reveal {
+  0% {
+    opacity: 0.25;
+    clip-path: inset(18% 22% 18% 22% round 88% 8% 88% 8%);
+  }
+  55% {
+    opacity: 1;
+    clip-path: inset(5% 6% 5% 6% round 38% 12% 38% 12%);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0% round 19px 19px 19px 19px);
+  }
+}
+
+@keyframes ag-hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.055);
+  }
+}
+
+/* 4. Listings sprout & order modal success tick */
 @keyframes ag-card-pop {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.985);
+    transform: translateY(14px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -75,25 +143,243 @@ body {
   }
 }
 
+@keyframes ag-tick-draw {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 5. Three-step icon arrival pop */
+@keyframes ag-step-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.15) translateY(-3px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 6. Feature icon micro-animations */
+@keyframes ag-icon-shield {
+  0% {
+    transform: scale(0.86);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ag-icon-lock {
+  0% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-3px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes ag-icon-gauge {
+  0% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-18deg);
+  }
+  70% {
+    transform: rotate(10deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ag-icon-bell {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(15deg);
+  }
+  50% {
+    transform: rotate(-13deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* 7. Weather panel raindrops & slow sun */
+@keyframes ag-raindrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+
+@keyframes ag-sun-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 8. Newsletter soft floating leaves */
+@keyframes ag-leaf-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 10px, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0) rotate(8deg);
+  }
+}
+
+.animate-ag-leaf-unfurl {
+  transform-origin: 25% 85%;
+  animation: ag-leaf-unfurl 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ag-line-rise {
+  animation: ag-line-rise 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .animate-ag-fade-up {
   animation: ag-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-ag-float {
-  animation: ag-float 5s ease-in-out infinite;
+.animate-ag-vine-draw {
+  stroke-dasharray: 340;
+  animation: ag-vine-draw 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+.animate-ag-bud-pop {
+  transform-origin: center;
+  animation: ag-bud-pop 0.42s ease-out 1.05s both;
+}
+
+.animate-ag-leaf-reveal {
+  animation: ag-leaf-reveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .animate-ag-card-pop {
-  animation: ag-card-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ag-card-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ag-tick-draw {
+  stroke-dasharray: 36;
+  animation: ag-tick-draw 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-ag-step-pop {
+  animation: ag-step-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ag-icon-shield {
+  animation: ag-icon-shield 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ag-icon-lock {
+  animation: ag-icon-lock 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ag-icon-gauge {
+  transform-origin: 50% 65%;
+  animation: ag-icon-gauge 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ag-icon-bell {
+  transform-origin: top center;
+  animation: ag-icon-bell 0.7s ease-in-out both;
+}
+
+.group:hover .group-hover-shield {
+  animation: ag-icon-shield 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .group-hover-lock {
+  animation: ag-icon-lock 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .group-hover-gauge {
+  transform-origin: 50% 65%;
+  animation: ag-icon-gauge 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .group-hover-bell {
+  transform-origin: top center;
+  animation: ag-icon-bell 0.7s ease-in-out;
+}
+
+.animate-ag-raindrop {
+  animation: ag-raindrop 1.2s ease-in infinite;
+}
+
+.animate-ag-leaf-drift {
+  animation: ag-leaf-drift 8s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .animate-ag-hero-zoom-desktop {
+    animation: ag-hero-zoom 18s ease-out 0.9s forwards;
+  }
+  .animate-ag-sun-spin-desktop {
+    animation: ag-sun-spin 24s linear infinite;
+  }
+}
+
+@media (max-width: 767px) {
+  .animate-ag-leaf-reveal {
+    animation: ag-fade-up 0.55s ease-out both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .animate-ag-leaf-unfurl,
+  .animate-ag-line-rise,
   .animate-ag-fade-up,
-  .animate-ag-float,
-  .animate-ag-card-pop {
+  .animate-ag-vine-draw,
+  .animate-ag-bud-pop,
+  .animate-ag-leaf-reveal,
+  .animate-ag-hero-zoom-desktop,
+  .animate-ag-card-pop,
+  .animate-ag-tick-draw,
+  .animate-ag-step-pop,
+  .animate-ag-icon-shield,
+  .animate-ag-icon-lock,
+  .animate-ag-icon-gauge,
+  .animate-ag-icon-bell,
+  .animate-ag-raindrop,
+  .animate-ag-sun-spin-desktop,
+  .animate-ag-leaf-drift {
     animation: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }
