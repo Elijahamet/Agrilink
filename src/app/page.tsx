@@ -7,6 +7,7 @@ import {
   ClipboardList,
   CloudRain,
   KeyRound,
+  Lock,
   Menu,
   Scale,
   ShieldCheck,
@@ -14,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { CountUpMetric, RevealOnScroll } from "@/components/LandingMotion";
+import { useAgrilink } from "@/components/AgrilinkStore";
 import { ThreeStepJourney } from "@/components/ThreeStepJourney";
 import {
   LANDING_LISTINGS,
@@ -243,6 +245,7 @@ const FAQ_ITEMS = [
 ];
 
 export default function HomePage() {
+  const { authRole } = useAgrilink();
   const [selectedCategory, setSelectedCategory] =
     useState<ProduceCategory>("All Produce");
   const [digestName, setDigestName] = useState("");
@@ -354,12 +357,12 @@ export default function HomePage() {
           </Link>
 
           <nav className="hidden items-center gap-7 lg:flex">
-            <a
-              href="#market"
+            <Link
+              href="/produce"
               className="text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
             >
-              Market
-            </a>
+              Produce Market
+            </Link>
             <a
               href="#features"
               className="text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
@@ -445,7 +448,7 @@ export default function HomePage() {
                 num: "01",
                 label: "Produce Market",
                 sub: "Standardized daily crates & pricing",
-                href: "/buyer/browse",
+                href: "/produce",
               },
               {
                 num: "02",
@@ -593,7 +596,7 @@ export default function HomePage() {
                 className="animate-ag-fade-up flex w-full flex-col items-stretch gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center"
               >
                 <Link
-                  href="/buyer/browse"
+                  href="/produce"
                   className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#00652c] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_6px_18px_rgba(0,101,44,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005223]"
                 >
                   <span>Browse produce</span>
@@ -776,7 +779,7 @@ export default function HomePage() {
             {[...MARQUEE_ROW_TWO, ...MARQUEE_ROW_TWO].map((card, i) => (
               <Link
                 key={`r2-${i}`}
-                href="/buyer/browse"
+                href="/produce"
                 className={`flex min-w-[215px] flex-col justify-between rounded-[20px] p-4 shadow-xs transition-transform duration-200 hover:-translate-y-1 sm:min-w-[270px] sm:p-5 ${card.bg}`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -928,7 +931,7 @@ export default function HomePage() {
                 </p>
               </div>
               <Link
-                href="/buyer/browse"
+                href="/produce"
                 className="rounded-full bg-[#00652c] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#005223]"
               >
                 Open Marketplace
@@ -1296,7 +1299,7 @@ export default function HomePage() {
                 Create free account
               </Link>
               <Link
-                href="/buyer/browse"
+                href="/produce"
                 className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/20"
               >
                 Explore marketplace
@@ -1321,7 +1324,7 @@ export default function HomePage() {
           <div className="grid grid-cols-2 gap-6 text-[13px] sm:grid-cols-3 sm:gap-12">
             <div className="flex flex-col gap-2">
               <span className="font-semibold text-[#ffb399]">Market</span>
-              <Link href="/buyer/browse" className="text-white/80 hover:text-white">
+              <Link href="/produce" className="text-white/80 hover:text-white">
                 Produce listings
               </Link>
               <Link href="/buyer/pickups" className="text-white/80 hover:text-white">
@@ -1363,7 +1366,7 @@ export default function HomePage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="rounded-full bg-[#c4edc6] px-3 py-1 text-[11px] font-semibold text-[#00652c]">
-                  Order Request
+                  {authRole ? "Order Request" : "View-Only Listing"}
                 </span>
                 <h3 className="mt-2 font-display text-[22px] font-bold text-[#1a1c19]">
                   {activeRequest.name}
@@ -1382,7 +1385,45 @@ export default function HomePage() {
               </button>
             </div>
 
-            {requestSubmitted ? (
+            {!authRole ? (
+              <div className="mt-5 flex flex-col gap-4">
+                <div className="flex items-center justify-between rounded-[14px] bg-[#f4f4ef] p-3.5">
+                  <span className="text-[13px] text-[#3f493f]">
+                    Unit price ({activeRequest.weightKg} kg)
+                  </span>
+                  <span className="font-mono-num text-[15px] font-semibold text-[#00652c]">
+                    GH₵ {activeRequest.priceGhs.toFixed(2)}
+                  </span>
+                </div>
+                <div className="flex items-start gap-3 rounded-[16px] bg-[#e4f5ea] p-4">
+                  <Lock className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#00652c]" />
+                  <div>
+                    <p className="text-[14px] font-semibold text-[#1a1c19]">
+                      Create an account to complete transactions
+                    </p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-[#3f493f]">
+                      You can inspect produce lots, weights, and farm-gate pricing
+                      in view-only mode. Sign up or log in to reserve crates and
+                      unlock handover PINs.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2.5 sm:flex-row">
+                  <Link
+                    href="/signup?role=buyer"
+                    className="flex-1 rounded-full bg-[#00652c] py-3 text-center text-[14px] font-semibold text-white transition-colors hover:bg-[#005223]"
+                  >
+                    Create account
+                  </Link>
+                  <Link
+                    href="/login?role=buyer"
+                    className="flex-1 rounded-full border border-[#becabc] bg-white py-3 text-center text-[14px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea]"
+                  >
+                    Log in
+                  </Link>
+                </div>
+              </div>
+            ) : requestSubmitted ? (
               <div className="animate-ag-card-pop mt-5 flex flex-col gap-4 rounded-[18px] bg-[#e4f5ea] p-4">
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#00652c] text-white">
