@@ -2,8 +2,18 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Heart, Lock, Search, ShoppingBag, X } from "lucide-react";
+import {
+  ArrowLeft,
+  Eye,
+  Heart,
+  Lock,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  X,
+} from "lucide-react";
 import { useAgrilink } from "@/components/AgrilinkStore";
+import { ListingDetailModal } from "@/components/ListingDetailModal";
 import { QuickOrderModal } from "@/components/QuickOrderModal";
 import { HarvestItem } from "@/data/agrilink";
 
@@ -18,6 +28,7 @@ export default function PublicProducePage() {
   const { authRole, buyerMarketplace, toggleMarketplaceLike } = useAgrilink();
   const [filter, setFilter] = useState<PublicFilter>("All");
   const [search, setSearch] = useState("");
+  const [detailItem, setDetailItem] = useState<HarvestItem | null>(null);
   const [gatedItem, setGatedItem] = useState<HarvestItem | null>(null);
   const [quickOrderItem, setQuickOrderItem] = useState<HarvestItem | null>(
     null
@@ -26,6 +37,7 @@ export default function PublicProducePage() {
   const isSignedIn = authRole !== null;
 
   const filtered = buyerMarketplace.filter((item) => {
+    if (item.status === "Paused") return false;
     const matchesFilter = filter === "All" || item.category === filter;
     const q = search.trim().toLowerCase();
     const matchesSearch =
@@ -263,8 +275,15 @@ export default function PublicProducePage() {
                         GH₵ {item.priceGhs}
                       </span>
                     </div>
-                    <p className="mt-1 text-[12px] font-medium text-[#3f493f]">
-                      {item.farm} • {item.rating} ★
+                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] font-medium text-[#3f493f]">
+                      <span>{item.farm}</span>
+                      {item.verified && (
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-[#e4f5ea] px-2 py-0.5 text-[10px] font-semibold text-[#00652c]">
+                          <ShieldCheck className="h-3 w-3" />
+                          Verified
+                        </span>
+                      )}
+                      <span>• {item.rating} ★</span>
                     </p>
                     <p className="mt-1 text-[12px] text-[#6f7a6e]">
                       {item.unitLabel} • {item.hub} • {item.pickupSlot}
@@ -272,25 +291,36 @@ export default function PublicProducePage() {
                   </div>
                 </div>
 
-                {isSignedIn ? (
+                <div className="mt-4 flex gap-2">
                   <button
                     type="button"
-                    onClick={() => handleTransactionAttempt(item)}
-                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#00652c] py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#005223]"
+                    onClick={() => setDetailItem(item)}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#becabc] bg-white px-3.5 py-2.5 text-[12px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea]"
                   >
-                    <ShoppingBag className="h-4 w-4" />
-                    <span>Order crates</span>
+                    <Eye className="h-3.5 w-3.5" />
+                    <span>Details</span>
                   </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => handleTransactionAttempt(item)}
-                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#becabc] bg-[#f4f4ef] py-2.5 text-[13px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#c4edc6]"
-                  >
-                    <Lock className="h-3.5 w-3.5 text-[#00652c]" />
-                    <span>Create account to order</span>
-                  </button>
-                )}
+
+                  {isSignedIn ? (
+                    <button
+                      type="button"
+                      onClick={() => handleTransactionAttempt(item)}
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#00652c] py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#005223]"
+                    >
+                      <ShoppingBag className="h-4 w-4" />
+                      <span>Order crates</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleTransactionAttempt(item)}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#becabc] bg-[#f4f4ef] px-3 py-2.5 text-[12px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#c4edc6]"
+                    >
+                      <Lock className="h-3.5 w-3.5 text-[#00652c]" />
+                      <span>Create account to order</span>
+                    </button>
+                  )}
+                </div>
               </article>
             ))
           )}
@@ -360,6 +390,14 @@ export default function PublicProducePage() {
           </div>
         </div>
       )}
+
+      {/* Listing Detail Modal (Specs, Price Trend, Weather, Reviews & Reporting) */}
+      <ListingDetailModal
+        item={detailItem}
+        isGuest={!isSignedIn}
+        onClose={() => setDetailItem(null)}
+        onOrder={(item) => handleTransactionAttempt(item)}
+      />
 
       {/* Authenticated Transaction Modal */}
       {isSignedIn && (
