@@ -339,9 +339,13 @@ export default function FarmerDashboardPage() {
                         <button
                           type="button"
                           onClick={() =>
-                            updateFarmerOrderStatus(order.id, "Completed")
+                            updateFarmerOrderStatus(
+                              order.id,
+                              "Declined",
+                              "Unavailable for the requested slot."
+                            )
                           }
-                          className="rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#1a1c19] hover:bg-[#fff1ed]"
+                          className="rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#c5430f] hover:bg-[#fff1ed]"
                         >
                           Decline
                         </button>
