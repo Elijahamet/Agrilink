@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Activity,
-  ArrowLeftRight,
   Bell,
   CheckCheck,
   ClipboardCheck,
@@ -43,7 +42,6 @@ export function PortalShell({ role, children }: PortalShellProps) {
 
   const {
     authRole,
-    signInAs,
     signOut,
     farmerOrders,
     buyerOrders,
@@ -248,34 +246,15 @@ export function PortalShell({ role, children }: PortalShellProps) {
         </nav>
       </div>
 
-      {/* Role Switch & Log Out */}
+      {/* Log Out */}
       <div className="mt-6 flex flex-col gap-2.5">
-        <div className="grid grid-cols-2 gap-1.5">
-          {(["farmer", "buyer", "admin"] as UserRole[])
-            .filter((r) => r !== role)
-            .map((targetRole) => (
-              <Link
-                key={targetRole}
-                href={`/${targetRole}`}
-                onClick={() => {
-                  setMobileOpen(false);
-                  signInAs(targetRole);
-                }}
-                className="flex items-center justify-center gap-1 rounded-full bg-[#005223] px-2.5 py-2 text-[11px] font-semibold text-[#c4edc6] transition-colors hover:bg-[#00461d]"
-              >
-                <ArrowLeftRight className="h-3 w-3" />
-                <span>{targetRole === "admin" ? "Admin" : ROLE_LABELS[targetRole]}</span>
-              </Link>
-            ))}
-        </div>
-
         <Link
           href="/login"
           onClick={() => {
             setMobileOpen(false);
             signOut();
           }}
-          className="flex items-center justify-center gap-2 rounded-full border border-white/20 px-4 py-2 text-[12px] font-semibold text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+          className="flex items-center justify-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-[12px] font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span>Log out</span>
@@ -440,26 +419,37 @@ export function PortalShell({ role, children }: PortalShellProps) {
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href={`/login?role=${role}`}
-                  className="rounded-full bg-[#00652c] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#005223]"
-                >
-                  Log in as {ROLE_LABELS[role]}
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => signInAs(role)}
-                  className="rounded-full border border-[#becabc] bg-[#f4f4ef] px-5 py-2.5 text-[13px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#c4edc6]"
-                >
-                  Authorize {ROLE_LABELS[role]} Session
-                </button>
-                {authRole && (
-                  <Link
-                    href={`/${authRole}`}
-                    className="rounded-full px-4 py-2.5 text-[13px] font-semibold text-[#00652c] hover:underline"
-                  >
-                    Return to {ROLE_LABELS[authRole]} Portal
-                  </Link>
+                {authRole ? (
+                  <>
+                    <Link
+                      href={`/${authRole}`}
+                      className="rounded-full bg-[#00652c] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#005223]"
+                    >
+                      Return to {ROLE_LABELS[authRole]} Portal
+                    </Link>
+                    <Link
+                      href={`/login?role=${role}`}
+                      onClick={() => signOut()}
+                      className="rounded-full border border-[#becabc] bg-[#f4f4ef] px-5 py-2.5 text-[13px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea]"
+                    >
+                      Log out &amp; switch account
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      href={`/login?role=${role}`}
+                      className="rounded-full bg-[#00652c] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#005223]"
+                    >
+                      Log in as {ROLE_LABELS[role]}
+                    </Link>
+                    <Link
+                      href="/"
+                      className="rounded-full border border-[#becabc] bg-[#f4f4ef] px-5 py-2.5 text-[13px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea]"
+                    >
+                      Return Home
+                    </Link>
+                  </>
                 )}
               </div>
             </section>

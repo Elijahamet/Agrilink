@@ -35,6 +35,7 @@ export default function PublicProducePage() {
   );
 
   const isSignedIn = authRole !== null;
+  const isBuyer = authRole === "buyer";
 
   const filtered = buyerMarketplace.filter((item) => {
     if (item.status === "Paused") return false;
@@ -49,7 +50,7 @@ export default function PublicProducePage() {
   });
 
   const handleTransactionAttempt = (item: HarvestItem) => {
-    if (!isSignedIn) {
+    if (!isBuyer) {
       setGatedItem(item);
       return;
     }
@@ -57,7 +58,7 @@ export default function PublicProducePage() {
   };
 
   const handleBookmarkAttempt = (item: HarvestItem) => {
-    if (!isSignedIn) {
+    if (!isBuyer) {
       setGatedItem(item);
       return;
     }
@@ -95,9 +96,9 @@ export default function PublicProducePage() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            {isSignedIn ? (
+            {isSignedIn && authRole ? (
               <Link
-                href={authRole === "farmer" ? "/farmer" : "/buyer"}
+                href={`/${authRole}`}
                 className="rounded-full bg-[#00652c] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#005223] sm:px-5 sm:text-[13px]"
               >
                 Open Workspace
@@ -250,15 +251,15 @@ export default function PublicProducePage() {
                       type="button"
                       onClick={() => handleBookmarkAttempt(item)}
                       aria-label={
-                        isSignedIn
+                        isBuyer
                           ? `Save ${item.name}`
-                          : `Create account to save ${item.name}`
+                          : `Buyer account required to save ${item.name}`
                       }
                       className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-white/95 shadow-xs transition-transform hover:scale-105"
                     >
                       <Heart
                         className={`h-4 w-4 ${
-                          isSignedIn && item.liked
+                          isBuyer && item.liked
                             ? "fill-[#c5430f] text-[#c5430f]"
                             : "text-[#3f493f]"
                         }`}
@@ -301,7 +302,7 @@ export default function PublicProducePage() {
                     <span>Details</span>
                   </button>
 
-                  {isSignedIn ? (
+                  {isBuyer ? (
                     <button
                       type="button"
                       onClick={() => handleTransactionAttempt(item)}
@@ -317,7 +318,9 @@ export default function PublicProducePage() {
                       className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#becabc] bg-[#f4f4ef] px-3 py-2.5 text-[12px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#c4edc6]"
                     >
                       <Lock className="h-3.5 w-3.5 text-[#00652c]" />
-                      <span>Create account to order</span>
+                      <span>
+                        {isSignedIn ? "Buyer account only" : "Create account to order"}
+                      </span>
                     </button>
                   )}
                 </div>
@@ -359,9 +362,9 @@ export default function PublicProducePage() {
             </div>
 
             <p className="mt-4 text-[14px] leading-[21px] text-[#3f493f]">
-              You can browse all harvest listings and prices freely, but you need
-              an Agrilink account before placing orders, reserving pickup slots,
-              or paying with Mobile Money.
+              {isSignedIn
+                ? "Orders can only be placed from a dedicated Buyer account. Log out first if you want to create or log into a buyer account."
+                : "You can browse all harvest listings and prices freely, but you need a buyer account before submitting order requests or reserving pickup slots."}
             </p>
 
             <div className="mt-4 rounded-[14px] bg-[#f4f4ef] p-3.5 text-[12px] text-[#3f493f]">
@@ -374,18 +377,29 @@ export default function PublicProducePage() {
             </div>
 
             <div className="mt-5 flex flex-col gap-2.5">
-              <Link
-                href="/signup?role=buyer"
-                className="w-full rounded-full bg-[#00652c] py-3 text-center text-[14px] font-semibold text-white transition-colors hover:bg-[#005223]"
-              >
-                Create free account
-              </Link>
-              <Link
-                href="/login?role=buyer"
-                className="w-full rounded-full border border-[#1a1c19] bg-white py-2.5 text-center text-[13px] font-semibold text-[#1a1c19] hover:bg-[#e4f5ea]"
-              >
-                I already have an account · Log in
-              </Link>
+              {isSignedIn && authRole ? (
+                <Link
+                  href={`/${authRole}`}
+                  className="w-full rounded-full bg-[#00652c] py-3 text-center text-[14px] font-semibold text-white transition-colors hover:bg-[#005223]"
+                >
+                  Return to Workspace
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    href="/signup?role=buyer"
+                    className="w-full rounded-full bg-[#00652c] py-3 text-center text-[14px] font-semibold text-white transition-colors hover:bg-[#005223]"
+                  >
+                    Create free account
+                  </Link>
+                  <Link
+                    href="/login?role=buyer"
+                    className="w-full rounded-full border border-[#1a1c19] bg-white py-2.5 text-center text-[13px] font-semibold text-[#1a1c19] hover:bg-[#e4f5ea]"
+                  >
+                    I already have an account · Log in
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -394,13 +408,13 @@ export default function PublicProducePage() {
       {/* Listing Detail Modal (Specs, Price Trend, Weather, Reviews & Reporting) */}
       <ListingDetailModal
         item={detailItem}
-        isGuest={!isSignedIn}
+        isGuest={!isBuyer}
         onClose={() => setDetailItem(null)}
         onOrder={(item) => handleTransactionAttempt(item)}
       />
 
       {/* Authenticated Transaction Modal */}
-      {isSignedIn && (
+      {isBuyer && (
         <QuickOrderModal
           item={quickOrderItem}
           onClose={() => setQuickOrderItem(null)}
