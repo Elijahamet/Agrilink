@@ -15,7 +15,8 @@ A direct farm-to-market produce exchange connecting verified smallholder coopera
 ## Application Routes
 
 ### Public & Authentication
-- `/` — Landing page featuring a split hero with layered harvest passes, dual-row hub/produce marquee, color-coded feature highlights, filterable standardized listings (`All Produce`, `Vegetables`, `Plantains & Tubers`, `Leafy Greens`), scroll-driven 3-step journey (`ThreeStepJourney`), regional weather belt outlook, interactive FAQ accordion, Monday digest signup, and Quick Order modal.
+- `/` — Landing page featuring a split hero with layered harvest passes, dual-row hub/produce marquee, color-coded feature highlights, filterable standardized listings (`All Produce`, `Vegetables`, `Plantains & Tubers`, `Leafy Greens`), scroll-driven 3-step journey (`ThreeStepJourney`), regional weather belt outlook, interactive FAQ accordion, Monday digest signup, and view-only/authenticated Quick Order modal.
+- `/produce` — Standalone public Produce Market view with no workspace side navigation bar; supports category filters and search in view-only mode for guests and requires account creation or login before completing transactions.
 - `/login` — Split sign-in portal with `Farmer` and `Buyer` role switching and password visibility toggle.
 - `/signup` — 2-step onboarding flow (`Step 1` account & role selection, `Step 2` farmer cooperative or buyer sourcing setup with custom crop/produce tags).
 
@@ -37,7 +38,7 @@ A direct farm-to-market produce exchange connecting verified smallholder coopera
 
 ## Core Architecture & Components
 
-- `src/components/AgrilinkStore.tsx` (`AgrilinkProvider`, `useAgrilink`) — Client-side React Context state holding farmer harvests, orders, pickup windows, hubs, buyer marketplace, buyer orders, and profile settings.
+- `src/components/AgrilinkStore.tsx` (`AgrilinkProvider`, `useAgrilink`) — Client-side React Context state holding authentication role (`authRole`, `signInAs`, `signOut`), farmer harvests, orders, pickup windows, hubs, buyer marketplace, buyer orders, and profile settings.
 - `src/components/PortalShell.tsx` — Fixed desktop `#00652c` emerald sidebar, sticky mobile header, and responsive slide-over drawer wrapping all farmer and buyer portal pages.
 - `src/components/QuickOrderModal.tsx` — Reusable crate quantity, pickup slot selector, and MoMo escrow checkout modal with confirmation feedback.
 - `src/components/LandingMotion.tsx` — Lightweight `RevealOnScroll` (Web Animations API) and `CountUpMetric` (`IntersectionObserver` + `requestAnimationFrame`) helpers that keep SSR content visible if JavaScript is disabled.
@@ -99,6 +100,7 @@ src/
 │   │   ├── profile/page.tsx
 │   │   └── page.tsx
 │   ├── login/page.tsx
+│   ├── produce/page.tsx
 │   ├── signup/page.tsx
 │   ├── favicon.ico
 │   ├── globals.css
