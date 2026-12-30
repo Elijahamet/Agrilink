@@ -14,14 +14,23 @@ interface QuickOrderModalProps {
 export function QuickOrderModal({ item, onClose }: QuickOrderModalProps) {
   const { placeQuickOrder } = useAgrilink();
   const [crates, setCrates] = useState(5);
-  const [slot, setSlot] = useState("Today, 14:30");
+  const [selectedSlot, setSelectedSlot] = useState("");
   const [placedOrder, setPlacedOrder] = useState<BuyerOrderItem | null>(null);
 
   if (!item) return null;
 
+  const availableSlots =
+    item.pickupSlots && item.pickupSlots.length > 0
+      ? item.pickupSlots
+      : [item.pickupSlot || "Today, 14:30", "Tomorrow, 09:00"];
+  const activeSlot = availableSlots.includes(selectedSlot)
+    ? selectedSlot
+    : availableSlots[0];
+  const safeCrates = Math.max(1, Math.min(crates, Math.max(1, item.stock)));
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const order = placeQuickOrder(item, crates, slot);
+    const order = placeQuickOrder(item, safeCrates, activeSlot);
     setPlacedOrder(order);
   };
 
@@ -105,15 +114,23 @@ export function QuickOrderModal({ item, onClose }: QuickOrderModalProps) {
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="flex flex-col gap-1">
                 <span className="text-[12px] font-semibold text-[#1a1c19]">
-                  Quantity
+                  Quantity (max {Math.max(1, item.stock)})
                 </span>
                 <input
                   type="number"
                   min={1}
                   max={Math.max(1, item.stock)}
-                  value={crates}
+                  value={safeCrates}
                   onChange={(e) =>
-                    setCrates(Math.max(1, Number(e.target.value) || 1))
+                    setCrates(
+                      Math.max(
+                        1,
+                        Math.min(
+                          Math.max(1, item.stock),
+                          Number(e.target.value) || 1
+                        )
+                      )
+                    )
                   }
                   className="rounded-[12px] border border-[#1a1c19] bg-white px-3 py-2 font-mono-num text-[14px]"
                 />
@@ -121,28 +138,35 @@ export function QuickOrderModal({ item, onClose }: QuickOrderModalProps) {
 
               <label className="flex flex-col gap-1">
                 <span className="text-[12px] font-semibold text-[#1a1c19]">
-                  Pickup window
+                  Farmer pickup slot
                 </span>
                 <select
-                  value={slot}
-                  onChange={(e) => setSlot(e.target.value)}
+                  value={activeSlot}
+                  onChange={(e) => setSelectedSlot(e.target.value)}
                   className="rounded-[12px] border border-[#1a1c19] bg-white px-3 py-2 text-[13px]"
                 >
-                  <option>Today, 14:30</option>
-                  <option>Today, 16:00</option>
-                  <option>Tomorrow, 08:30</option>
+                  {availableSlots.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
                 </select>
               </label>
             </div>
 
             <div className="flex items-center justify-between border-t border-[#f4f4ef] pt-3">
               <span className="text-[13px] font-medium text-[#3f493f]">
-                MoMo Escrow Total
+                Estimated Direct Total
               </span>
               <span className="font-mono-num text-[18px] font-semibold text-[#00652c]">
-                GH₵ {(item.priceGhs * crates).toLocaleString()}
+                GH₵ {(item.priceGhs * safeCrates).toLocaleString()}
               </span>
             </div>
+
+            <p className="text-[11px] leading-[16px] text-[#6f7a6e]">
+              Direct farm-to-buyer settlement agreed at handover. Exact farm
+              contact details reveal once the farmer confirms.
+            </p>
 
             <button
               type="submit"
