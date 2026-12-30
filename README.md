@@ -15,7 +15,7 @@ A direct farm-to-market produce exchange connecting verified smallholder coopera
 ## Application Routes
 
 ### Public & Authentication
-- `/` — Landing page featuring a split hero with layered harvest passes, dual-row hub/produce marquee, color-coded feature highlights, an interactive 4-Digit Pickup PIN & MoMo Escrow Handover Demo, scroll-driven 3-step journey (`ThreeStepJourney`), regional weather belt outlook, interactive FAQ accordion, Monday digest signup, and view-only/authenticated Quick Order modal.
+- `/` — Landing page featuring a split hero with layered harvest passes, dual-row hub/produce marquee, color-coded feature highlights, Grower vs Commercial Buyer portal breakdown (`#portals`), scroll-driven 3-step journey (`ThreeStepJourney`), regional weather belt outlook, interactive FAQ accordion, Monday digest signup, and view-only/authenticated Quick Order modal.
 - `/produce` — Standalone public Produce Market view with no workspace side navigation bar; supports category filters and search in view-only mode for guests and requires account creation or login before completing transactions.
 - `/login` — Split sign-in portal with `Farmer` and `Buyer` role switching and password visibility toggle.
 - `/signup` — 2-step onboarding flow (`Step 1` account & role selection, `Step 2` farmer cooperative or buyer sourcing setup with custom crop/produce tags).
