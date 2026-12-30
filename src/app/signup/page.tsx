@@ -43,7 +43,13 @@ function SignupFlowContent({
   initialStep: 1 | 2;
 }) {
   const router = useRouter();
-  const { signInAs } = useAgrilink();
+  const {
+    signInAs,
+    farmerProfile,
+    saveFarmerProfile,
+    buyerProfile,
+    saveBuyerProfile,
+  } = useAgrilink();
 
   const [role, setRole] = useState<Role>(initialRole);
   const [step, setStep] = useState<1 | 2>(initialStep);
@@ -123,6 +129,37 @@ function SignupFlowContent({
 
   const handleStep2Submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (role === "farmer") {
+      saveFarmerProfile({
+        ...farmerProfile,
+        farmName: farmName.trim() || farmerProfile.farmName,
+        contactName: fullName.trim() || farmerProfile.contactName,
+        phone: phone.trim() || farmerProfile.phone,
+        region: farmerRegion || farmerProfile.region,
+        landmark:
+          farmLocation.trim() || `${collectionHub} (${farmerRegion})`,
+        crops:
+          farmerSelectedCrops.length > 0
+            ? farmerSelectedCrops
+            : farmerProfile.crops,
+        rainSms: farmerAlerts,
+      });
+    } else {
+      saveBuyerProfile({
+        ...buyerProfile,
+        businessName: businessName.trim() || buyerProfile.businessName,
+        buyerName: fullName.trim() || buyerProfile.buyerName,
+        phone: phone.trim() || buyerProfile.phone,
+        marketZone: buyerLocation.trim() || buyerRegion || buyerProfile.marketZone,
+        preferredHub: buyerType || buyerProfile.preferredHub,
+        sourcedProduce:
+          buyerSelectedProduce.length > 0
+            ? buyerSelectedProduce
+            : buyerProfile.sourcedProduce,
+        orderAlerts: buyerAlerts,
+        weatherAlerts: buyerAlerts,
+      });
+    }
     signInAs(role);
     router.push(role === "farmer" ? "/farmer" : "/buyer");
   };

@@ -8,12 +8,13 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
+  ShieldCheck,
   ShoppingBasket,
   Tractor,
 } from "lucide-react";
 import { useAgrilink } from "@/components/AgrilinkStore";
 
-type PortalRole = "farmer" | "buyer";
+type PortalRole = "farmer" | "buyer" | "admin";
 
 function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
   const router = useRouter();
@@ -28,7 +29,9 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     signInAs(role);
-    router.push(role === "farmer" ? "/farmer" : "/buyer");
+    router.push(
+      role === "admin" ? "/admin" : role === "farmer" ? "/farmer" : "/buyer"
+    );
   };
 
   return (
@@ -79,10 +82,16 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#c4edc6] px-3 py-1 text-[11px] font-semibold text-[#1a1c19] sm:px-3.5 sm:text-[12px]">
             {role === "farmer" ? (
               <Tractor className="h-3.5 w-3.5" />
-            ) : (
+            ) : role === "buyer" ? (
               <ShoppingBasket className="h-3.5 w-3.5" />
+            ) : (
+              <ShieldCheck className="h-3.5 w-3.5" />
             )}
-            {role === "farmer" ? "Farmer Portal" : "Buyer Marketplace"}
+            {role === "farmer"
+              ? "Farmer Portal"
+              : role === "buyer"
+              ? "Buyer Marketplace"
+              : "Administrator Oversight"}
           </span>
 
           <h1 className="mt-3.5 font-display text-[34px] font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:mt-5 sm:text-[56px] lg:text-[64px]">
@@ -94,7 +103,9 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
           <p className="mt-4 hidden max-w-[380px] text-[15px] leading-[23px] text-white/85 lg:block">
             {role === "farmer"
               ? "Check pending orders, update live crates, and confirm pickup PINs right from your farm gate."
-              : "Browse standardized regional harvests, reserve pickup slots, and track active PINs."}
+              : role === "buyer"
+              ? "Browse standardized regional harvests, reserve pickup slots, and track active PINs."
+              : "Review cooperative verification, moderate reports, issue weather advisories, and inspect audit logs."}
           </p>
         </div>
 
@@ -140,6 +151,20 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
             >
               Buyer
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                setRole("admin");
+                setResetNotice(false);
+              }}
+              className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors ${
+                role === "admin"
+                  ? "bg-[#00652c] text-white"
+                  : "text-[#3f493f] hover:text-[#1a1c19]"
+              }`}
+            >
+              Admin
+            </button>
           </nav>
 
           <h2 className="font-display text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-[#1a1c19] sm:text-[32px]">
@@ -147,8 +172,10 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
           </h2>
           <p className="mt-1.5 text-[14px] leading-[21px] text-[#3f493f]">
             {role === "farmer"
-              ? "Access your harvests, pickups, and Mobile Money wallet."
-              : "Browse harvests and manage confirmed crate pickups."}
+              ? "Access your harvests, pickups, and cooperative profile."
+              : role === "buyer"
+              ? "Browse harvests and manage confirmed crate pickups."
+              : "Access exchange verification, moderation queues, and system logs."}
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -163,7 +190,9 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
                 placeholder={
                   role === "farmer"
                     ? "+233 24 000 0000 or farm@example.com"
-                    : "+233 24 000 0000 or buyer@example.com"
+                    : role === "buyer"
+                    ? "+233 24 000 0000 or buyer@example.com"
+                    : "admin@agrilink.gh"
                 }
                 className="rounded-[14px] border border-[#1a1c19] bg-white px-4 py-3 text-[14px] text-[#1a1c19] placeholder:text-[#6f7a6e] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
               />
@@ -232,13 +261,27 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
           </form>
 
           <p className="mt-6 text-center text-[13px] text-[#3f493f]">
-            New here?{" "}
-            <Link
-              href={`/signup?role=${role}`}
-              className="font-semibold text-[#00652c] hover:underline"
-            >
-              Sign up
-            </Link>
+            {role === "admin" ? (
+              <>
+                Need a farm or buyer account?{" "}
+                <Link
+                  href="/signup"
+                  className="font-semibold text-[#00652c] hover:underline"
+                >
+                  Sign up
+                </Link>
+              </>
+            ) : (
+              <>
+                New here?{" "}
+                <Link
+                  href={`/signup?role=${role}`}
+                  className="font-semibold text-[#00652c] hover:underline"
+                >
+                  Sign up
+                </Link>
+              </>
+            )}
           </p>
         </div>
       </section>
@@ -248,8 +291,13 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
 
 function LoginFormInner() {
   const searchParams = useSearchParams();
+  const roleParam = searchParams.get("role");
   const initialRole: PortalRole =
-    searchParams.get("role") === "buyer" ? "buyer" : "farmer";
+    roleParam === "admin"
+      ? "admin"
+      : roleParam === "buyer"
+      ? "buyer"
+      : "farmer";
   return <LoginFormContent key={initialRole} initialRole={initialRole} />;
 }
 
