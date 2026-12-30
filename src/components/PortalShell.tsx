@@ -4,36 +4,58 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Activity,
   ArrowLeftRight,
+  Bell,
   CalendarClock,
+  CheckCheck,
   ClipboardCheck,
   CloudRain,
+  Flag,
   LayoutGrid,
+  Lock,
   LogOut,
   Menu,
   Package,
+  ShieldCheck,
   Store,
   Truck,
   User,
+  Users,
   X,
 } from "lucide-react";
-import { useAgrilink } from "@/components/AgrilinkStore";
+import { UserRole, useAgrilink } from "@/components/AgrilinkStore";
 
 interface PortalShellProps {
-  role: "farmer" | "buyer";
+  role: UserRole;
   children: React.ReactNode;
 }
+
+const ROLE_LABELS: Record<UserRole, string> = {
+  farmer: "Farmer",
+  buyer: "Buyer",
+  admin: "Administrator",
+};
 
 export function PortalShell({ role, children }: PortalShellProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+
   const {
+    authRole,
+    signInAs,
+    signOut,
     farmerOrders,
     buyerOrders,
     farmerProfile,
     buyerProfile,
-    signInAs,
-    signOut,
+    managedUsers,
+    reports,
+    notifications,
+    weatherAdvisories,
+    markNotificationRead,
+    markAllNotificationsRead,
   } = useAgrilink();
 
   const pendingFarmerOrders = farmerOrders.filter(
@@ -42,6 +64,18 @@ export function PortalShell({ role, children }: PortalShellProps) {
   const activeBuyerOrders = buyerOrders.filter(
     (o) => o.status === "Ready for Pickup" || o.status === "Confirmed"
   ).length;
+  const pendingVerifications = managedUsers.filter(
+    (u) => u.role === "farmer" && !u.verified
+  ).length;
+  const openReports = reports.filter((r) => r.status === "Open").length;
+
+  const roleNotifications = notifications.filter((n) => n.targetRole === role);
+  const unreadCount = roleNotifications.filter((n) => !n.read).length;
+
+  const activeWeatherAlert =
+    weatherAdvisories.find((w) => w.alertLevel === "Severe") ||
+    weatherAdvisories.find((w) => w.alertLevel === "Watch") ||
+    weatherAdvisories[0];
 
   const navItems =
     role === "farmer"
@@ -57,7 +91,8 @@ export function PortalShell({ role, children }: PortalShellProps) {
           { href: "/farmer/pickups", label: "Pickups", icon: Truck },
           { href: "/farmer/profile", label: "Settings", icon: User },
         ]
-      : [
+      : role === "buyer"
+      ? [
           { href: "/buyer", label: "Home", icon: LayoutGrid },
           { href: "/buyer/browse", label: "Browse Market", icon: Store },
           {
@@ -68,55 +103,115 @@ export function PortalShell({ role, children }: PortalShellProps) {
           },
           { href: "/buyer/pickups", label: "Pickups", icon: Truck },
           { href: "/buyer/profile", label: "Settings", icon: User },
+        ]
+      : [
+          { href: "/admin", label: "Overview", icon: LayoutGrid },
+          {
+            href: "/admin/users",
+            label: "Users & Verify",
+            icon: Users,
+            badge: pendingVerifications > 0 ? pendingVerifications : undefined,
+          },
+          {
+            href: "/admin/moderation",
+            label: "Moderation",
+            icon: Flag,
+            badge: openReports > 0 ? openReports : undefined,
+          },
+          { href: "/admin/logs", label: "Audit Logs", icon: Activity },
         ];
 
   const isActive = (href: string) =>
-    href === "/farmer" || href === "/buyer"
+    href === "/farmer" || href === "/buyer" || href === "/admin"
       ? pathname === href
       : pathname.startsWith(href);
+
+  const identityTitle =
+    role === "farmer"
+      ? farmerProfile.farmName
+      : role === "buyer"
+      ? buyerProfile.businessName
+      : "Exchange Oversight";
+
+  const identitySub =
+    role === "farmer"
+      ? "Grower Portal"
+      : role === "buyer"
+      ? "Buyer Portal"
+      : "Administrator";
+
+  const rbacAuthorized = authRole === role;
 
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between bg-[#00652c] px-5 py-6 text-white">
       <div>
-        {/* Brand */}
-        <Link
-          href="/"
-          onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-2.5 px-1"
-        >
-          <div className="flex size-9 items-center justify-center rounded-[10px] bg-[#005223]">
-            <img
-              src="/assets/figma/99c2f18bc8660db2.svg"
-              alt="Agrilink"
-              width={18}
-              height={18}
-              className="h-[18px] w-[18px]"
-            />
-          </div>
-          <span className="font-display text-[20px] font-bold tracking-[-0.02em] text-white">
-            Agrilink<span className="text-[#c4edc6]">.</span>
-          </span>
-        </Link>
+        {/* Brand & Notification Bell */}
+        <div className="flex items-center justify-between gap-2 px-1">
+          <Link
+            href="/"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center gap-2.5"
+          >
+            <div className="flex size-9 items-center justify-center rounded-[10px] bg-[#005223]">
+              <img
+                src="/assets/figma/99c2f18bc8660db2.svg"
+                alt="Agrilink"
+                width={18}
+                height={18}
+                className="h-[18px] w-[18px]"
+              />
+            </div>
+            <span className="font-display text-[20px] font-bold tracking-[-0.02em] text-white">
+              Agrilink<span className="text-[#c4edc6]">.</span>
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              setNotifOpen(true);
+            }}
+            aria-label={`Notifications (${unreadCount} unread)`}
+            className="relative flex size-9 items-center justify-center rounded-full bg-[#005223] text-white transition-colors hover:bg-[#00461d]"
+          >
+            <Bell className="h-4 w-4" />
+            {unreadCount > 0 && (
+              <span className="font-mono-num absolute -right-1 -top-1 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[#c5430f] px-1 text-[10px] font-bold text-white">
+                {unreadCount}
+              </span>
+            )}
+          </button>
+        </div>
 
         {/* Workspace Identity Pill */}
         <Link
-          href={role === "farmer" ? "/farmer/profile" : "/buyer/profile"}
+          href={
+            role === "farmer"
+              ? "/farmer/profile"
+              : role === "buyer"
+              ? "/buyer/profile"
+              : "/admin"
+          }
           onClick={() => setMobileOpen(false)}
           className="mt-6 block rounded-[14px] bg-[#005223] p-3.5 transition-colors hover:bg-[#00461d]"
         >
-          <p className="truncate text-[13px] font-bold text-white">
-            {role === "farmer"
-              ? farmerProfile.farmName
-              : buyerProfile.businessName}
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="truncate text-[13px] font-bold text-white">
+              {identityTitle}
+            </p>
+            {role === "admin" && (
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#c4edc6]" />
+            )}
+          </div>
           <p className="mt-0.5 font-mono-num text-[10px] font-semibold uppercase tracking-[0.06em] text-[#c4edc6]">
-            {role === "farmer" ? "Grower Portal" : "Buyer Portal"}
+            {identitySub}
           </p>
         </Link>
 
         {/* Nav */}
         <nav
-          aria-label={role === "farmer" ? "Farmer workspace" : "Buyer workspace"}
+          aria-label={`${ROLE_LABELS[role]} workspace`}
           className="mt-6 flex flex-col gap-1.5"
         >
           {navItems.map((item) => {
@@ -154,49 +249,61 @@ export function PortalShell({ role, children }: PortalShellProps) {
         </nav>
       </div>
 
-      {/* Bottom Status + Role Switch + Log Out */}
-      <div className="mt-6 flex flex-col gap-3">
-        {role === "farmer" ? (
-          <div className="flex items-start gap-2.5 rounded-[14px] bg-[#005223] p-3">
-            <CloudRain className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#ffb399]" />
-            <div>
-              <p className="text-[12px] font-semibold leading-[15px] text-white">
-                Rain Alert • 16:00
-              </p>
-              <p className="mt-0.5 text-[11px] leading-[15px] text-[#d3ffd5]">
-                Aburi corridor • Load early
-              </p>
-            </div>
-          </div>
-        ) : (
+      {/* Bottom Weather Status + Role Switch + Log Out */}
+      <div className="mt-6 flex flex-col gap-2.5">
+        {role === "buyer" ? (
           <Link
             href="/buyer/pickups"
             onClick={() => setMobileOpen(false)}
             className="flex items-start gap-2.5 rounded-[14px] bg-[#005223] p-3 transition-colors hover:bg-[#00461d]"
           >
             <CalendarClock className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#c4edc6]" />
-            <div>
-              <p className="text-[12px] font-semibold leading-[15px] text-white">
-                Pickup Today • 14:30
+            <div className="min-w-0">
+              <p className="truncate text-[12px] font-semibold leading-[15px] text-white">
+                {activeWeatherAlert?.alertLevel !== "Normal"
+                  ? `${activeWeatherAlert?.alertLevel} Rain Alert`
+                  : "Pickup Today • 14:30"}
               </p>
-              <p className="mt-0.5 font-mono-num text-[11px] leading-[15px] text-[#c4edc6]">
-                Aburi Hub • PIN 4829
+              <p className="mt-0.5 truncate font-mono-num text-[11px] leading-[15px] text-[#c4edc6]">
+                {activeWeatherAlert?.alertLevel !== "Normal"
+                  ? activeWeatherAlert?.hubName
+                  : "Aburi Hub • PIN 4829"}
               </p>
             </div>
           </Link>
+        ) : (
+          <div className="flex items-start gap-2.5 rounded-[14px] bg-[#005223] p-3">
+            <CloudRain className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#ffb399]" />
+            <div className="min-w-0">
+              <p className="truncate text-[12px] font-semibold leading-[15px] text-white">
+                {activeWeatherAlert?.condition || "Rain Alert • 16:00"}
+              </p>
+              <p className="mt-0.5 truncate text-[11px] leading-[15px] text-[#d3ffd5]">
+                {activeWeatherAlert?.hubName} ({activeWeatherAlert?.rainChancePct}
+                % rain)
+              </p>
+            </div>
+          </div>
         )}
 
-        <Link
-          href={role === "farmer" ? "/buyer" : "/farmer"}
-          onClick={() => {
-            setMobileOpen(false);
-            signInAs(role === "farmer" ? "buyer" : "farmer");
-          }}
-          className="flex items-center justify-center gap-2 rounded-full bg-[#005223] px-4 py-2.5 text-[12px] font-semibold text-[#c4edc6] transition-colors hover:bg-[#00461d]"
-        >
-          <ArrowLeftRight className="h-3.5 w-3.5" />
-          <span>Switch to {role === "farmer" ? "Buyer" : "Farmer"}</span>
-        </Link>
+        <div className="grid grid-cols-2 gap-1.5">
+          {(["farmer", "buyer", "admin"] as UserRole[])
+            .filter((r) => r !== role)
+            .map((targetRole) => (
+              <Link
+                key={targetRole}
+                href={`/${targetRole}`}
+                onClick={() => {
+                  setMobileOpen(false);
+                  signInAs(targetRole);
+                }}
+                className="flex items-center justify-center gap-1 rounded-full bg-[#005223] px-2.5 py-2 text-[11px] font-semibold text-[#c4edc6] transition-colors hover:bg-[#00461d]"
+              >
+                <ArrowLeftRight className="h-3 w-3" />
+                <span>{targetRole === "admin" ? "Admin" : ROLE_LABELS[targetRole]}</span>
+              </Link>
+            ))}
+        </div>
 
         <Link
           href="/login"
@@ -232,14 +339,29 @@ export function PortalShell({ role, children }: PortalShellProps) {
           </span>
         </Link>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((o) => !o)}
-          className="flex size-10 items-center justify-center rounded-full bg-[#005223] text-white"
-          aria-label="Toggle navigation menu"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setNotifOpen(true)}
+            aria-label={`Notifications (${unreadCount} unread)`}
+            className="relative flex size-10 items-center justify-center rounded-full bg-[#005223] text-white"
+          >
+            <Bell className="h-4.5 w-4.5" />
+            {unreadCount > 0 && (
+              <span className="font-mono-num absolute right-1 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#c5430f] px-1 text-[10px] font-bold text-white">
+                {unreadCount}
+              </span>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((o) => !o)}
+            className="flex size-10 items-center justify-center rounded-full bg-[#005223] text-white"
+            aria-label="Toggle navigation menu"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </header>
 
       {/* Mobile Drawer */}
@@ -258,14 +380,154 @@ export function PortalShell({ role, children }: PortalShellProps) {
       )}
 
       {/* Desktop Fixed Sidebar */}
-      <aside className="hidden w-[248px] shrink-0 bg-[#00652c] lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto">
+      <aside className="hidden w-[256px] shrink-0 bg-[#00652c] lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto">
         {sidebarContent}
       </aside>
 
       {/* Main Warm-Cream Workspace */}
       <main className="min-w-0 flex-1 bg-[#f4f4ef] px-4 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
-        <div className="mx-auto w-full max-w-[1040px]">{children}</div>
+        <div className="mx-auto w-full max-w-[1040px]">
+          {rbacAuthorized ? (
+            children
+          ) : (
+            <section className="mx-auto max-w-[560px] rounded-[26px] border border-[#becabc]/70 bg-white p-6 shadow-sm sm:p-8">
+              <div className="flex size-12 items-center justify-center rounded-full bg-[#e4f5ea] text-[#00652c]">
+                <Lock className="h-5 w-5" />
+              </div>
+              <span className="mt-4 inline-block rounded-full bg-[#c4edc6] px-3 py-1 font-mono-num text-[11px] font-semibold uppercase tracking-[0.06em] text-[#00652c]">
+                Role-Based Access Control
+              </span>
+              <h1 className="mt-3 font-display text-[26px] font-extrabold leading-tight text-[#1a1c19]">
+                {ROLE_LABELS[role]} session required
+              </h1>
+              <p className="mt-2 text-[14px] leading-[21px] text-[#3f493f]">
+                {authRole
+                  ? `You are currently signed in under the ${ROLE_LABELS[authRole]} role. Protected ${ROLE_LABELS[role].toLowerCase()} workflows and contact records require matching role permissions.`
+                  : `This protected ${ROLE_LABELS[role].toLowerCase()} workspace requires authentication before viewing private order details, contact numbers, or moderation tools.`}
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href={`/login?role=${role}`}
+                  className="rounded-full bg-[#00652c] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#005223]"
+                >
+                  Log in as {ROLE_LABELS[role]}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => signInAs(role)}
+                  className="rounded-full border border-[#becabc] bg-[#f4f4ef] px-5 py-2.5 text-[13px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#c4edc6]"
+                >
+                  Authorize {ROLE_LABELS[role]} Session
+                </button>
+                {authRole && (
+                  <Link
+                    href={`/${authRole}`}
+                    className="rounded-full px-4 py-2.5 text-[13px] font-semibold text-[#00652c] hover:underline"
+                  >
+                    Return to {ROLE_LABELS[authRole]} Portal
+                  </Link>
+                )}
+              </div>
+            </section>
+          )}
+        </div>
       </main>
+
+      {/* Notifications Drawer Modal */}
+      {notifOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/45 backdrop-blur-xs">
+          <button
+            type="button"
+            aria-label="Close notifications backdrop"
+            className="h-full flex-1"
+            onClick={() => setNotifOpen(false)}
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="In-app notifications"
+            className="flex h-dvh w-full max-w-[420px] flex-col bg-[#f4f4ef] shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-[#becabc]/60 bg-white px-5 py-4">
+              <div>
+                <h2 className="font-display text-[19px] font-bold text-[#1a1c19]">
+                  Notifications
+                </h2>
+                <p className="text-[12px] text-[#3f493f]">
+                  In-app, SMS, &amp; push dispatch alerts for{" "}
+                  {ROLE_LABELS[role]}s
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                {unreadCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => markAllNotificationsRead(role)}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#e4f5ea] px-3 py-1 text-[11px] font-semibold text-[#00652c] hover:bg-[#c4edc6]"
+                  >
+                    <CheckCheck className="h-3.5 w-3.5" />
+                    <span>Mark all</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setNotifOpen(false)}
+                  aria-label="Close notifications"
+                  className="flex size-8 items-center justify-center rounded-full bg-[#f4f4ef] text-[#1a1c19]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 space-y-3 overflow-y-auto p-4">
+              {roleNotifications.length === 0 ? (
+                <div className="rounded-[18px] bg-white p-6 text-center text-[13px] text-[#3f493f]">
+                  No notifications yet.
+                </div>
+              ) : (
+                roleNotifications.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => {
+                      markNotificationRead(item.id);
+                      setNotifOpen(false);
+                    }}
+                    className={`block rounded-[18px] border p-4 transition-colors ${
+                      item.read
+                        ? "border-[#becabc]/40 bg-white/75"
+                        : "border-[#00652c]/30 bg-white shadow-xs"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.04em] ${
+                          item.category === "Weather"
+                            ? "bg-[#c5430f] text-white"
+                            : "bg-[#e4f5ea] text-[#00652c]"
+                        }`}
+                      >
+                        {item.channelTag}
+                      </span>
+                      <span className="font-mono-num text-[11px] text-[#6f7a6e]">
+                        {item.createdAt}
+                      </span>
+                    </div>
+                    <p className="mt-2 font-display text-[15px] font-bold text-[#1a1c19]">
+                      {item.title}
+                    </p>
+                    <p className="mt-1 text-[13px] leading-[19px] text-[#3f493f]">
+                      {item.message}
+                    </p>
+                  </Link>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
