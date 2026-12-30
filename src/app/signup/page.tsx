@@ -17,6 +17,7 @@ import {
   ShoppingBasket,
   Tractor,
 } from "lucide-react";
+import { useAgrilink } from "@/components/AgrilinkStore";
 
 type Role = "farmer" | "buyer";
 
@@ -42,6 +43,7 @@ function SignupFlowContent({
   initialStep: 1 | 2;
 }) {
   const router = useRouter();
+  const { signInAs } = useAgrilink();
 
   const [role, setRole] = useState<Role>(initialRole);
   const [step, setStep] = useState<1 | 2>(initialStep);
@@ -121,6 +123,7 @@ function SignupFlowContent({
 
   const handleStep2Submit = (e: React.FormEvent) => {
     e.preventDefault();
+    signInAs(role);
     router.push(role === "farmer" ? "/farmer" : "/buyer");
   };
 
