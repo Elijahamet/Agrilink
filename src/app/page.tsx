@@ -1,20 +1,20 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  CheckCircle2,
+  Check,
   ChevronRight,
   ClipboardList,
   CloudRain,
   KeyRound,
   Lock,
   Menu,
-  RotateCcw,
   Scale,
   ShieldCheck,
-  Smartphone,
+  Sprout,
+  Store,
   Truck,
   X,
 } from "lucide-react";
@@ -242,10 +242,6 @@ const FAQ_ITEMS = [
 
 export default function HomePage() {
   const { authRole } = useAgrilink();
-  const [pinDigits, setPinDigits] = useState<string[]>(["", "", "", ""]);
-  const [pinVerified, setPinVerified] = useState(false);
-  const [pinError, setPinError] = useState("");
-  const pinRefs = useRef<(HTMLInputElement | null)[]>([]);
   const [digestName, setDigestName] = useState("");
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
@@ -276,53 +272,6 @@ export default function HomePage() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOverlayOpen]);
-
-  const handlePinDigitChange = (idx: number, raw: string) => {
-    const digit = raw.replace(/\D/g, "").slice(-1);
-    setPinDigits((prev) => {
-      const next = [...prev];
-      next[idx] = digit;
-      return next;
-    });
-    if (pinError) setPinError("");
-    if (digit && idx < 3) {
-      pinRefs.current[idx + 1]?.focus();
-    }
-  };
-
-  const handlePinKeyDown = (
-    idx: number,
-    e: React.KeyboardEvent<HTMLInputElement>
-  ) => {
-    if (e.key === "Backspace" && !pinDigits[idx] && idx > 0) {
-      pinRefs.current[idx - 1]?.focus();
-    }
-  };
-
-  const handleVerifyPin = (e: React.FormEvent) => {
-    e.preventDefault();
-    const entered = pinDigits.join("");
-    if (entered === "4829") {
-      setPinVerified(true);
-      setPinError("");
-    } else {
-      setPinError(
-        "PIN did not match handover pass #AGR-4082. Use sample code 4829."
-      );
-    }
-  };
-
-  const fillSamplePin = () => {
-    setPinDigits(["4", "8", "2", "9"]);
-    setPinError("");
-    pinRefs.current[3]?.focus();
-  };
-
-  const resetPinDemo = () => {
-    setPinDigits(["", "", "", ""]);
-    setPinVerified(false);
-    setPinError("");
-  };
 
   const openQuickRequestById = (id: string) => {
     const match =
@@ -867,306 +816,142 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. Interactive 4-Digit Pickup PIN & MoMo Escrow Verification Demo */}
+        {/* 5. Dual-Portal Architecture (Grower & Commercial Buyer Workflows) */}
         <section
-          id="handover-demo"
-          className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12"
+          id="portals"
+          className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-4 py-12 sm:px-6 sm:py-16"
         >
-          {/* Left 6 Cols: Escrow Flow & Timeline */}
-          <RevealOnScroll className="lg:col-span-6">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#e4f5ea] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#00652c]">
-                <KeyRound className="h-3.5 w-3.5" />
-                <span>Interactive Handover Security</span>
-              </span>
-              <h2 className="mt-3 font-display text-[28px] font-extrabold leading-[34px] tracking-[-0.03em] text-[#1a1c19] sm:text-[42px] sm:leading-[48px]">
-                Payouts unlock only when crates change hands.
-              </h2>
-              <p className="mt-3 max-w-[540px] text-[15px] leading-[23px] text-[#3f493f]">
-                No roadside cash risks and no chased payments. Every order
-                holds buyer Mobile Money in escrow until the driver&apos;s
-                single-use 4-digit PIN is verified at the hub.
+          <RevealOnScroll>
+            <div className="max-w-[680px]">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00652c]">
+                Two Portals · One Standard
               </p>
-
-              <div className="mt-7 space-y-3">
-                <div className="flex items-start gap-3.5 rounded-[18px] border border-[#becabc]/55 bg-white p-4">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#c4edc6] font-mono-num text-[13px] font-bold text-[#00652c]">
-                    01
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-display text-[15px] font-bold text-[#1a1c19]">
-                        Buyer funds locked in MTN MoMo escrow
-                      </p>
-                      <span className="rounded-full bg-[#e4f5ea] px-2.5 py-0.5 text-[11px] font-semibold text-[#00652c]">
-                        Secured
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-[13px] text-[#3f493f]">
-                      GH₵ 2,700.00 reserved prior to vehicle dispatch.
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  className={`flex items-start gap-3.5 rounded-[18px] border p-4 transition-colors ${
-                    pinVerified
-                      ? "border-[#becabc]/55 bg-white"
-                      : "border-[#00652c]/35 bg-[#e4f5ea]/60"
-                  }`}
-                >
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#00652c] font-mono-num text-[13px] font-bold text-white">
-                    02
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-display text-[15px] font-bold text-[#1a1c19]">
-                        Driver presents 4-digit arrival PIN
-                      </p>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                          pinVerified
-                            ? "bg-[#e4f5ea] text-[#00652c]"
-                            : "bg-[#c5430f] text-white"
-                        }`}
-                      >
-                        {pinVerified ? "Matched" : "Try PIN 4829"}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-[13px] text-[#3f493f]">
-                      Kwame Boateng (GE-4821-22) arrives at Aburi Hub · Bay 2.
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  className={`flex items-start gap-3.5 rounded-[18px] border p-4 transition-colors ${
-                    pinVerified
-                      ? "border-[#00652c]/40 bg-[#c4edc6]/45"
-                      : "border-[#becabc]/55 bg-white/80"
-                  }`}
-                >
-                  <span
-                    className={`flex size-8 shrink-0 items-center justify-center rounded-full font-mono-num text-[13px] font-bold ${
-                      pinVerified
-                        ? "bg-[#00652c] text-white"
-                        : "bg-[#f4f4ef] text-[#6f7a6e]"
-                    }`}
-                  >
-                    03
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-display text-[15px] font-bold text-[#1a1c19]">
-                        Instant Mobile Money payout release
-                      </p>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                          pinVerified
-                            ? "bg-[#00652c] text-white"
-                            : "bg-[#f4f4ef] text-[#6f7a6e]"
-                        }`}
-                      >
-                        {pinVerified ? "Settled" : "Queued"}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-[13px] text-[#3f493f]">
-                      Cleared directly to cooperative wallet with zero broker
-                      holdback.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/signup"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#00652c] px-6 py-3 text-[14px] font-semibold text-white transition-all hover:bg-[#005223]"
-                >
-                  <span>Start verified trading</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/produce"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#becabc] bg-white px-5 py-3 text-[13px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea]"
-                >
-                  <span>View Produce Market</span>
-                </Link>
-              </div>
+              <h2 className="mt-2 font-display text-[28px] font-extrabold leading-[34px] tracking-[-0.03em] text-[#1a1c19] sm:text-[42px] sm:leading-[48px]">
+                Built for smallholder farms and market buyers alike.
+              </h2>
+              <p className="mt-3 text-[15px] leading-[23px] text-[#3f493f]">
+                Dedicated workspaces tailored to agricultural cooperatives
+                coordinating harvests and wholesale buyers securing daily stock.
+              </p>
             </div>
           </RevealOnScroll>
 
-          {/* Right 6 Cols: Interactive Perforated Handover Console */}
-          <RevealOnScroll variant="sprout" className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[28px] border border-[#becabc]/70 bg-white shadow-[0_14px_36px_rgba(13,34,22,0.07)]">
-              {/* Pass Header */}
-              <div className="bg-[#00652c] px-5 py-5 text-white sm:px-7">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.06em] text-[#c4edc6]">
-                    Handover Pass · #AGR-4082
-                  </span>
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ${
-                      pinVerified
-                        ? "bg-[#c4edc6] text-[#00652c]"
-                        : "bg-white/15 text-white"
-                    }`}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
+            {/* Grower Portal Card */}
+            <RevealOnScroll variant="sprout" className="h-full">
+              <div className="flex h-full flex-col justify-between rounded-[26px] border border-[#becabc]/75 bg-white p-6 shadow-[0_8px_24px_rgba(13,34,22,0.04)] sm:p-9">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="rounded-full bg-[#e4f5ea] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#00652c]">
+                      Grower Portal
+                    </span>
+                    <span className="flex size-10 items-center justify-center rounded-full bg-[#e4f5ea] text-[#00652c]">
+                      <Sprout className="h-5 w-5" />
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-[24px] font-bold leading-tight text-[#1a1c19] sm:text-[28px]">
+                    Farmers &amp; Cooperatives
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-[22px] text-[#3f493f]">
+                    Publish available crates once, lock buyer Mobile Money before
+                    dispatch, and release loads cleanly with driver verification.
+                  </p>
+
+                  <ul className="mt-6 divide-y divide-[#f4f4ef] border-t border-[#f4f4ef] text-[14px] text-[#1a1c19]">
+                    {[
+                      "Standardized 15 kg, 25 kg, and 50 kg crate listings in minutes",
+                      "Approve or decline buyer pickup bookings before harvest packing",
+                      "Confirm driver handovers online or offline via 4-digit pickup PINs",
+                      "Direct MTN Mobile Money settlement triggered at gate handover",
+                    ].map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-3 py-3.5 leading-[21px]"
+                      >
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#00652c]" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#f4f4ef] pt-6">
+                  <Link
+                    href="/signup?role=farmer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#00652c] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#005223]"
                   >
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    <span>{pinVerified ? "Escrow Released" : "Escrow Held"}</span>
-                  </span>
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
-                  <div>
-                    <h3 className="font-display text-[21px] font-bold leading-tight text-white sm:text-[23px]">
-                      Aburi Collection Hub · Bay 2
-                    </h3>
-                    <p className="mt-1 text-[13px] text-[#d3ffd5]">
-                      Kaneshie Market Co-op • Driver Kwame B. (GE-4821-22)
-                    </p>
-                  </div>
-                  <div className="text-left sm:text-right">
-                    <span className="block text-[11px] uppercase tracking-[0.05em] text-[#c4edc6]">
-                      Protected Payout
-                    </span>
-                    <span className="font-mono-num font-display text-[24px] font-extrabold text-white">
-                      GH₵ 2,700.00
-                    </span>
-                  </div>
+                    <span>Start as a farmer</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    href="/login?role=farmer"
+                    className="text-[13px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
+                  >
+                    Grower sign in
+                  </Link>
                 </div>
               </div>
+            </RevealOnScroll>
 
-              {/* Perforated Tear Line */}
-              <div
-                aria-hidden="true"
-                className="relative flex items-center bg-white px-6 py-2"
-              >
-                <span className="absolute -left-3 size-6 rounded-full border border-[#becabc]/60 bg-[#f4f4ef]" />
-                <div className="w-full border-t-2 border-dashed border-[#becabc]/70" />
-                <span className="absolute -right-3 size-6 rounded-full border border-[#becabc]/60 bg-[#f4f4ef]" />
-              </div>
-
-              {/* Interactive Body */}
-              <div className="p-5 sm:p-7">
-                {pinVerified ? (
-                  <div className="animate-ag-card-pop flex flex-col gap-5 rounded-[20px] border border-[#00652c]/25 bg-[#e4f5ea] p-5">
-                    <div className="flex items-start gap-3">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#00652c] text-white">
-                        <CheckCircle2 className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <p className="font-display text-[18px] font-bold text-[#00652c]">
-                          Handover PIN Verified — Payout Sent!
-                        </p>
-                        <p className="mt-0.5 text-[13px] text-[#3f493f]">
-                          Dispatch #AGR-4082 cleared offline &amp; synced to both
-                          accounts.
-                        </p>
-                      </div>
-                    </div>
-
-                    <dl className="divide-y divide-[#00652c]/15 border-y border-[#00652c]/15 text-[13px]">
-                      <div className="flex items-center justify-between py-2.5">
-                        <dt className="text-[#3f493f]">Settled wallet</dt>
-                        <dd className="font-semibold text-[#1a1c19]">
-                          Kofi Mensah Farms (MTN MoMo)
-                        </dd>
-                      </div>
-                      <div className="flex items-center justify-between py-2.5">
-                        <dt className="text-[#3f493f]">Released amount</dt>
-                        <dd className="font-mono-num font-bold text-[#00652c]">
-                          GH₵ 2,700.00
-                        </dd>
-                      </div>
-                      <div className="flex items-center justify-between py-2.5">
-                        <dt className="text-[#3f493f]">MoMo reference</dt>
-                        <dd className="font-mono-num font-semibold text-[#1a1c19]">
-                          MTN-994182
-                        </dd>
-                      </div>
-                    </dl>
-
-                    <button
-                      type="button"
-                      onClick={resetPinDemo}
-                      className="inline-flex items-center justify-center gap-2 self-start rounded-full bg-[#00652c] px-5 py-2.5 text-[13px] font-semibold text-white transition-all hover:bg-[#005223]"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                      <span>Reset verification demo</span>
-                    </button>
+            {/* Buyer Exchange Card */}
+            <RevealOnScroll variant="sprout" delayMs={100} className="h-full">
+              <div className="flex h-full flex-col justify-between rounded-[26px] bg-[#00652c] p-6 text-white shadow-[0_14px_34px_rgba(0,101,44,0.16)] sm:p-9">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#c4edc6]">
+                      Buyer Exchange
+                    </span>
+                    <span className="flex size-10 items-center justify-center rounded-full bg-white/10 text-[#c4edc6]">
+                      <Store className="h-5 w-5" />
+                    </span>
                   </div>
-                ) : (
-                  <form onSubmit={handleVerifyPin} className="flex flex-col">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[13px] font-semibold text-[#1a1c19]">
-                        Enter driver&apos;s 4-digit PIN
-                      </span>
-                      <button
-                        type="button"
-                        onClick={fillSamplePin}
-                        className="font-mono-num rounded-full bg-[#e4f5ea] px-3 py-1 text-[12px] font-semibold text-[#00652c] transition-colors hover:bg-[#c4edc6]"
+
+                  <h3 className="mt-5 font-display text-[24px] font-bold leading-tight text-white sm:text-[28px]">
+                    Wholesale &amp; Commercial Buyers
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-[22px] text-[#d3ffd5]">
+                    Compare farm-gate crate rates across Ghana&apos;s regional
+                    hubs, reserve confirmed collection slots, and reorder
+                    regular supply.
+                  </p>
+
+                  <ul className="mt-6 divide-y divide-white/15 border-t border-white/15 text-[14px] text-white/95">
+                    {[
+                      "Browse live farm-gate inventory across Aburi, Kumasi, Ejisu, and Techiman",
+                      "Fixed crate weights ensure consistent per-kilogram pricing clarity",
+                      "Escrow-protected MTN Mobile Money holds until handover verification",
+                      "Single dashboard for pickup passes, collection windows, and reorders",
+                    ].map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-3 py-3.5 leading-[21px]"
                       >
-                        Fill sample code: 4829
-                      </button>
-                    </div>
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#c4edc6]" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                    <div
-                      className="mx-auto my-6 grid w-full max-w-[310px] grid-cols-4 gap-3"
-                      role="group"
-                      aria-label="4-digit pickup PIN input"
-                    >
-                      {pinDigits.map((digit, idx) => (
-                        <input
-                          key={idx}
-                          ref={(el) => {
-                            pinRefs.current[idx] = el;
-                          }}
-                          type="text"
-                          inputMode="numeric"
-                          maxLength={1}
-                          value={digit}
-                          onChange={(e) =>
-                            handlePinDigitChange(idx, e.target.value)
-                          }
-                          onKeyDown={(e) => handlePinKeyDown(idx, e)}
-                          aria-label={`PIN digit ${idx + 1}`}
-                          placeholder="•"
-                          className="font-mono-num h-14 w-full rounded-[16px] border-2 border-[#becabc] bg-[#f4f4ef]/60 text-center text-[24px] font-bold text-[#1a1c19] transition-all focus:border-[#00652c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00652c]/25 sm:h-16"
-                        />
-                      ))}
-                    </div>
-
-                    {pinError && (
-                      <p
-                        role="alert"
-                        className="mb-4 text-center text-[13px] font-semibold text-[#c5430f]"
-                      >
-                        {pinError}
-                      </p>
-                    )}
-
-                    <button
-                      type="submit"
-                      className="w-full rounded-full bg-[#00652c] py-3.5 text-[14px] font-semibold text-white transition-all hover:bg-[#005223] active:scale-[0.98]"
-                    >
-                      Verify PIN &amp; Release GH₵ 2,700.00
-                    </button>
-
-                    <div className="mt-4 flex items-center justify-center gap-2 text-center text-[12px] text-[#3f493f]">
-                      <Smartphone className="h-3.5 w-3.5 shrink-0 text-[#00652c]" />
-                      <span>
-                        Works offline on feature phones via SMS &amp; USSD{" "}
-                        <strong className="font-mono-num text-[#1a1c19]">
-                          *714#
-                        </strong>
-                      </span>
-                    </div>
-                  </form>
-                )}
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
+                  <Link
+                    href="/produce"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#c4edc6] px-6 py-3 text-[14px] font-semibold text-[#00652c] transition-colors hover:bg-white"
+                  >
+                    <span>Browse Produce Market</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    href="/signup?role=buyer"
+                    className="text-[13px] font-semibold text-[#d3ffd5] transition-colors hover:text-white"
+                  >
+                    Create buyer account
+                  </Link>
+                </div>
               </div>
-            </div>
-          </RevealOnScroll>
+            </RevealOnScroll>
+          </div>
         </section>
 
         {/* 6. Direct in 3 Steps (Signature Animated Truck Path + Z-Style Numbered Cards) */}
