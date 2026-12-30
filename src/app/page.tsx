@@ -2,7 +2,17 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, Menu, X } from "lucide-react";
+import {
+  ChevronRight,
+  ClipboardList,
+  CloudRain,
+  KeyRound,
+  Menu,
+  Scale,
+  ShieldCheck,
+  Truck,
+  X,
+} from "lucide-react";
 import { CountUpMetric, RevealOnScroll } from "@/components/LandingMotion";
 import { ThreeStepJourney } from "@/components/ThreeStepJourney";
 import {
@@ -24,21 +34,21 @@ const FLOW_STEPS = [
     title: "List your harvest",
     description:
       "Add crate weight, farm-gate price, and harvest photos in under two minutes — built for fast mobile uploads.",
-    icon: "/assets/figma/6ab4225d8db646ce.svg",
+    icon: ClipboardList,
     accent: "mint" as const,
   },
   {
     title: "Reserve & pay safely",
     description:
       "Market buyers browse standardized weights, lock pickup windows, and hold funds securely via Mobile Money.",
-    icon: "/assets/figma/4c1f406b17748706.svg",
+    icon: ShieldCheck,
     accent: "terracotta" as const,
   },
   {
     title: "Handover with PIN",
     description:
       "Match 4-digit pickup codes at Aburi, Kumasi, or Techiman hubs — weather alerts warn before storms hit.",
-    icon: "/assets/figma/e479ed2e6b050918.svg",
+    icon: Truck,
     accent: "mint" as const,
   },
 ];
@@ -50,7 +60,8 @@ const FEATURE_CARDS = [
     bg: "bg-[#00652c]",
     text: "text-white",
     muted: "text-[#d3ffd5]",
-    icon: "/assets/figma/8811604d57ef4fd8.svg",
+    icon: Scale,
+    iconColor: "text-[#00652c]",
     iconAnim: "animate-ag-icon-shield",
     key: "shield",
   },
@@ -60,7 +71,8 @@ const FEATURE_CARDS = [
     bg: "bg-[#c4edc6]",
     text: "text-[#1a1c19]",
     muted: "text-[#3f493f]",
-    icon: "/assets/figma/c9c62a6845231572.svg",
+    icon: ShieldCheck,
+    iconColor: "text-[#00652c]",
     iconAnim: "animate-ag-icon-lock",
     key: "lock",
   },
@@ -70,7 +82,8 @@ const FEATURE_CARDS = [
     bg: "bg-[#c5430f]",
     text: "text-white",
     muted: "text-[#fff1ed]",
-    icon: "/assets/figma/c28eb778440e6087.svg",
+    icon: KeyRound,
+    iconColor: "text-[#c5430f]",
     iconAnim: "animate-ag-icon-gauge",
     key: "gauge",
   },
@@ -80,7 +93,8 @@ const FEATURE_CARDS = [
     bg: "bg-[#b2e7d2]",
     text: "text-[#1a1c19]",
     muted: "text-[#3f493f]",
-    icon: "/assets/figma/bf5f53184569e6d0.svg",
+    icon: CloudRain,
+    iconColor: "text-[#00652c]",
     iconAnim: "animate-ag-icon-bell",
     key: "bell",
   },
@@ -802,41 +816,41 @@ export default function HomePage() {
           </RevealOnScroll>
 
           <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {FEATURE_CARDS.map((card, idx) => (
-              <RevealOnScroll
-                key={card.title}
-                delayMs={idx * 90}
-                onReveal={() =>
-                  setRevealedTrust((prev) =>
-                    prev[card.key] ? prev : { ...prev, [card.key]: true }
-                  )
-                }
-              >
-                <div
-                  className={`group flex h-full min-h-[205px] flex-col justify-between rounded-[24px] p-6 shadow-xs transition-transform duration-300 hover:-translate-y-1.5 ${card.bg} ${card.text}`}
+            {FEATURE_CARDS.map((card, idx) => {
+              const FeatureIcon = card.icon;
+              return (
+                <RevealOnScroll
+                  key={card.title}
+                  delayMs={idx * 90}
+                  onReveal={() =>
+                    setRevealedTrust((prev) =>
+                      prev[card.key] ? prev : { ...prev, [card.key]: true }
+                    )
+                  }
                 >
-                  <div className="flex items-start justify-between">
-                    <h3 className="font-display text-[22px] font-bold leading-[27px]">
-                      {card.title}
-                    </h3>
-                    <div className="ml-3 flex size-9 shrink-0 items-center justify-center rounded-full bg-white/90">
-                      <img
-                        src={card.icon}
-                        alt=""
-                        width={18}
-                        height={18}
-                        className={`h-[18px] w-[18px] ${
-                          revealedTrust[card.key] ? card.iconAnim : ""
-                        }`}
-                      />
+                  <div
+                    className={`group flex h-full min-h-[205px] flex-col justify-between rounded-[24px] p-6 shadow-xs transition-transform duration-300 hover:-translate-y-1.5 ${card.bg} ${card.text}`}
+                  >
+                    <div className="flex items-start justify-between">
+                      <h3 className="font-display text-[22px] font-bold leading-[27px]">
+                        {card.title}
+                      </h3>
+                      <div className="ml-3 flex size-10 shrink-0 items-center justify-center rounded-full bg-white/95 shadow-xs">
+                        <FeatureIcon
+                          className={`h-5 w-5 ${card.iconColor} ${
+                            revealedTrust[card.key] ? card.iconAnim : ""
+                          }`}
+                          strokeWidth={2.1}
+                        />
+                      </div>
                     </div>
+                    <p className={`mt-5 text-[14px] leading-[21px] ${card.muted}`}>
+                      {card.description}
+                    </p>
                   </div>
-                  <p className={`mt-5 text-[14px] leading-[21px] ${card.muted}`}>
-                    {card.description}
-                  </p>
-                </div>
-              </RevealOnScroll>
-            ))}
+                </RevealOnScroll>
+              );
+            })}
           </div>
         </section>
 
