@@ -93,6 +93,7 @@ const MARQUEE_ROW_ONE = [
     sub: "GH₵ 65 · 25 kg crate",
     bg: "bg-[#c5430f] text-white",
     subClass: "text-[#fff1ed]",
+    image: "/assets/figma/628d8cd885e2527a.png",
     listingId: "roma-tomatoes",
   },
   {
@@ -101,6 +102,7 @@ const MARQUEE_ROW_ONE = [
     sub: "GH₵ 110 · 50 kg bunch",
     bg: "bg-[#c4edc6] text-[#1a1c19]",
     subClass: "text-[#3f493f]",
+    image: "/assets/figma/4e76dfd0c275c45c.png",
     listingId: "apem-plantains",
   },
   {
@@ -109,6 +111,7 @@ const MARQUEE_ROW_ONE = [
     sub: "GH₵ 42 · 15 kg crate",
     bg: "bg-[#00652c] text-white",
     subClass: "text-[#d3ffd5]",
+    image: "/assets/figma/af25a009cd835a8f.png",
     listingId: "pepper",
   },
   {
@@ -117,7 +120,8 @@ const MARQUEE_ROW_ONE = [
     sub: "GH₵ 145 · 30 kg basket",
     bg: "bg-[#b2e7d2] text-[#1a1c19]",
     subClass: "text-[#3f493f]",
-    listingId: "roma-tomatoes",
+    image: "/images/irish-potatoes.png",
+    listingId: "irish-potatoes",
   },
   {
     tag: "THU · FARM GATE",
@@ -125,7 +129,8 @@ const MARQUEE_ROW_ONE = [
     sub: "GH₵ 95 · 15 kg crate",
     bg: "bg-[#00652c] text-white",
     subClass: "text-[#c4edc6]",
-    listingId: "pepper",
+    image: "/images/fresh-okra.png",
+    listingId: "fresh-okra",
   },
   {
     tag: "FRI · NSAWAM DROP",
@@ -133,6 +138,7 @@ const MARQUEE_ROW_ONE = [
     sub: "GH₵ 130 · 20 kg crate",
     bg: "bg-white text-[#1a1c19] border border-[#becabc]/60",
     subClass: "text-[#3f493f]",
+    image: "/images/bell-peppers.png",
     listingId: "pepper",
   },
 ];
@@ -144,6 +150,7 @@ const MARQUEE_ROW_TWO = [
     sub: "18 farms loading",
     bg: "bg-[#b2e7d2] text-[#1a1c19]",
     subClass: "text-[#3f493f]",
+    image: "/images/farmer-portrait.png",
   },
   {
     tag: "KUMASI CENTRAL",
@@ -151,6 +158,7 @@ const MARQUEE_ROW_TWO = [
     sub: "Showers after 16:00",
     bg: "bg-[#c5430f] text-white",
     subClass: "text-[#fff1ed]",
+    image: "/assets/figma/628d8cd885e2527a.png",
   },
   {
     tag: "MAKOLA MARKET",
@@ -158,6 +166,7 @@ const MARQUEE_ROW_TWO = [
     sub: "PIN verified payouts",
     bg: "bg-white text-[#1a1c19] border border-[#becabc]/60",
     subClass: "text-[#3f493f]",
+    image: "/images/market-stall.png",
   },
   {
     tag: "TECHIMAN YARD",
@@ -165,20 +174,23 @@ const MARQUEE_ROW_TWO = [
     sub: "31°C · Clear breeze",
     bg: "bg-[#e4f5ea] text-[#1a1c19]",
     subClass: "text-[#3f493f]",
+    image: "/assets/figma/4e76dfd0c275c45c.png",
   },
   {
     tag: "EJISU HUB",
-    title: "Spice & Chili Sorting",
+    title: "Fresh Carrot Sorting",
     sub: "GH₵ escrow active",
     bg: "bg-[#00652c] text-white",
     subClass: "text-[#d3ffd5]",
+    image: "/images/fresh-carrots.png",
   },
   {
     tag: "TEMA CORRIDOR",
-    title: "Direct Coastal Dispatch",
+    title: "Direct Farm Harvest",
     sub: "Daily 07:00 window",
     bg: "bg-[#c4edc6] text-[#1a1c19]",
     subClass: "text-[#3f493f]",
+    image: "/assets/figma/ebe7ec1f2aaa0ef1.png",
   },
 ];
 
@@ -529,21 +541,6 @@ export default function HomePage() {
           <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
             {/* Hero Copy */}
             <div className="flex flex-col items-start gap-5 sm:gap-6 lg:col-span-6">
-              <div className="animate-ag-fade-up">
-                <div className="animate-ag-badge-float inline-flex items-center gap-1.5 rounded-full bg-[#c4edc6] px-3.5 py-1.5">
-                  <img
-                    src="/assets/figma/5280dbf8dea41a94.svg"
-                    alt=""
-                    width={15}
-                    height={15}
-                    className="animate-ag-badge-icon h-[15px] w-[15px]"
-                  />
-                  <span className="text-[12px] font-semibold leading-[14px] tracking-[0.2px] text-[#00652c]">
-                    Born in Ghana. Direct from local farms.
-                  </span>
-                </div>
-              </div>
-
               <h1 className="font-display text-[34px] font-extrabold leading-[39px] tracking-[-0.03em] text-[#1a1c19] min-[390px]:text-[40px] min-[390px]:leading-[44px] sm:text-[54px] sm:leading-[58px] lg:text-[62px] lg:leading-[64px]">
                 <span className="block overflow-hidden">
                   <span className="animate-ag-line-rise block">
@@ -638,50 +635,56 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Layered Tilted Harvest Pass Stack (Z.Events Page 1 Inspiration in Agrilink Palette) */}
+            {/* Layered Tilted Harvest Pass Stack (Every Card with Real Sharp Crop Photography) */}
             <div className="lg:col-span-6">
-              <div className="relative mx-auto flex min-h-[300px] max-w-[520px] items-center justify-center py-2 sm:min-h-[410px] sm:py-4">
+              <div className="relative mx-auto flex min-h-[330px] max-w-[520px] items-center justify-center py-2 sm:min-h-[430px] sm:py-4">
                 {/* Left tilted terracotta pass */}
                 <button
                   type="button"
                   onClick={() => openQuickRequestById("pepper")}
-                  className="absolute left-1 top-3 z-10 w-[144px] -rotate-6 rounded-[20px] bg-[#c5430f] p-3.5 text-left text-white shadow-[0_18px_36px_rgba(197,67,15,0.22)] transition-transform duration-300 hover:-translate-y-1.5 hover:-rotate-3 sm:left-2 sm:top-6 sm:w-[225px] sm:rounded-[24px] sm:p-6"
+                  className="absolute left-1 top-2 z-10 w-[148px] -rotate-6 overflow-hidden rounded-[20px] bg-[#c5430f] p-3 text-left text-white shadow-[0_18px_36px_rgba(197,67,15,0.22)] transition-transform duration-300 hover:-translate-y-1.5 hover:-rotate-3 sm:left-2 sm:top-4 sm:w-[225px] sm:rounded-[24px] sm:p-4"
                 >
+                  <img
+                    src="/images/bell-peppers.png"
+                    alt="Colorful bell peppers"
+                    className="mb-2 h-14 w-full rounded-[12px] object-cover sm:mb-3 sm:h-24 sm:rounded-[14px]"
+                  />
                   <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.06em] text-[#fff1ed] sm:text-[11px]">
                     TODAY · EJISU
                   </span>
-                  <div className="mt-6 sm:mt-14">
-                    <p className="font-display text-[15px] font-bold leading-tight sm:text-[22px]">
-                      Fresh Pepper Crates
-                    </p>
-                    <p className="mt-1 font-mono-num text-[11px] text-[#fff1ed] sm:text-[12px]">
-                      GH₵ 42 · 15 kg
-                    </p>
-                  </div>
+                  <p className="mt-0.5 font-display text-[14px] font-bold leading-tight sm:text-[20px]">
+                    Fresh Pepper Crates
+                  </p>
+                  <p className="mt-0.5 font-mono-num text-[11px] text-[#fff1ed] sm:text-[12px]">
+                    GH₵ 42 · 15 kg
+                  </p>
                 </button>
 
                 {/* Right tilted mint pass */}
                 <button
                   type="button"
                   onClick={() => openQuickRequestById("apem-plantains")}
-                  className="absolute right-1 top-2 z-10 w-[148px] rotate-6 rounded-[20px] bg-[#c4edc6] p-3.5 text-left text-[#1a1c19] shadow-[0_18px_36px_rgba(13,34,22,0.1)] transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-3 sm:right-2 sm:top-4 sm:w-[235px] sm:rounded-[24px] sm:p-6"
+                  className="absolute right-1 top-1 z-10 w-[152px] rotate-6 overflow-hidden rounded-[20px] bg-[#c4edc6] p-3 text-left text-[#1a1c19] shadow-[0_18px_36px_rgba(13,34,22,0.1)] transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-3 sm:right-2 sm:top-3 sm:w-[235px] sm:rounded-[24px] sm:p-4"
                 >
+                  <img
+                    src="/assets/figma/4e76dfd0c275c45c.png"
+                    alt="Fresh Apem plantains and yam"
+                    className="mb-2 h-14 w-full rounded-[12px] object-cover sm:mb-3 sm:h-24 sm:rounded-[14px]"
+                  />
                   <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.06em] text-[#00652c] sm:text-[11px]">
                     SAT · TECHIMAN
                   </span>
-                  <div className="mt-6 sm:mt-16">
-                    <p className="font-display text-[15px] font-bold leading-tight sm:text-[22px]">
-                      Apem Plantains &amp; Yam
-                    </p>
-                    <p className="mt-1 font-mono-num text-[11px] text-[#3f493f] sm:text-[12px]">
-                      GH₵ 110 · 50 kg
-                    </p>
-                  </div>
+                  <p className="mt-0.5 font-display text-[14px] font-bold leading-tight sm:text-[20px]">
+                    Apem Plantains &amp; Yam
+                  </p>
+                  <p className="mt-0.5 font-mono-num text-[11px] text-[#3f493f] sm:text-[12px]">
+                    GH₵ 110 · 50 kg
+                  </p>
                 </button>
 
                 {/* Center elevated foreground harvest pass with sharp photograph */}
-                <div className="animate-ag-hero-card relative z-20 mt-14 w-[206px] rounded-[22px] border border-[#becabc]/60 bg-white p-3.5 shadow-[0_26px_54px_rgba(13,34,22,0.16)] min-[390px]:w-[228px] sm:mt-20 sm:w-[290px] sm:rounded-[26px] sm:p-5">
-                  <div className="relative h-[106px] w-full overflow-hidden rounded-[16px] bg-[#f4f4ef] sm:h-[150px] sm:rounded-[18px]">
+                <div className="animate-ag-hero-card relative z-20 mt-20 w-[206px] rounded-[22px] border border-[#becabc]/60 bg-white p-3.5 shadow-[0_26px_54px_rgba(13,34,22,0.16)] min-[390px]:w-[228px] sm:mt-24 sm:w-[290px] sm:rounded-[26px] sm:p-5">
+                  <div className="relative h-[108px] w-full overflow-hidden rounded-[16px] bg-[#f4f4ef] sm:h-[150px] sm:rounded-[18px]">
                     <img
                       src="/assets/figma/ebe7ec1f2aaa0ef1.png"
                       alt="Farm workers harvesting fresh local produce"
@@ -691,21 +694,28 @@ export default function HomePage() {
                       TODAY · KUMASI
                     </span>
                   </div>
-                  <div className="mt-3 sm:mt-3.5">
-                    <p className="font-display text-[17px] font-bold leading-tight text-[#1a1c19] sm:text-[22px]">
-                      Fresh Roma Tomatoes
-                    </p>
-                    <p className="mt-1 font-mono-num text-[12px] font-semibold text-[#00652c] sm:text-[13px]">
-                      GH₵ 65.00 · 25 kg crate
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => openQuickRequestById("roma-tomatoes")}
-                      className="mt-2.5 inline-flex items-center rounded-full bg-[#00652c] px-3.5 py-1.5 text-[12px] font-semibold text-white transition-all hover:bg-[#005223] active:scale-95 sm:mt-3.5 sm:px-4 sm:py-2 sm:text-[13px]"
-                    >
-                      Request crate
-                    </button>
+                  <div className="mt-3 flex items-center justify-between gap-2 sm:mt-3.5">
+                    <div>
+                      <p className="font-display text-[16px] font-bold leading-tight text-[#1a1c19] sm:text-[21px]">
+                        Fresh Roma Tomatoes
+                      </p>
+                      <p className="mt-1 font-mono-num text-[12px] font-semibold text-[#00652c] sm:text-[13px]">
+                        GH₵ 65.00 · 25 kg
+                      </p>
+                    </div>
+                    <img
+                      src="/assets/figma/628d8cd885e2527a.png"
+                      alt="Roma Tomatoes"
+                      className="size-10 shrink-0 rounded-[10px] object-cover sm:size-12"
+                    />
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => openQuickRequestById("roma-tomatoes")}
+                    className="mt-2.5 inline-flex items-center rounded-full bg-[#00652c] px-3.5 py-1.5 text-[12px] font-semibold text-white transition-all hover:bg-[#005223] active:scale-95 sm:mt-3.5 sm:px-4 sm:py-2 sm:text-[13px]"
+                  >
+                    Request crate
+                  </button>
                 </div>
               </div>
             </div>
@@ -721,15 +731,22 @@ export default function HomePage() {
                 key={`r1-${i}`}
                 type="button"
                 onClick={() => openQuickRequestById(card.listingId)}
-                className={`flex min-w-[205px] flex-col justify-between rounded-[20px] p-4 text-left shadow-xs transition-transform duration-200 hover:-translate-y-1 sm:min-w-[265px] sm:p-5 ${card.bg}`}
+                className={`flex min-w-[215px] flex-col justify-between rounded-[20px] p-4 text-left shadow-xs transition-transform duration-200 hover:-translate-y-1 sm:min-w-[270px] sm:p-5 ${card.bg}`}
               >
-                <span
-                  className={`font-mono-num text-[11px] font-semibold uppercase tracking-[0.04em] ${card.subClass}`}
-                >
-                  {card.tag}
-                </span>
-                <div className="mt-7">
-                  <p className="font-display text-[19px] font-bold leading-snug">
+                <div className="flex items-start justify-between gap-2">
+                  <span
+                    className={`font-mono-num text-[11px] font-semibold uppercase tracking-[0.04em] ${card.subClass}`}
+                  >
+                    {card.tag}
+                  </span>
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className="size-11 shrink-0 rounded-[12px] object-cover shadow-xs sm:size-12"
+                  />
+                </div>
+                <div className="mt-4">
+                  <p className="font-display text-[18px] font-bold leading-snug sm:text-[19px]">
                     {card.title}
                   </p>
                   <p className={`mt-1 text-[12px] ${card.subClass}`}>
@@ -746,15 +763,22 @@ export default function HomePage() {
               <Link
                 key={`r2-${i}`}
                 href="/buyer/browse"
-                className={`flex min-w-[205px] flex-col justify-between rounded-[20px] p-4 shadow-xs transition-transform duration-200 hover:-translate-y-1 sm:min-w-[265px] sm:p-5 ${card.bg}`}
+                className={`flex min-w-[215px] flex-col justify-between rounded-[20px] p-4 shadow-xs transition-transform duration-200 hover:-translate-y-1 sm:min-w-[270px] sm:p-5 ${card.bg}`}
               >
-                <span
-                  className={`font-mono-num text-[11px] font-semibold uppercase tracking-[0.04em] ${card.subClass}`}
-                >
-                  {card.tag}
-                </span>
-                <div className="mt-7">
-                  <p className="font-display text-[19px] font-bold leading-snug">
+                <div className="flex items-start justify-between gap-2">
+                  <span
+                    className={`font-mono-num text-[11px] font-semibold uppercase tracking-[0.04em] ${card.subClass}`}
+                  >
+                    {card.tag}
+                  </span>
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className="size-11 shrink-0 rounded-[12px] object-cover shadow-xs sm:size-12"
+                  />
+                </div>
+                <div className="mt-4">
+                  <p className="font-display text-[18px] font-bold leading-snug sm:text-[19px]">
                     {card.title}
                   </p>
                   <p className={`mt-1 text-[12px] ${card.subClass}`}>
@@ -1022,8 +1046,47 @@ export default function HomePage() {
               </div>
             </div>
 
+            {/* Real Ghanaian Agriculture Corridor Gallery */}
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {[
+                {
+                  src: "/images/farmer-portrait.png",
+                  label: "Aburi Ridge Farms",
+                  cap: "Verified farm-gate packing",
+                },
+                {
+                  src: "/images/fresh-carrots.png",
+                  label: "Ejisu & Nsawam Hubs",
+                  cap: "Standardized daily crates",
+                },
+                {
+                  src: "/images/market-stall.png",
+                  label: "Makola & Kumasi Markets",
+                  cap: "Same-day trade handovers",
+                },
+              ].map((photo) => (
+                <div
+                  key={photo.label}
+                  className="group relative h-[155px] overflow-hidden rounded-[20px] sm:h-[175px]"
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.label}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                  <div className="absolute bottom-3 left-3.5 right-3.5 text-left">
+                    <p className="font-display text-[15px] font-bold text-white">
+                      {photo.label}
+                    </p>
+                    <p className="text-[11px] text-[#c4edc6]">{photo.cap}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
             {/* Live Weather Hub Outlook */}
-            <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
               {WEATHER_HUBS.map((hub) => (
                 <div
                   key={hub.name}
