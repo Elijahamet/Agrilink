@@ -17,6 +17,7 @@ import {
   ShoppingBasket,
   Tractor,
 } from "lucide-react";
+import { AgrilinkLogo } from "@/components/AgrilinkLogo";
 import { useAgrilink } from "@/components/AgrilinkStore";
 
 type Role = "farmer" | "buyer";
@@ -182,20 +183,7 @@ function SignupFlowContent({
 
         {/* Top bar */}
         <div className="relative z-10 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-[10px] bg-white/15 sm:size-9">
-              <img
-                src="/assets/figma/99c2f18bc8660db2.svg"
-                alt="Agrilink"
-                width={18}
-                height={18}
-                className="h-4.5 w-4.5"
-              />
-            </div>
-            <span className="font-display text-[18px] font-bold tracking-[-0.02em] text-white sm:text-[20px]">
-              Agrilink<span className="text-[#c4edc6]">.</span>
-            </span>
-          </Link>
+          <AgrilinkLogo variant="light" badgeClassName="bg-white/15" />
 
           <div className="flex items-center gap-1.5 sm:gap-2">
             <span className="rounded-full bg-[#c4edc6] px-2.5 py-1 font-mono-num text-[11px] font-bold text-[#1a1c19] sm:px-3">

@@ -12,6 +12,7 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
+import { AgrilinkLogo } from "@/components/AgrilinkLogo";
 import { useAgrilink } from "@/components/AgrilinkStore";
 import { ListingDetailModal } from "@/components/ListingDetailModal";
 import { QuickOrderModal } from "@/components/QuickOrderModal";
@@ -71,20 +72,7 @@ export default function PublicProducePage() {
       <header className="sticky top-0 z-30 border-b border-[#becabc]/60 bg-[#f4f4ef]/95 backdrop-blur-md">
         <div className="mx-auto flex h-[64px] max-w-[1280px] items-center justify-between gap-2 px-4 sm:h-[76px] sm:px-6">
           <div className="flex items-center gap-3">
-            <Link href="/" className="flex shrink-0 items-center gap-2">
-              <div className="flex size-8 items-center justify-center rounded-[10px] bg-[#00652c] sm:size-9">
-                <img
-                  src="/assets/figma/99c2f18bc8660db2.svg"
-                  alt="Agrilink"
-                  width={18}
-                  height={18}
-                  className="h-4.5 w-4.5"
-                />
-              </div>
-              <span className="font-display text-[18px] font-bold tracking-[-0.02em] text-[#1a1c19] sm:text-[21px]">
-                Agrilink<span className="text-[#00652c]">.</span>
-              </span>
-            </Link>
+            <AgrilinkLogo variant="dark" />
 
             <Link
               href="/"

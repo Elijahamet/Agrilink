@@ -17,7 +17,7 @@ A direct farm-to-market produce exchange connecting verified smallholder coopera
 ### Public & Authentication
 - `/` — Landing page featuring a split hero with layered harvest passes, dual-row hub/produce marquee, color-coded feature highlights, Grower vs Commercial Buyer portal breakdown (`#portals`), scroll-driven 3-step journey (`ThreeStepJourney`), regional weather belt outlook, interactive FAQ accordion, Monday digest signup, and view-only/authenticated Quick Order modal.
 - `/produce` — Standalone public Produce Market view with no workspace side navigation bar; supports category filters and search in view-only mode for guests and requires account creation or login before completing transactions.
-- `/login` — Split sign-in portal with `Farmer`, `Buyer`, and `Admin` role switching and password visibility toggle.
+- `/login` — Split sign-in portal with `Farmer` and `Buyer` role switching and password visibility toggle.
 - `/signup` — 2-step onboarding flow (`Step 1` account & role selection, `Step 2` farmer cooperative or buyer sourcing setup persisted directly into active profile state).
 
 ### Farmer Workspace
@@ -35,6 +35,7 @@ A direct farm-to-market produce exchange connecting verified smallholder coopera
 - `/buyer/profile` — Editable buyer business details, regularly sourced produce chips, settlement details, and SMS/weather alert toggles.
 
 ### Administrator Workspace
+- `/admin/login` — Dedicated hidden Administrator sign-in route accessed by tapping the `Agrilink.` brand logo 6 times consecutively.
 - `/admin` — Exchange governance overview with KPI cards, regional severe-weather broadcast editor (`Aburi`, `Kumasi`, `Ejisu`, `Techiman`), open moderation summary, and demo state reset.
 - `/admin/users` — Role-filtered user directory (`Farmers`, `Buyers`, `Pending Verification`, `Suspended`) with cooperative verification approval and account suspension controls.
 - `/admin/moderation` — Moderation queue for reported produce listings and buyer reviews with hide, restore, and dismiss actions.
@@ -95,6 +96,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 src/
 ├── app/
 │   ├── admin/
+│   │   ├── login/page.tsx
 │   │   ├── logs/page.tsx
 │   │   ├── moderation/page.tsx
 │   │   ├── users/page.tsx
@@ -119,6 +121,7 @@ src/
 │   ├── layout.tsx
 │   └── page.tsx
 ├── components/
+│   ├── AgrilinkLogo.tsx
 │   ├── AgrilinkStore.tsx
 │   ├── LandingMotion.tsx
 │   ├── ListingDetailModal.tsx

@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { CountUpMetric, RevealOnScroll } from "@/components/LandingMotion";
+import { AgrilinkLogo } from "@/components/AgrilinkLogo";
 import { useAgrilink } from "@/components/AgrilinkStore";
 import { ThreeStepJourney } from "@/components/ThreeStepJourney";
 import {
@@ -301,20 +302,7 @@ export default function HomePage() {
         }`}
       >
         <div className="mx-auto flex h-[64px] max-w-[1280px] items-center justify-between gap-2 px-4 sm:h-[78px] sm:gap-3 sm:px-6">
-          <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-[10px] bg-[#00652c] shadow-sm sm:size-10 sm:rounded-[11px]">
-              <img
-                src="/assets/figma/99c2f18bc8660db2.svg"
-                alt="Agrilink"
-                width={20}
-                height={20}
-                className="animate-ag-leaf-unfurl h-4.5 w-4.5 sm:h-5 sm:w-5"
-              />
-            </div>
-            <span className="font-display text-[18px] font-bold tracking-[-0.02em] text-[#1a1c19] sm:text-[22px]">
-              Agrilink<span className="text-[#00652c]">.</span>
-            </span>
-          </Link>
+          <AgrilinkLogo variant="dark" size="lg" animateLeaf />
 
           <nav className="hidden items-center gap-7 lg:flex">
             <Link
@@ -380,13 +368,11 @@ export default function HomePage() {
           className="animate-ag-card-pop fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#00652c] px-5 py-5 text-white sm:px-10 sm:py-8"
         >
           <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between">
-            <Link
-              href="/"
-              onClick={() => setMenuOverlayOpen(false)}
-              className="font-display text-[22px] font-bold tracking-[-0.02em] text-white"
-            >
-              Agrilink<span className="text-[#c4edc6]">.</span>
-            </Link>
+            <AgrilinkLogo
+              variant="light"
+              badgeClassName="bg-[#005223]"
+              onBeforeNavigate={() => setMenuOverlayOpen(false)}
+            />
 
             <div className="flex items-center gap-2.5">
               <span className="hidden rounded-full bg-[#005223] px-3.5 py-1.5 font-mono-num text-[12px] text-[#c4edc6] sm:inline-flex">
@@ -424,9 +410,9 @@ export default function HomePage() {
               },
               {
                 num: "04",
-                label: "Admin Oversight",
-                sub: "Verification, moderation & audit logs",
-                href: "/admin",
+                label: "Weather & FAQ",
+                sub: "Live belt advisories & trade help",
+                href: "#regional-weather",
               },
             ].map((item) => (
               <Link

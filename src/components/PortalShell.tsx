@@ -22,6 +22,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { AgrilinkLogo } from "@/components/AgrilinkLogo";
 import { UserRole, useAgrilink } from "@/components/AgrilinkStore";
 
 interface PortalShellProps {
@@ -144,24 +145,10 @@ export function PortalShell({ role, children }: PortalShellProps) {
       <div>
         {/* Brand & Notification Bell */}
         <div className="flex items-center justify-between gap-2 px-1">
-          <Link
-            href="/"
-            onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2.5"
-          >
-            <div className="flex size-9 items-center justify-center rounded-[10px] bg-[#005223]">
-              <img
-                src="/assets/figma/99c2f18bc8660db2.svg"
-                alt="Agrilink"
-                width={18}
-                height={18}
-                className="h-[18px] w-[18px]"
-              />
-            </div>
-            <span className="font-display text-[20px] font-bold tracking-[-0.02em] text-white">
-              Agrilink<span className="text-[#c4edc6]">.</span>
-            </span>
-          </Link>
+          <AgrilinkLogo
+            variant="light"
+            onBeforeNavigate={() => setMobileOpen(false)}
+          />
 
           <button
             type="button"
@@ -249,7 +236,7 @@ export function PortalShell({ role, children }: PortalShellProps) {
       {/* Log Out */}
       <div className="mt-6 flex flex-col gap-2.5">
         <Link
-          href="/login"
+          href={role === "admin" ? "/admin/login" : "/login"}
           onClick={() => {
             setMobileOpen(false);
             signOut();
@@ -267,20 +254,7 @@ export function PortalShell({ role, children }: PortalShellProps) {
     <div className="flex min-h-screen w-full flex-col bg-[#f4f4ef] lg:flex-row">
       {/* Mobile Header */}
       <header className="sticky top-0 z-30 flex h-16 items-center justify-between bg-[#00652c] px-4 text-white shadow-sm lg:hidden">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex size-8 items-center justify-center rounded-[9px] bg-[#005223]">
-            <img
-              src="/assets/figma/99c2f18bc8660db2.svg"
-              alt="Agrilink"
-              width={16}
-              height={16}
-              className="h-4 w-4"
-            />
-          </div>
-          <span className="font-display text-[18px] font-bold tracking-[-0.02em] text-white">
-            Agrilink<span className="text-[#c4edc6]">.</span>
-          </span>
-        </Link>
+        <AgrilinkLogo variant="light" size="sm" />
 
         <div className="flex items-center gap-2">
           <button
@@ -428,7 +402,7 @@ export function PortalShell({ role, children }: PortalShellProps) {
                       Return to {ROLE_LABELS[authRole]} Portal
                     </Link>
                     <Link
-                      href={`/login?role=${role}`}
+                      href={role === "admin" ? "/admin/login" : `/login?role=${role}`}
                       onClick={() => signOut()}
                       className="rounded-full border border-[#becabc] bg-[#f4f4ef] px-5 py-2.5 text-[13px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea]"
                     >
@@ -438,7 +412,7 @@ export function PortalShell({ role, children }: PortalShellProps) {
                 ) : (
                   <>
                     <Link
-                      href={`/login?role=${role}`}
+                      href={role === "admin" ? "/admin/login" : `/login?role=${role}`}
                       className="rounded-full bg-[#00652c] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#005223]"
                     >
                       Log in as {ROLE_LABELS[role]}

@@ -8,13 +8,13 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
-  ShieldCheck,
   ShoppingBasket,
   Tractor,
 } from "lucide-react";
+import { AgrilinkLogo } from "@/components/AgrilinkLogo";
 import { useAgrilink } from "@/components/AgrilinkStore";
 
-type PortalRole = "farmer" | "buyer" | "admin";
+type PortalRole = "farmer" | "buyer";
 
 function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
   const router = useRouter();
@@ -29,9 +29,7 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     signInAs(role);
-    router.push(
-      role === "admin" ? "/admin" : role === "farmer" ? "/farmer" : "/buyer"
-    );
+    router.push(role === "farmer" ? "/farmer" : "/buyer");
   };
 
   return (
@@ -53,20 +51,7 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
 
         {/* Top bar */}
         <div className="relative z-10 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-[10px] bg-white/15 sm:size-9">
-              <img
-                src="/assets/figma/99c2f18bc8660db2.svg"
-                alt="Agrilink"
-                width={18}
-                height={18}
-                className="h-4.5 w-4.5"
-              />
-            </div>
-            <span className="font-display text-[18px] font-bold tracking-[-0.02em] text-white sm:text-[20px]">
-              Agrilink<span className="text-[#c4edc6]">.</span>
-            </span>
-          </Link>
+          <AgrilinkLogo variant="light" badgeClassName="bg-white/15" />
 
           <Link
             href="/"
@@ -82,16 +67,10 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#c4edc6] px-3 py-1 text-[11px] font-semibold text-[#1a1c19] sm:px-3.5 sm:text-[12px]">
             {role === "farmer" ? (
               <Tractor className="h-3.5 w-3.5" />
-            ) : role === "buyer" ? (
-              <ShoppingBasket className="h-3.5 w-3.5" />
             ) : (
-              <ShieldCheck className="h-3.5 w-3.5" />
+              <ShoppingBasket className="h-3.5 w-3.5" />
             )}
-            {role === "farmer"
-              ? "Farmer Portal"
-              : role === "buyer"
-              ? "Buyer Marketplace"
-              : "Administrator Oversight"}
+            {role === "farmer" ? "Farmer Portal" : "Buyer Marketplace"}
           </span>
 
           <h1 className="mt-3.5 font-display text-[34px] font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:mt-5 sm:text-[56px] lg:text-[64px]">
@@ -103,9 +82,7 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
           <p className="mt-4 hidden max-w-[380px] text-[15px] leading-[23px] text-white/85 lg:block">
             {role === "farmer"
               ? "Check pending orders, update live crates, and confirm pickup PINs right from your farm gate."
-              : role === "buyer"
-              ? "Browse standardized regional harvests, reserve pickup slots, and track active PINs."
-              : "Review cooperative verification, moderate reports, issue weather advisories, and inspect audit logs."}
+              : "Browse standardized regional harvests, reserve pickup slots, and track active PINs."}
           </p>
         </div>
 
@@ -151,20 +128,6 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
             >
               Buyer
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setRole("admin");
-                setResetNotice(false);
-              }}
-              className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors ${
-                role === "admin"
-                  ? "bg-[#00652c] text-white"
-                  : "text-[#3f493f] hover:text-[#1a1c19]"
-              }`}
-            >
-              Admin
-            </button>
           </nav>
 
           <h2 className="font-display text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-[#1a1c19] sm:text-[32px]">
@@ -173,9 +136,7 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
           <p className="mt-1.5 text-[14px] leading-[21px] text-[#3f493f]">
             {role === "farmer"
               ? "Access your harvests, pickups, and cooperative profile."
-              : role === "buyer"
-              ? "Browse harvests and manage confirmed crate pickups."
-              : "Access exchange verification, moderation queues, and system logs."}
+              : "Browse harvests and manage confirmed crate pickups."}
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -190,9 +151,7 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
                 placeholder={
                   role === "farmer"
                     ? "+233 24 000 0000 or farm@example.com"
-                    : role === "buyer"
-                    ? "+233 24 000 0000 or buyer@example.com"
-                    : "admin@agrilink.gh"
+                    : "+233 24 000 0000 or buyer@example.com"
                 }
                 className="rounded-[14px] border border-[#1a1c19] bg-white px-4 py-3 text-[14px] text-[#1a1c19] placeholder:text-[#6f7a6e] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
               />
@@ -261,27 +220,13 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
           </form>
 
           <p className="mt-6 text-center text-[13px] text-[#3f493f]">
-            {role === "admin" ? (
-              <>
-                Need a farm or buyer account?{" "}
-                <Link
-                  href="/signup"
-                  className="font-semibold text-[#00652c] hover:underline"
-                >
-                  Sign up
-                </Link>
-              </>
-            ) : (
-              <>
-                New here?{" "}
-                <Link
-                  href={`/signup?role=${role}`}
-                  className="font-semibold text-[#00652c] hover:underline"
-                >
-                  Sign up
-                </Link>
-              </>
-            )}
+            New here?{" "}
+            <Link
+              href={`/signup?role=${role}`}
+              className="font-semibold text-[#00652c] hover:underline"
+            >
+              Sign up
+            </Link>
           </p>
         </div>
       </section>
@@ -291,13 +236,8 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
 
 function LoginFormInner() {
   const searchParams = useSearchParams();
-  const roleParam = searchParams.get("role");
   const initialRole: PortalRole =
-    roleParam === "admin"
-      ? "admin"
-      : roleParam === "buyer"
-      ? "buyer"
-      : "farmer";
+    searchParams.get("role") === "buyer" ? "buyer" : "farmer";
   return <LoginFormContent key={initialRole} initialRole={initialRole} />;
 }
 
