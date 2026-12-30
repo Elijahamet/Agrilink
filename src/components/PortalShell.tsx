@@ -27,8 +27,14 @@ interface PortalShellProps {
 export function PortalShell({ role, children }: PortalShellProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { farmerOrders, buyerOrders, farmerProfile, buyerProfile } =
-    useAgrilink();
+  const {
+    farmerOrders,
+    buyerOrders,
+    farmerProfile,
+    buyerProfile,
+    signInAs,
+    signOut,
+  } = useAgrilink();
 
   const pendingFarmerOrders = farmerOrders.filter(
     (o) => o.status === "Pending"
@@ -182,7 +188,10 @@ export function PortalShell({ role, children }: PortalShellProps) {
 
         <Link
           href={role === "farmer" ? "/buyer" : "/farmer"}
-          onClick={() => setMobileOpen(false)}
+          onClick={() => {
+            setMobileOpen(false);
+            signInAs(role === "farmer" ? "buyer" : "farmer");
+          }}
           className="flex items-center justify-center gap-2 rounded-full bg-[#005223] px-4 py-2.5 text-[12px] font-semibold text-[#c4edc6] transition-colors hover:bg-[#00461d]"
         >
           <ArrowLeftRight className="h-3.5 w-3.5" />
@@ -191,7 +200,10 @@ export function PortalShell({ role, children }: PortalShellProps) {
 
         <Link
           href="/login"
-          onClick={() => setMobileOpen(false)}
+          onClick={() => {
+            setMobileOpen(false);
+            signOut();
+          }}
           className="flex items-center justify-center gap-2 rounded-full border border-white/20 px-4 py-2 text-[12px] font-semibold text-white/85 transition-colors hover:bg-white/10 hover:text-white"
         >
           <LogOut className="h-3.5 w-3.5" />
