@@ -7,7 +7,6 @@ import {
   Activity,
   ArrowLeftRight,
   Bell,
-  CalendarClock,
   CheckCheck,
   ClipboardCheck,
   CloudRain,
@@ -249,43 +248,8 @@ export function PortalShell({ role, children }: PortalShellProps) {
         </nav>
       </div>
 
-      {/* Bottom Weather Status + Role Switch + Log Out */}
+      {/* Role Switch & Log Out */}
       <div className="mt-6 flex flex-col gap-2.5">
-        {role === "buyer" ? (
-          <Link
-            href="/buyer/pickups"
-            onClick={() => setMobileOpen(false)}
-            className="flex items-start gap-2.5 rounded-[14px] bg-[#005223] p-3 transition-colors hover:bg-[#00461d]"
-          >
-            <CalendarClock className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#c4edc6]" />
-            <div className="min-w-0">
-              <p className="truncate text-[12px] font-semibold leading-[15px] text-white">
-                {activeWeatherAlert?.alertLevel !== "Normal"
-                  ? `${activeWeatherAlert?.alertLevel} Rain Alert`
-                  : "Pickup Today • 14:30"}
-              </p>
-              <p className="mt-0.5 truncate font-mono-num text-[11px] leading-[15px] text-[#c4edc6]">
-                {activeWeatherAlert?.alertLevel !== "Normal"
-                  ? activeWeatherAlert?.hubName
-                  : "Aburi Hub • PIN 4829"}
-              </p>
-            </div>
-          </Link>
-        ) : (
-          <div className="flex items-start gap-2.5 rounded-[14px] bg-[#005223] p-3">
-            <CloudRain className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#ffb399]" />
-            <div className="min-w-0">
-              <p className="truncate text-[12px] font-semibold leading-[15px] text-white">
-                {activeWeatherAlert?.condition || "Rain Alert • 16:00"}
-              </p>
-              <p className="mt-0.5 truncate text-[11px] leading-[15px] text-[#d3ffd5]">
-                {activeWeatherAlert?.hubName} ({activeWeatherAlert?.rainChancePct}
-                % rain)
-              </p>
-            </div>
-          </div>
-        )}
-
         <div className="grid grid-cols-2 gap-1.5">
           {(["farmer", "buyer", "admin"] as UserRole[])
             .filter((r) => r !== role)
@@ -388,7 +352,76 @@ export function PortalShell({ role, children }: PortalShellProps) {
       <main className="min-w-0 flex-1 bg-[#f4f4ef] px-4 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
         <div className="mx-auto w-full max-w-[1040px]">
           {rbacAuthorized ? (
-            children
+            <>
+              {children}
+
+              {/* Route Weather & Heavy Rain Advisory (inside page body, outside nav bar) */}
+              {activeWeatherAlert && pathname !== "/admin" && (
+                <section
+                  aria-label="Regional route weather advisory"
+                  className={`mt-8 flex flex-col justify-between gap-4 rounded-[22px] border p-5 shadow-xs sm:flex-row sm:items-center sm:px-6 ${
+                    activeWeatherAlert.alertLevel === "Severe"
+                      ? "border-[#c5430f]/35 bg-[#fff1ed] text-[#1a1c19]"
+                      : activeWeatherAlert.alertLevel === "Watch"
+                      ? "border-[#becabc] bg-white text-[#1a1c19]"
+                      : "border-[#00652c]/25 bg-[#e4f5ea]/75 text-[#1a1c19]"
+                  }`}
+                >
+                  <div className="flex items-start gap-3.5 sm:items-center">
+                    <span
+                      className={`flex size-10 shrink-0 items-center justify-center rounded-full ${
+                        activeWeatherAlert.alertLevel === "Severe"
+                          ? "bg-[#c5430f] text-white"
+                          : "bg-[#00652c] text-white"
+                      }`}
+                    >
+                      <CloudRain className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.05em] ${
+                            activeWeatherAlert.alertLevel === "Severe"
+                              ? "bg-[#c5430f] text-white"
+                              : "bg-[#c4edc6] text-[#00652c]"
+                          }`}
+                        >
+                          {activeWeatherAlert.alertLevel} Weather •{" "}
+                          {activeWeatherAlert.hubName}
+                        </span>
+                        <span className="font-mono-num text-[12px] font-semibold text-[#3f493f]">
+                          {activeWeatherAlert.tempC}°C ·{" "}
+                          {activeWeatherAlert.rainChancePct}% rain ·{" "}
+                          {activeWeatherAlert.windKph} km/h
+                        </span>
+                      </div>
+                      <p className="mt-1.5 font-display text-[15px] font-bold text-[#1a1c19]">
+                        {activeWeatherAlert.condition}
+                      </p>
+                      <p className="mt-0.5 text-[13px] text-[#3f493f]">
+                        {activeWeatherAlert.advisoryText}{" "}
+                        {activeWeatherAlert.actionTip}
+                      </p>
+                    </div>
+                  </div>
+
+                  <Link
+                    href={
+                      role === "farmer"
+                        ? "/farmer/pickups"
+                        : role === "buyer"
+                        ? "/buyer/pickups"
+                        : "/admin"
+                    }
+                    className="shrink-0 self-start rounded-full border border-[#becabc] bg-white px-4 py-2 text-[12px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea] sm:self-auto"
+                  >
+                    {role === "admin"
+                      ? "Manage Advisories"
+                      : "View Pickup Window"}
+                  </Link>
+                </section>
+              )}
+            </>
           ) : (
             <section className="mx-auto max-w-[560px] rounded-[26px] border border-[#becabc]/70 bg-white p-6 shadow-sm sm:p-8">
               <div className="flex size-12 items-center justify-center rounded-full bg-[#e4f5ea] text-[#00652c]">
