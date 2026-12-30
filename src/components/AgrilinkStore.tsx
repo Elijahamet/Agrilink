@@ -43,6 +43,11 @@ export interface BuyerProfileData {
 }
 
 interface AgrilinkContextValue {
+  // Auth session state
+  authRole: "farmer" | "buyer" | null;
+  signInAs: (role: "farmer" | "buyer") => void;
+  signOut: () => void;
+
   // Farmer state
   farmerHarvests: HarvestItem[];
   farmerOrders: FarmerOrderItem[];
@@ -75,6 +80,7 @@ interface AgrilinkContextValue {
 const AgrilinkContext = createContext<AgrilinkContextValue | null>(null);
 
 export function AgrilinkProvider({ children }: { children: React.ReactNode }) {
+  const [authRole, setAuthRole] = useState<"farmer" | "buyer" | null>(null);
   const [farmerHarvests, setFarmerHarvests] = useState<HarvestItem[]>(
     INITIAL_FARMER_HARVESTS
   );
@@ -299,9 +305,20 @@ export function AgrilinkProvider({ children }: { children: React.ReactNode }) {
     setBuyerProfile(data);
   };
 
+  const signInAs = (role: "farmer" | "buyer") => {
+    setAuthRole(role);
+  };
+
+  const signOut = () => {
+    setAuthRole(null);
+  };
+
   return (
     <AgrilinkContext.Provider
       value={{
+        authRole,
+        signInAs,
+        signOut,
         farmerHarvests,
         farmerOrders,
         farmerPickups,
