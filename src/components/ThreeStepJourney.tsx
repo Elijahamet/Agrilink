@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import type { LucideIcon } from "lucide-react";
 import { RevealOnScroll } from "@/components/LandingMotion";
 
 export interface FlowStepItem {
   title: string;
   description: string;
-  icon: string;
+  icon: LucideIcon;
   accent: "mint" | "terracotta";
 }
 
@@ -251,6 +252,7 @@ export function ThreeStepJourney({ steps }: ThreeStepJourneyProps) {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {steps.map((step, idx) => {
             const arrived = arrivedIndex >= idx;
+            const StepIcon = step.icon;
             const numberColor =
               idx === 0
                 ? "text-[#00652c]"
@@ -272,17 +274,11 @@ export function ThreeStepJourney({ steps }: ThreeStepJourneyProps) {
                       <div
                         className={`flex size-10 items-center justify-center rounded-[12px] transition-transform duration-300 group-hover:scale-105 ${
                           step.accent === "terracotta"
-                            ? "bg-[#c5430f]"
-                            : "bg-[#c4edc6]"
+                            ? "bg-[#c5430f] text-white"
+                            : "bg-[#c4edc6] text-[#00652c]"
                         } ${arrived ? "animate-ag-step-pop" : ""}`}
                       >
-                        <img
-                          src={step.icon}
-                          alt=""
-                          width={20}
-                          height={20}
-                          className="h-5 w-5"
-                        />
+                        <StepIcon className="h-5 w-5" strokeWidth={2.1} />
                       </div>
                     </div>
                     <h3 className="font-display text-[20px] font-bold leading-[26px] text-[#1a1c19]">
