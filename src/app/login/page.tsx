@@ -11,11 +11,13 @@ import {
   ShoppingBasket,
   Tractor,
 } from "lucide-react";
+import { useAgrilink } from "@/components/AgrilinkStore";
 
 type PortalRole = "farmer" | "buyer";
 
 function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
   const router = useRouter();
+  const { signInAs } = useAgrilink();
   const [role, setRole] = useState<PortalRole>(initialRole);
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -25,6 +27,7 @@ function LoginFormContent({ initialRole }: { initialRole: PortalRole }) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    signInAs(role);
     router.push(role === "farmer" ? "/farmer" : "/buyer");
   };
 
