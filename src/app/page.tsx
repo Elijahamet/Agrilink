@@ -36,9 +36,9 @@ const FLOW_STEPS = [
     accent: "mint" as const,
   },
   {
-    title: "Reserve & pay safely",
+    title: "Reserve & get confirmation",
     description:
-      "Market buyers browse standardized weights, lock pickup windows, and hold funds securely via Mobile Money.",
+      "Market buyers browse standardized weights, request quantities, and lock confirmed pickup windows with farmer feedback.",
     icon: ShieldCheck,
     accent: "terracotta" as const,
   },
@@ -76,7 +76,8 @@ const FEATURE_CARDS = [
   },
   {
     title: "4-digit pickup PINs",
-    description: "Verify driver arrival offline or online and release payout upon handover.",
+    description:
+      "Verify buyer arrival cleanly at the hub before releasing confirmed produce crates.",
     bg: "bg-[#c5430f]",
     text: "text-white",
     muted: "text-[#fff1ed]",
@@ -175,7 +176,7 @@ const MARQUEE_ROW_TWO = [
   {
     tag: "MAKOLA MARKET",
     title: "Confirmed Buyer Hub",
-    sub: "PIN verified payouts",
+    sub: "PIN verified handovers",
     bg: "bg-white text-[#1a1c19] border border-[#becabc]/60",
     subClass: "text-[#3f493f]",
     image: "/images/market-stall.png",
@@ -191,7 +192,7 @@ const MARQUEE_ROW_TWO = [
   {
     tag: "EJISU HUB",
     title: "Fresh Carrot Sorting",
-    sub: "GH₵ escrow active",
+    sub: "Verified grower lots",
     bg: "bg-[#00652c] text-white",
     subClass: "text-[#d3ffd5]",
     image: "/images/fresh-carrots.png",
@@ -219,8 +220,8 @@ const REGIONAL_PILLS = [
 
 const FAQ_ITEMS = [
   {
-    q: "How do farmers get paid?",
-    a: "Buyers hold payment via MTN Mobile Money when booking crates. Funds release automatically to the farmer's wallet as soon as the 4-digit handover PIN is verified at pickup.",
+    q: "How do orders and direct trade settlement work?",
+    a: "Buyers submit crate requests with preferred hub pickup slots. Once confirmed, farmer contact details unlock so direct settlement and crate loading take place cleanly at handover.",
   },
   {
     q: "How do standardized crate weights work?",
@@ -412,7 +413,7 @@ export default function HomePage() {
               {
                 num: "02",
                 label: "Sell a Harvest",
-                sub: "List produce & get paid via MoMo",
+                sub: "List produce crates & manage orders",
                 href: "/farmer",
               },
               {
@@ -423,9 +424,9 @@ export default function HomePage() {
               },
               {
                 num: "04",
-                label: "Weather & FAQ",
-                sub: "Live belt advisories & trade help",
-                href: "#regional-weather",
+                label: "Admin Oversight",
+                sub: "Verification, moderation & audit logs",
+                href: "/admin",
               },
             ].map((item) => (
               <Link
@@ -854,16 +855,16 @@ export default function HomePage() {
                     Farmers &amp; Cooperatives
                   </h3>
                   <p className="mt-2 text-[15px] leading-[22px] text-[#3f493f]">
-                    Publish available crates once, lock buyer Mobile Money before
-                    dispatch, and release loads cleanly with driver verification.
+                    Publish available crates once, review incoming buyer order
+                    requests, and verify driver handovers at the farm gate.
                   </p>
 
                   <ul className="mt-6 divide-y divide-[#f4f4ef] border-t border-[#f4f4ef] text-[14px] text-[#1a1c19]">
                     {[
-                      "Standardized 15 kg, 25 kg, and 50 kg crate listings in minutes",
-                      "Approve or decline buyer pickup bookings before harvest packing",
-                      "Confirm driver handovers online or offline via 4-digit pickup PINs",
-                      "Direct MTN Mobile Money settlement triggered at gate handover",
+                      "Standardized 15 kg, 25 kg, and 50 kg crate listings with photo uploads",
+                      "Confirm or decline buyer requests with clear status feedback",
+                      "Confirm arriving pickups online or offline via 4-digit pickup PINs",
+                      "Cooperative verification badges, buyer ratings, and weather alerts",
                     ].map((point) => (
                       <li
                         key={point}
@@ -919,9 +920,9 @@ export default function HomePage() {
                   <ul className="mt-6 divide-y divide-white/15 border-t border-white/15 text-[14px] text-white/95">
                     {[
                       "Browse live farm-gate inventory across Aburi, Kumasi, Ejisu, and Techiman",
-                      "Fixed crate weights ensure consistent per-kilogram pricing clarity",
-                      "Escrow-protected MTN Mobile Money holds until handover verification",
-                      "Single dashboard for pickup passes, collection windows, and reorders",
+                      "Fixed crate weights, price trends, and verification badges ensure clarity",
+                      "Protected farm contact info unlocks once orders are confirmed",
+                      "Single dashboard for pickup slots, order tracking, ratings, and reorders",
                     ].map((point) => (
                       <li
                         key={point}
@@ -979,8 +980,9 @@ export default function HomePage() {
                 From Aburi to every market.
               </h2>
               <p className="mt-3 text-[15px] leading-[24px] text-[#d3ffd5] sm:text-[17px]">
-                Local farmers, standardized weights, and live Mobile Money
-                settlements connected across Ghana&apos;s agricultural corridors.
+                Verified cooperatives, standardized crate weights, and
+                weather-informed pickup planning across Ghana&apos;s agricultural
+                corridors.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">

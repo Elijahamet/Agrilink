@@ -17,30 +17,37 @@ A direct farm-to-market produce exchange connecting verified smallholder coopera
 ### Public & Authentication
 - `/` — Landing page featuring a split hero with layered harvest passes, dual-row hub/produce marquee, color-coded feature highlights, Grower vs Commercial Buyer portal breakdown (`#portals`), scroll-driven 3-step journey (`ThreeStepJourney`), regional weather belt outlook, interactive FAQ accordion, Monday digest signup, and view-only/authenticated Quick Order modal.
 - `/produce` — Standalone public Produce Market view with no workspace side navigation bar; supports category filters and search in view-only mode for guests and requires account creation or login before completing transactions.
-- `/login` — Split sign-in portal with `Farmer` and `Buyer` role switching and password visibility toggle.
-- `/signup` — 2-step onboarding flow (`Step 1` account & role selection, `Step 2` farmer cooperative or buyer sourcing setup with custom crop/produce tags).
+- `/login` — Split sign-in portal with `Farmer`, `Buyer`, and `Admin` role switching and password visibility toggle.
+- `/signup` — 2-step onboarding flow (`Step 1` account & role selection, `Step 2` farmer cooperative or buyer sourcing setup persisted directly into active profile state).
 
 ### Farmer Workspace
 - `/farmer` — Farmer overview dashboard (`Today's overview` metrics, farm-gate open/pause toggle, quick actions bar, tabbed pending orders / live harvests / pickup slots, and New Harvest modal).
-- `/farmer/orders` — Filterable buyer order requests (`All`, `Pending`, `Confirmed`, `Completed`) with search and status actions (`Confirm`, `Decline`, `Mark Dispatched`).
-- `/farmer/harvests` — Status-coded harvest inventory (`Live`, `Low Stock`, `Paused`) with live `+` / `-` stock counters, pause/resume controls, and Add Harvest Listing modal.
+- `/farmer/orders` — Filterable buyer order requests (`All`, `Pending`, `Confirmed`, `Completed`, `Declined`) with search, confirmation/decline feedback notes, and status progression.
+- `/farmer/harvests` — Status-coded harvest inventory (`Live`, `Low Stock`, `Paused`) with image file upload preview, edit listing modal, stock counters, and verified badge status.
 - `/farmer/pickups` — Split perforated driver handover pass, pickup queue filters, 4-digit PIN verification form (`Confirm & Release Crates`), collection hub status toggles, and Add Pickup Window modal.
-- `/farmer/profile` — Editable farm & contact settings, grown-crop pills, MTN Mobile Money payout details, and notification switches.
+- `/farmer/profile` — Editable farm & contact settings, grown-crop pills, payout reference details, and SMS/push notification switches.
 
 ### Buyer Workspace
-- `/buyer` — Buyer workspace overview displaying monthly spend summary, active handover PIN card, order status tabs (`Upcoming Pickups`, `Pending Approval`, `Delivered`), and saved-farm Quick Order cards.
-- `/buyer/browse` — Produce marketplace with live lot/hub summary tiles, category & `Saved` favorite filters, search bar, heart bookmarking, and `QuickOrderModal`.
-- `/buyer/orders` — Buyer order history (`All`, `Confirmed`, `Pending`, `Completed`) with handover PIN links, cancel, and 1-click reorder actions.
+- `/buyer` — Buyer workspace overview displaying monthly purchase summary, active handover PIN card, order status tabs (`Upcoming Pickups`, `Pending Approval`, `Delivered`), and saved-farm Quick Order cards.
+- `/buyer/browse` — Produce marketplace with live lot/hub summary tiles, category & `Saved` favorite filters, search bar, heart bookmarking, `ListingDetailModal` (price trends, weather outlook, reviews & reporting), and `QuickOrderModal`.
+- `/buyer/orders` — Buyer order history (`All`, `Confirmed`, `Pending`, `Completed`, `Declined`) with protected farmer contact details revealed on confirmation, farmer feedback notes, 1–5 star ratings/reviews, cancel, and 1-click reorder actions.
 - `/buyer/pickups` — Collection schedule with perforated handover ticket pass, interactive PIN selector, clipboard copy button, and `BUYER_HUBS_DIRECTORY`.
-- `/buyer/profile` — Editable buyer business details, regularly sourced produce chips, MTN Mobile Money escrow card, and SMS/route alert toggles.
+- `/buyer/profile` — Editable buyer business details, regularly sourced produce chips, settlement details, and SMS/weather alert toggles.
+
+### Administrator Workspace
+- `/admin` — Exchange governance overview with KPI cards, regional severe-weather broadcast editor (`Aburi`, `Kumasi`, `Ejisu`, `Techiman`), open moderation summary, and demo state reset.
+- `/admin/users` — Role-filtered user directory (`Farmers`, `Buyers`, `Pending Verification`, `Suspended`) with cooperative verification approval and account suspension controls.
+- `/admin/moderation` — Moderation queue for reported produce listings and buyer reviews with hide, restore, and dismiss actions.
+- `/admin/logs` — Searchable chronological audit log tracking order transitions, pickup PIN verifications, listing updates, verification decisions, moderation actions, and weather alerts.
 
 ---
 
 ## Core Architecture & Components
 
-- `src/components/AgrilinkStore.tsx` (`AgrilinkProvider`, `useAgrilink`) — Client-side React Context state holding authentication role (`authRole`, `signInAs`, `signOut`), farmer harvests, orders, pickup windows, hubs, buyer marketplace, buyer orders, and profile settings.
-- `src/components/PortalShell.tsx` — Fixed desktop `#00652c` emerald sidebar, sticky mobile header, and responsive slide-over drawer wrapping all farmer and buyer portal pages.
-- `src/components/QuickOrderModal.tsx` — Reusable crate quantity, pickup slot selector, and MoMo escrow checkout modal with confirmation feedback.
+- `src/components/AgrilinkStore.tsx` (`AgrilinkProvider`, `useAgrilink`) — Client-side React Context state persisted to `localStorage` (`agrilink_exchange_v2`), synchronizing farmer listings, buyer orders, pickup slots, buyer reviews, content reports, notifications, weather advisories, and audit logs across all 3 roles (`farmer`, `buyer`, `admin`).
+- `src/components/PortalShell.tsx` — Fixed desktop `#00652c` emerald sidebar, sticky mobile header, RBAC access-control guard, live weather badge, and in-app notification drawer wrapping farmer, buyer, and administrator routes.
+- `src/components/ListingDetailModal.tsx` — Detailed produce inspection modal showing verification status, SVG price-trend sparkline, hub weather advisory, contact-privacy protection banner, pickup slots, buyer reviews, and moderation reporting.
+- `src/components/QuickOrderModal.tsx` — Reusable crate quantity, farmer pickup slot selector, and order request submission modal.
 - `src/components/LandingMotion.tsx` — Lightweight `RevealOnScroll` (Web Animations API) and `CountUpMetric` (`IntersectionObserver` + `requestAnimationFrame`) helpers that keep SSR content visible if JavaScript is disabled.
 - `src/components/ThreeStepJourney.tsx` — Scroll-progress dotted truck route paired with numbered 3-step cards (horizontal curve on `md+`, vertical rail on mobile).
 - `src/data/agrilink.ts` — Seed listings, weather hub forecasts (`WEATHER_HUBS`), initial farmer/buyer data, and hub directories.
@@ -87,6 +94,11 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ```text
 src/
 ├── app/
+│   ├── admin/
+│   │   ├── logs/page.tsx
+│   │   ├── moderation/page.tsx
+│   │   ├── users/page.tsx
+│   │   └── page.tsx
 │   ├── buyer/
 │   │   ├── browse/page.tsx
 │   │   ├── orders/page.tsx
@@ -109,6 +121,7 @@ src/
 ├── components/
 │   ├── AgrilinkStore.tsx
 │   ├── LandingMotion.tsx
+│   ├── ListingDetailModal.tsx
 │   ├── PortalShell.tsx
 │   ├── QuickOrderModal.tsx
 │   └── ThreeStepJourney.tsx
