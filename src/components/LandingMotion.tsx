@@ -394,3 +394,71 @@ export function CountUpMetric({
     </span>
   );
 }
+
+interface ScrollDepth3DProps {
+  children: React.ReactNode;
+  tiltXDeg?: number;
+  tiltYDeg?: number;
+  shiftY?: number;
+  depthZ?: number;
+  className?: string;
+}
+
+/**
+ * Continuous scroll-driven 3D parallax container.
+ * Maps viewport midpoint offset (-1..1) onto CSS custom properties via
+ * requestAnimationFrame so scrolling down and back up smoothly pitches
+ * and elevates child 3D layers with zero React re-renders.
+ */
+export function ScrollDepth3D({
+  children,
+  tiltXDeg = 5,
+  tiltYDeg = 0,
+  shiftY = 14,
+  depthZ = 18,
+  className = "",
+}: ScrollDepth3DProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const center = rect.top + rect.height / 2;
+      const raw = (center - vh / 2) / (vh * 0.85);
+      const offset = Math.max(-1, Math.min(1, raw));
+      const centeredness = 1 - Math.abs(offset);
+
+      el.style.setProperty("--sd-rx", `${(-offset * tiltXDeg).toFixed(2)}deg`);
+      el.style.setProperty("--sd-ry", `${(offset * tiltYDeg).toFixed(2)}deg`);
+      el.style.setProperty("--sd-ty", `${(offset * shiftY).toFixed(1)}px`);
+      el.style.setProperty("--sd-tz", `${(centeredness * depthZ).toFixed(1)}px`);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [tiltXDeg, tiltYDeg, shiftY, depthZ]);
+
+  return (
+    <div ref={ref} className={`ag-scroll-depth-track ${className}`}>
+      {children}
+    </div>
+  );
+}
