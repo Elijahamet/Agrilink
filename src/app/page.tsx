@@ -19,7 +19,12 @@ import {
   Truck,
   X,
 } from "lucide-react";
-import { CountUpMetric, RevealOnScroll, Tilt3D } from "@/components/LandingMotion";
+import {
+  CountUpMetric,
+  RevealOnScroll,
+  ScrollDepth3D,
+  Tilt3D,
+} from "@/components/LandingMotion";
 import { SolareStage3D } from "@/components/SolareStage3D";
 import { AgrilinkLogo } from "@/components/AgrilinkLogo";
 import { useAgrilink } from "@/components/AgrilinkStore";
@@ -262,6 +267,7 @@ export default function HomePage() {
   );
   const horizonRef = useRef<HTMLDivElement>(null);
   const heroStageRef = useRef<HTMLDivElement>(null);
+  const marqueeTrackRef = useRef<HTMLElement>(null);
 
   const handleHeroStageMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
@@ -299,11 +305,37 @@ export default function HomePage() {
       if (reduced || rafId) return;
       rafId = requestAnimationFrame(() => {
         rafId = 0;
+        const heroProgress = Math.min(1, y / 600);
         if (horizonRef.current) {
-          const progress = Math.min(1, y / 600);
           horizonRef.current.style.transform = `translate3d(-50%, ${Math.round(
-            progress * 36
-          )}px, 0) scale(${(1 + progress * 0.24).toFixed(3)})`;
+            heroProgress * 36
+          )}px, 0) scale(${(1 + heroProgress * 0.24).toFixed(3)})`;
+        }
+        if (heroStageRef.current) {
+          heroStageRef.current.style.setProperty(
+            "--hsrx",
+            `${(-heroProgress * 9).toFixed(2)}deg`
+          );
+          heroStageRef.current.style.setProperty(
+            "--hsz",
+            `${(-heroProgress * 22).toFixed(1)}px`
+          );
+        }
+        if (marqueeTrackRef.current) {
+          const rect = marqueeTrackRef.current.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          const offset = Math.max(
+            -1,
+            Math.min(1, (rect.top + rect.height / 2 - vh / 2) / vh)
+          );
+          marqueeTrackRef.current.style.setProperty(
+            "--mr-rx",
+            `${(-offset * 7).toFixed(2)}deg`
+          );
+          marqueeTrackRef.current.style.setProperty(
+            "--mr-shift",
+            `${(offset * 18).toFixed(1)}px`
+          );
         }
       });
     };
