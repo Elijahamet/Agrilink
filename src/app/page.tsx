@@ -727,7 +727,7 @@ export default function HomePage() {
                   ref={heroStageRef}
                   style={{
                     transform:
-                      "rotateX(var(--hrx, 0deg)) rotateY(var(--hry, 0deg))",
+                      "rotateX(calc(var(--hrx, 0deg) + var(--hsrx, 0deg))) rotateY(var(--hry, 0deg)) translateZ(var(--hsz, 0px))",
                     transition: "transform 0.55s cubic-bezier(0.19, 1, 0.22, 1)",
                   }}
                   className="ag-preserve-3d relative flex min-h-[330px] w-full items-center justify-center sm:min-h-[430px]"
@@ -744,16 +744,16 @@ export default function HomePage() {
                     style={{ transform: "translateZ(14px)" }}
                     className="ag-preserve-3d absolute left-1 top-2 z-10 sm:left-2 sm:top-4"
                   >
-                    <div className="animate-ag-hero-fan-left">
+                    <div className="animate-ag-hero-fan-left ag-preserve-3d">
                   <button
                     type="button"
                     onClick={() => openQuickRequestById("pepper")}
-                    className="w-[148px] -rotate-6 overflow-hidden rounded-[20px] bg-[#c5430f] p-3 text-left text-white shadow-[0_18px_36px_rgba(197,67,15,0.22)] transition-all duration-300 ease-out hover:-translate-y-2 hover:-rotate-2 hover:shadow-[0_24px_44px_rgba(197,67,15,0.3)] sm:w-[225px] sm:rounded-[24px] sm:p-4"
+                    className="ag-preserve-3d w-[148px] -rotate-6 rounded-[20px] bg-[#c5430f] p-3 text-left text-white shadow-[0_18px_36px_rgba(197,67,15,0.22)] transition-all duration-300 ease-out hover:-translate-y-2 hover:-rotate-2 hover:shadow-[0_24px_44px_rgba(197,67,15,0.3)] sm:w-[225px] sm:rounded-[24px] sm:p-4"
                   >
                     <img
                       src="/images/bell-peppers.png"
                       alt="Colorful bell peppers"
-                      className="mb-2 h-14 w-full rounded-[12px] object-cover sm:mb-3 sm:h-24 sm:rounded-[14px]"
+                      className="ag-depth-12 mb-2 h-14 w-full rounded-[12px] object-cover shadow-md sm:mb-3 sm:h-24 sm:rounded-[14px]"
                     />
                     <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.06em] text-[#fff1ed] sm:text-[11px]">
                       TODAY · EJISU
@@ -773,16 +773,16 @@ export default function HomePage() {
                     style={{ transform: "translateZ(24px)" }}
                     className="ag-preserve-3d absolute right-1 top-1 z-10 sm:right-2 sm:top-3"
                   >
-                    <div className="animate-ag-hero-fan-right">
+                    <div className="animate-ag-hero-fan-right ag-preserve-3d">
                   <button
                     type="button"
                     onClick={() => openQuickRequestById("apem-plantains")}
-                    className="w-[152px] rotate-6 overflow-hidden rounded-[20px] bg-[#c4edc6] p-3 text-left text-[#1a1c19] shadow-[0_18px_36px_rgba(13,34,22,0.1)] transition-all duration-300 ease-out hover:-translate-y-2 hover:rotate-2 hover:shadow-[0_24px_44px_rgba(13,34,22,0.16)] sm:w-[235px] sm:rounded-[24px] sm:p-4"
+                    className="ag-preserve-3d w-[152px] rotate-6 rounded-[20px] bg-[#c4edc6] p-3 text-left text-[#1a1c19] shadow-[0_18px_36px_rgba(13,34,22,0.1)] transition-all duration-300 ease-out hover:-translate-y-2 hover:rotate-2 hover:shadow-[0_24px_44px_rgba(13,34,22,0.16)] sm:w-[235px] sm:rounded-[24px] sm:p-4"
                   >
                     <img
                       src="/assets/figma/4e76dfd0c275c45c.png"
                       alt="Fresh Apem plantains and yam"
-                      className="mb-2 h-14 w-full rounded-[12px] object-cover sm:mb-3 sm:h-24 sm:rounded-[14px]"
+                      className="ag-depth-12 mb-2 h-14 w-full rounded-[12px] object-cover shadow-md sm:mb-3 sm:h-24 sm:rounded-[14px]"
                     />
                     <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.06em] text-[#00652c] sm:text-[11px]">
                       SAT · TECHIMAN
@@ -802,8 +802,8 @@ export default function HomePage() {
                     style={{ transform: "translateZ(52px)" }}
                     className="ag-preserve-3d relative z-20 mt-20 sm:mt-24"
                   >
-                    <div className="animate-ag-hero-card w-[206px] rounded-[22px] border border-[#becabc]/60 bg-white p-3.5 shadow-[0_26px_54px_rgba(13,34,22,0.16)] min-[390px]:w-[228px] sm:w-[290px] sm:rounded-[26px] sm:p-5">
-                  <div className="animate-ag-solare-arch relative h-[108px] w-full overflow-hidden rounded-[16px] bg-[#f4f4ef] sm:h-[150px] sm:rounded-[18px]">
+                    <div className="animate-ag-hero-card ag-preserve-3d w-[206px] rounded-[22px] border border-[#becabc]/60 bg-white p-3.5 shadow-[0_26px_54px_rgba(13,34,22,0.16)] min-[390px]:w-[228px] sm:w-[290px] sm:rounded-[26px] sm:p-5">
+                  <div className="ag-depth-12 animate-ag-solare-arch relative h-[108px] w-full overflow-hidden rounded-[16px] bg-[#f4f4ef] shadow-md sm:h-[150px] sm:rounded-[18px]">
                     <img
                       src="/assets/figma/ebe7ec1f2aaa0ef1.png"
                       alt="Farm workers harvesting fresh local produce"
@@ -831,11 +831,22 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => openQuickRequestById("roma-tomatoes")}
-                    className="mt-2.5 inline-flex items-center rounded-full bg-[#00652c] px-3.5 py-1.5 text-[12px] font-semibold text-white transition-all hover:bg-[#005223] active:scale-95 sm:mt-3.5 sm:px-4 sm:py-2 sm:text-[13px]"
+                    className="ag-depth-20 mt-2.5 inline-flex items-center rounded-full bg-[#00652c] px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-sm transition-all hover:bg-[#005223] active:scale-95 sm:mt-3.5 sm:px-4 sm:py-2 sm:text-[13px]"
                   >
                     Request crate
                   </button>
                     </div>
+                  </div>
+
+                  {/* Floating 3D orbital seal above center harvest pass */}
+                  <div
+                    aria-hidden="true"
+                    className="animate-ag-3d-float pointer-events-none absolute bottom-1 right-2 z-30 hidden items-center gap-1.5 rounded-full border border-[#00652c]/25 bg-white/95 px-3.5 py-1.5 text-[#00652c] shadow-[0_14px_30px_rgba(0,101,44,0.18)] backdrop-blur-xs sm:flex"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                    <span className="font-mono-num text-[10px] font-bold uppercase tracking-[0.06em]">
+                      4-Digit PIN Verified
+                    </span>
                   </div>
                 </div>
               </div>
