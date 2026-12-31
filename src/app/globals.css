@@ -616,10 +616,58 @@ body {
 }
 
 .ag-tilt-card {
-  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
   transition: transform 0.65s var(--solare-ease),
     box-shadow 0.65s var(--solare-ease);
   will-change: transform;
+}
+
+.ag-scroll-depth-track {
+  transform-style: preserve-3d;
+  transform: perspective(1300px) rotateX(var(--sd-rx, 0deg)) rotateY(var(--sd-ry, 0deg)) translate3d(0, var(--sd-ty, 0px), var(--sd-tz, 0px));
+  transition: transform 0.35s var(--solare-ease);
+  will-change: transform;
+}
+
+.ag-sheen-card {
+  position: relative;
+}
+
+.ag-sheen-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.22),
+    transparent 68%
+  );
+  transition: opacity 0.45s ease-out;
+}
+
+@media (hover: hover) {
+  .ag-tilt-card:hover .ag-sheen-card::after,
+  .ag-sheen-card:hover::after {
+    opacity: 1;
+  }
+}
+
+@keyframes ag-3d-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 56px) rotateZ(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 68px) rotateZ(1.5deg);
+  }
+}
+
+.animate-ag-3d-float {
+  animation: ag-3d-float 5.8s ease-in-out infinite;
 }
 
 .animate-ag-marquee-left {
@@ -709,18 +757,23 @@ body {
   .animate-ag-icon-bell,
   .animate-ag-raindrop,
   .animate-ag-sun-spin-desktop,
-  .animate-ag-leaf-drift {
+  .animate-ag-leaf-drift,
+  .animate-ag-3d-float {
     animation: none !important;
     clip-path: none !important;
     stroke-dashoffset: 0 !important;
   }
   .ag-marquee-card-3d,
   .ag-tilt-card,
+  .ag-scroll-depth-track,
   .ag-depth-12,
   .ag-depth-20,
   .ag-depth-32,
   .ag-depth-48 {
     transform: none !important;
     transition: none !important;
+  }
+  .ag-sheen-card::after {
+    display: none !important;
   }
 }
