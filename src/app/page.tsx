@@ -605,7 +605,13 @@ export default function HomePage() {
 
           <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
             {/* Hero Copy */}
-            <div className="flex flex-col items-start gap-5 sm:gap-6 lg:col-span-6">
+            <div className="lg:col-span-6">
+              <ScrollDepth3D
+                tiltXDeg={3}
+                shiftY={10}
+                depthZ={14}
+                className="flex flex-col items-start gap-5 sm:gap-6"
+              >
               <h1 className="font-display text-[34px] font-extrabold leading-[39px] tracking-[-0.03em] text-[#1a1c19] min-[390px]:text-[40px] min-[390px]:leading-[44px] sm:text-[54px] sm:leading-[58px] lg:text-[62px] lg:leading-[64px]">
                 <span className="block overflow-hidden">
                   <span className="animate-ag-line-rise block">
@@ -672,35 +678,42 @@ export default function HomePage() {
                 style={{ animationDelay: "360ms" }}
                 className="animate-ag-fade-up grid w-full max-w-[500px] grid-cols-3 gap-2 pt-2 sm:gap-5"
               >
-                <div className="rounded-[14px] p-1.5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/70">
-                  <span className="font-mono-num text-[19px] font-semibold text-[#00652c] min-[380px]:text-[22px] sm:text-[26px]">
-                    <CountUpMetric target={148} />
-                  </span>
-                  <p className="text-[11px] leading-[15px] text-[#3f493f] min-[380px]:text-[12px] sm:text-[13px]">
-                    Verified farms
-                  </p>
-                </div>
-                <div className="rounded-[14px] p-1.5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/70">
-                  <span className="font-mono-num text-[19px] font-semibold text-[#00652c] min-[380px]:text-[22px] sm:text-[26px]">
-                    <CountUpMetric target={96} suffix="%" />
-                  </span>
-                  <p className="text-[11px] leading-[15px] text-[#3f493f] min-[380px]:text-[12px] sm:text-[13px]">
-                    On-time pickups
-                  </p>
-                </div>
-                <div className="rounded-[14px] p-1.5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/70">
-                  <span className="font-mono-num text-[19px] font-semibold text-[#c5430f] min-[380px]:text-[22px] sm:text-[26px]">
-                    <CountUpMetric target={24} suffix="h" />
-                  </span>
-                  <p className="inline-flex items-center gap-1 text-[11px] leading-[15px] text-[#3f493f] min-[380px]:gap-1.5 min-[380px]:text-[12px] sm:text-[13px]">
-                    <span className="relative flex size-2 shrink-0" aria-hidden="true">
-                      <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c5430f] opacity-75" />
-                      <span className="relative inline-flex size-2 rounded-full bg-[#c5430f]" />
+                <Tilt3D maxDeg={8} elevatePx={8} className="rounded-[14px]">
+                  <div className="ag-preserve-3d rounded-[14px] p-2 transition-colors duration-200 hover:bg-white/80">
+                    <span className="ag-depth-12 inline-block font-mono-num text-[19px] font-semibold text-[#00652c] min-[380px]:text-[22px] sm:text-[26px]">
+                      <CountUpMetric target={148} />
                     </span>
-                    <span>Weather alerts</span>
-                  </p>
-                </div>
+                    <p className="text-[11px] leading-[15px] text-[#3f493f] min-[380px]:text-[12px] sm:text-[13px]">
+                      Verified farms
+                    </p>
+                  </div>
+                </Tilt3D>
+                <Tilt3D maxDeg={8} elevatePx={8} className="rounded-[14px]">
+                  <div className="ag-preserve-3d rounded-[14px] p-2 transition-colors duration-200 hover:bg-white/80">
+                    <span className="ag-depth-12 inline-block font-mono-num text-[19px] font-semibold text-[#00652c] min-[380px]:text-[22px] sm:text-[26px]">
+                      <CountUpMetric target={96} suffix="%" />
+                    </span>
+                    <p className="text-[11px] leading-[15px] text-[#3f493f] min-[380px]:text-[12px] sm:text-[13px]">
+                      On-time pickups
+                    </p>
+                  </div>
+                </Tilt3D>
+                <Tilt3D maxDeg={8} elevatePx={8} className="rounded-[14px]">
+                  <div className="ag-preserve-3d rounded-[14px] p-2 transition-colors duration-200 hover:bg-white/80">
+                    <span className="ag-depth-12 inline-block font-mono-num text-[19px] font-semibold text-[#c5430f] min-[380px]:text-[22px] sm:text-[26px]">
+                      <CountUpMetric target={24} suffix="h" />
+                    </span>
+                    <p className="inline-flex items-center gap-1 text-[11px] leading-[15px] text-[#3f493f] min-[380px]:gap-1.5 min-[380px]:text-[12px] sm:text-[13px]">
+                      <span className="relative flex size-2 shrink-0" aria-hidden="true">
+                        <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c5430f] opacity-75" />
+                        <span className="relative inline-flex size-2 rounded-full bg-[#c5430f]" />
+                      </span>
+                      <span>Weather alerts</span>
+                    </p>
+                  </div>
+                </Tilt3D>
               </div>
+              </ScrollDepth3D>
             </div>
 
             {/* Layered Tilted Harvest Pass Stack (Every Card with Real Sharp Crop Photography) */}
