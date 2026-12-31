@@ -63,7 +63,7 @@ Defined in `src/app/globals.css`:
 - **Fresh Mint & Wash:** `#c4edc6` (`--ag-mint-badge`), `#b2e7d2` (`--ag-mint-sidebar`), `#e4f5ea` (`--ag-mint-wash`)
 - **Harvest Terracotta:** `#c5430f` (`--ag-terracotta`), `#9f3000` (`--ag-terracotta-dark`), `#fff1ed` (`--ag-terracotta-tint`)
 - **Surfaces & Ink:** `#f4f4ef` (`--ag-surface-warm`), `#ffffff` (`--ag-surface`), `#1a1c19` (`--ag-ink`), `#3f493f` (`--ag-ink-muted`)
-- **Accessibility:** Keyframe animations and marquee tracks honor `@media (prefers-reduced-motion: reduce)`.
+- **Accessibility & Motion:** All bi-directional scroll reveals, `ScrollDepth3D` parallax, orbital rings, hover glare/tilt, and mobile GPU layer scaling respect `@media (prefers-reduced-motion: reduce)` and preserve SSR visibility without JavaScript.
 
 ---
 
@@ -127,6 +127,7 @@ src/
 │   ├── ListingDetailModal.tsx
 │   ├── PortalShell.tsx
 │   ├── QuickOrderModal.tsx
+│   ├── SolareStage3D.tsx
 │   └── ThreeStepJourney.tsx
 └── data/
     └── agrilink.ts
