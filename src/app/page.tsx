@@ -307,25 +307,25 @@ export default function HomePage() {
           <nav className="hidden items-center gap-7 lg:flex">
             <Link
               href="/produce"
-              className="text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
+              className="ag-nav-link text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
             >
               Produce Market
             </Link>
             <a
               href="#features"
-              className="text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
+              className="ag-nav-link text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
             >
               Features
             </a>
             <a
               href="#how-it-works"
-              className="text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
+              className="ag-nav-link text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
             >
               How it works
             </a>
             <a
               href="#faq"
-              className="text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
+              className="ag-nav-link text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
             >
               FAQ
             </a>
@@ -414,12 +414,13 @@ export default function HomePage() {
                 sub: "Live belt advisories & trade help",
                 href: "#regional-weather",
               },
-            ].map((item) => (
+            ].map((item, idx) => (
               <Link
                 key={item.num}
                 href={item.href}
                 onClick={() => setMenuOverlayOpen(false)}
-                className="group flex flex-col justify-between gap-1 py-4 transition-colors hover:text-[#c4edc6] sm:flex-row sm:items-baseline sm:py-6"
+                style={{ animationDelay: `${idx * 65}ms` }}
+                className="animate-ag-fade-up group flex flex-col justify-between gap-1 py-4 transition-all duration-200 hover:pl-2 hover:text-[#c4edc6] sm:flex-row sm:items-baseline sm:py-6"
               >
                 <div className="flex items-baseline gap-4 sm:gap-7">
                   <span className="font-mono-num text-[12px] font-medium text-[#b2e7d2]/70">
@@ -567,7 +568,7 @@ export default function HomePage() {
                 style={{ animationDelay: "360ms" }}
                 className="animate-ag-fade-up grid w-full max-w-[500px] grid-cols-3 gap-2 pt-2 sm:gap-5"
               >
-                <div>
+                <div className="rounded-[14px] p-1.5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/70">
                   <span className="font-mono-num text-[19px] font-semibold text-[#00652c] min-[380px]:text-[22px] sm:text-[26px]">
                     <CountUpMetric target={148} />
                   </span>
@@ -575,7 +576,7 @@ export default function HomePage() {
                     Verified farms
                   </p>
                 </div>
-                <div>
+                <div className="rounded-[14px] p-1.5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/70">
                   <span className="font-mono-num text-[19px] font-semibold text-[#00652c] min-[380px]:text-[22px] sm:text-[26px]">
                     <CountUpMetric target={96} suffix="%" />
                   </span>
@@ -583,7 +584,7 @@ export default function HomePage() {
                     On-time pickups
                   </p>
                 </div>
-                <div>
+                <div className="rounded-[14px] p-1.5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/70">
                   <span className="font-mono-num text-[19px] font-semibold text-[#c5430f] min-[380px]:text-[22px] sm:text-[26px]">
                     <CountUpMetric target={24} suffix="h" />
                   </span>
@@ -602,48 +603,52 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <div className="relative mx-auto flex min-h-[330px] max-w-[520px] items-center justify-center py-2 sm:min-h-[430px] sm:py-4">
                 {/* Left tilted terracotta pass */}
-                <button
-                  type="button"
-                  onClick={() => openQuickRequestById("pepper")}
-                  className="absolute left-1 top-2 z-10 w-[148px] -rotate-6 overflow-hidden rounded-[20px] bg-[#c5430f] p-3 text-left text-white shadow-[0_18px_36px_rgba(197,67,15,0.22)] transition-transform duration-300 hover:-translate-y-1.5 hover:-rotate-3 sm:left-2 sm:top-4 sm:w-[225px] sm:rounded-[24px] sm:p-4"
-                >
-                  <img
-                    src="/images/bell-peppers.png"
-                    alt="Colorful bell peppers"
-                    className="mb-2 h-14 w-full rounded-[12px] object-cover sm:mb-3 sm:h-24 sm:rounded-[14px]"
-                  />
-                  <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.06em] text-[#fff1ed] sm:text-[11px]">
-                    TODAY · EJISU
-                  </span>
-                  <p className="mt-0.5 font-display text-[14px] font-bold leading-tight sm:text-[20px]">
-                    Fresh Pepper Crates
-                  </p>
-                  <p className="mt-0.5 font-mono-num text-[11px] text-[#fff1ed] sm:text-[12px]">
-                    GH₵ 42 · 15 kg
-                  </p>
-                </button>
+                <div className="animate-ag-hero-fan-left absolute left-1 top-2 z-10 sm:left-2 sm:top-4">
+                  <button
+                    type="button"
+                    onClick={() => openQuickRequestById("pepper")}
+                    className="w-[148px] -rotate-6 overflow-hidden rounded-[20px] bg-[#c5430f] p-3 text-left text-white shadow-[0_18px_36px_rgba(197,67,15,0.22)] transition-all duration-300 ease-out hover:-translate-y-2 hover:-rotate-2 hover:shadow-[0_24px_44px_rgba(197,67,15,0.3)] sm:w-[225px] sm:rounded-[24px] sm:p-4"
+                  >
+                    <img
+                      src="/images/bell-peppers.png"
+                      alt="Colorful bell peppers"
+                      className="mb-2 h-14 w-full rounded-[12px] object-cover sm:mb-3 sm:h-24 sm:rounded-[14px]"
+                    />
+                    <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.06em] text-[#fff1ed] sm:text-[11px]">
+                      TODAY · EJISU
+                    </span>
+                    <p className="mt-0.5 font-display text-[14px] font-bold leading-tight sm:text-[20px]">
+                      Fresh Pepper Crates
+                    </p>
+                    <p className="mt-0.5 font-mono-num text-[11px] text-[#fff1ed] sm:text-[12px]">
+                      GH₵ 42 · 15 kg
+                    </p>
+                  </button>
+                </div>
 
                 {/* Right tilted mint pass */}
-                <button
-                  type="button"
-                  onClick={() => openQuickRequestById("apem-plantains")}
-                  className="absolute right-1 top-1 z-10 w-[152px] rotate-6 overflow-hidden rounded-[20px] bg-[#c4edc6] p-3 text-left text-[#1a1c19] shadow-[0_18px_36px_rgba(13,34,22,0.1)] transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-3 sm:right-2 sm:top-3 sm:w-[235px] sm:rounded-[24px] sm:p-4"
-                >
-                  <img
-                    src="/assets/figma/4e76dfd0c275c45c.png"
-                    alt="Fresh Apem plantains and yam"
-                    className="mb-2 h-14 w-full rounded-[12px] object-cover sm:mb-3 sm:h-24 sm:rounded-[14px]"
-                  />
-                  <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.06em] text-[#00652c] sm:text-[11px]">
-                    SAT · TECHIMAN
-                  </span>
-                  <p className="mt-0.5 font-display text-[14px] font-bold leading-tight sm:text-[20px]">
-                    Apem Plantains &amp; Yam
-                  </p>
-                  <p className="mt-0.5 font-mono-num text-[11px] text-[#3f493f] sm:text-[12px]">
-                    GH₵ 110 · 50 kg
-                  </p>
-                </button>
+                <div className="animate-ag-hero-fan-right absolute right-1 top-1 z-10 sm:right-2 sm:top-3">
+                  <button
+                    type="button"
+                    onClick={() => openQuickRequestById("apem-plantains")}
+                    className="w-[152px] rotate-6 overflow-hidden rounded-[20px] bg-[#c4edc6] p-3 text-left text-[#1a1c19] shadow-[0_18px_36px_rgba(13,34,22,0.1)] transition-all duration-300 ease-out hover:-translate-y-2 hover:rotate-2 hover:shadow-[0_24px_44px_rgba(13,34,22,0.16)] sm:w-[235px] sm:rounded-[24px] sm:p-4"
+                  >
+                    <img
+                      src="/assets/figma/4e76dfd0c275c45c.png"
+                      alt="Fresh Apem plantains and yam"
+                      className="mb-2 h-14 w-full rounded-[12px] object-cover sm:mb-3 sm:h-24 sm:rounded-[14px]"
+                    />
+                    <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.06em] text-[#00652c] sm:text-[11px]">
+                      SAT · TECHIMAN
+                    </span>
+                    <p className="mt-0.5 font-display text-[14px] font-bold leading-tight sm:text-[20px]">
+                      Apem Plantains &amp; Yam
+                    </p>
+                    <p className="mt-0.5 font-mono-num text-[11px] text-[#3f493f] sm:text-[12px]">
+                      GH₵ 110 · 50 kg
+                    </p>
+                  </button>
+                </div>
 
                 {/* Center elevated foreground harvest pass with sharp photograph */}
                 <div className="animate-ag-hero-card relative z-20 mt-20 w-[206px] rounded-[22px] border border-[#becabc]/60 bg-white p-3.5 shadow-[0_26px_54px_rgba(13,34,22,0.16)] min-[390px]:w-[228px] sm:mt-24 sm:w-[290px] sm:rounded-[26px] sm:p-5">
@@ -826,13 +831,13 @@ export default function HomePage() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
             {/* Grower Portal Card */}
             <RevealOnScroll variant="sprout" className="h-full">
-              <div className="flex h-full flex-col justify-between rounded-[26px] border border-[#becabc]/75 bg-white p-6 shadow-[0_8px_24px_rgba(13,34,22,0.04)] sm:p-9">
+              <div className="group flex h-full flex-col justify-between rounded-[26px] border border-[#becabc]/75 bg-white p-6 shadow-[0_8px_24px_rgba(13,34,22,0.04)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#00652c]/35 hover:shadow-[0_18px_40px_rgba(13,34,22,0.09)] sm:p-9">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="rounded-full bg-[#e4f5ea] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#00652c]">
                       Grower Portal
                     </span>
-                    <span className="flex size-10 items-center justify-center rounded-full bg-[#e4f5ea] text-[#00652c]">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-[#e4f5ea] text-[#00652c] transition-transform duration-300 group-hover:scale-110">
                       <Sprout className="h-5 w-5" />
                     </span>
                   </div>
@@ -854,7 +859,7 @@ export default function HomePage() {
                     ].map((point) => (
                       <li
                         key={point}
-                        className="flex items-start gap-3 py-3.5 leading-[21px]"
+                        className="flex items-start gap-3 py-3.5 leading-[21px] transition-all duration-200 hover:pl-1.5"
                       >
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#00652c]" />
                         <span>{point}</span>
@@ -866,10 +871,10 @@ export default function HomePage() {
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#f4f4ef] pt-6">
                   <Link
                     href="/signup?role=farmer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#00652c] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#005223]"
+                    className="group/btn inline-flex items-center gap-2 rounded-full bg-[#00652c] px-6 py-3 text-[14px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005223]"
                   >
                     <span>Start as a farmer</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
                   </Link>
                   <Link
                     href="/login?role=farmer"
@@ -883,13 +888,13 @@ export default function HomePage() {
 
             {/* Buyer Exchange Card */}
             <RevealOnScroll variant="sprout" delayMs={100} className="h-full">
-              <div className="flex h-full flex-col justify-between rounded-[26px] bg-[#00652c] p-6 text-white shadow-[0_14px_34px_rgba(0,101,44,0.16)] sm:p-9">
+              <div className="group flex h-full flex-col justify-between rounded-[26px] bg-[#00652c] p-6 text-white shadow-[0_14px_34px_rgba(0,101,44,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_22px_48px_rgba(0,101,44,0.26)] sm:p-9">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#c4edc6]">
                       Buyer Exchange
                     </span>
-                    <span className="flex size-10 items-center justify-center rounded-full bg-white/10 text-[#c4edc6]">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-white/10 text-[#c4edc6] transition-transform duration-300 group-hover:scale-110">
                       <Store className="h-5 w-5" />
                     </span>
                   </div>
@@ -912,7 +917,7 @@ export default function HomePage() {
                     ].map((point) => (
                       <li
                         key={point}
-                        className="flex items-start gap-3 py-3.5 leading-[21px]"
+                        className="flex items-start gap-3 py-3.5 leading-[21px] transition-all duration-200 hover:pl-1.5"
                       >
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#c4edc6]" />
                         <span>{point}</span>
@@ -924,10 +929,10 @@ export default function HomePage() {
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
                   <Link
                     href="/produce"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#c4edc6] px-6 py-3 text-[14px] font-semibold text-[#00652c] transition-colors hover:bg-white"
+                    className="group/btn inline-flex items-center gap-2 rounded-full bg-[#c4edc6] px-6 py-3 text-[14px] font-semibold text-[#00652c] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
                   >
                     <span>Browse Produce Market</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
                   </Link>
                   <Link
                     href="/signup?role=buyer"
@@ -960,119 +965,134 @@ export default function HomePage() {
           id="regional-weather"
           className="mx-auto w-full max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14"
         >
-          <div className="rounded-[24px] bg-[#00652c] p-5 text-white shadow-[0_18px_40px_rgba(0,101,44,0.18)] sm:rounded-[28px] sm:p-12">
-            <div className="mx-auto max-w-[680px] text-center">
-              <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-white sm:text-[44px] sm:leading-[50px]">
-                From Aburi to every market.
-              </h2>
-              <p className="mt-3 text-[15px] leading-[24px] text-[#d3ffd5] sm:text-[17px]">
-                Verified cooperatives, standardized crate weights, and
-                weather-informed pickup planning across Ghana&apos;s agricultural
-                corridors.
-              </p>
+          <RevealOnScroll variant="fade-up">
+            <div className="rounded-[24px] bg-[#00652c] p-5 text-white shadow-[0_18px_40px_rgba(0,101,44,0.18)] sm:rounded-[28px] sm:p-12">
+              <div className="mx-auto max-w-[680px] text-center">
+                <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-white sm:text-[44px] sm:leading-[50px]">
+                  From Aburi to every market.
+                </h2>
+                <p className="mt-3 text-[15px] leading-[24px] text-[#d3ffd5] sm:text-[17px]">
+                  Verified cooperatives, standardized crate weights, and
+                  weather-informed pickup planning across Ghana&apos;s agricultural
+                  corridors.
+                </p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-                {REGIONAL_PILLS.map((hub) => (
-                  <span
-                    key={hub.name}
-                    className={`rounded-full px-4 py-1.5 text-[13px] font-semibold shadow-xs ${hub.style}`}
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+                  {REGIONAL_PILLS.map((hub, idx) => (
+                    <RevealOnScroll
+                      key={hub.name}
+                      variant="sprout"
+                      delayMs={idx * 45}
+                    >
+                      <span
+                        className={`inline-block rounded-full px-4 py-1.5 text-[13px] font-semibold shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.04] ${hub.style}`}
+                      >
+                        {hub.name}
+                      </span>
+                    </RevealOnScroll>
+                  ))}
+                </div>
+              </div>
+
+              {/* Real Ghanaian Agriculture Corridor Gallery */}
+              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {[
+                  {
+                    src: "/images/farmer-portrait.png",
+                    label: "Aburi Ridge Farms",
+                    cap: "Verified farm-gate packing",
+                  },
+                  {
+                    src: "/images/fresh-carrots.png",
+                    label: "Ejisu & Nsawam Hubs",
+                    cap: "Standardized daily crates",
+                  },
+                  {
+                    src: "/images/market-stall.png",
+                    label: "Makola & Kumasi Markets",
+                    cap: "Same-day trade handovers",
+                  },
+                ].map((photo, idx) => (
+                  <RevealOnScroll
+                    key={photo.label}
+                    variant="sprout"
+                    delayMs={idx * 90}
                   >
-                    {hub.name}
-                  </span>
+                    <div className="group relative h-[155px] overflow-hidden rounded-[20px] shadow-xs sm:h-[175px]">
+                      <img
+                        src={photo.src}
+                        alt={photo.label}
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent transition-opacity duration-300 group-hover:from-black/85" />
+                      <div className="absolute bottom-3 left-3.5 right-3.5 text-left transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
+                        <p className="font-display text-[15px] font-bold text-white">
+                          {photo.label}
+                        </p>
+                        <p className="text-[11px] text-[#c4edc6]">{photo.cap}</p>
+                      </div>
+                    </div>
+                  </RevealOnScroll>
+                ))}
+              </div>
+
+              {/* Live Weather Hub Outlook */}
+              <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
+                {WEATHER_HUBS.map((hub, idx) => (
+                  <RevealOnScroll
+                    key={hub.name}
+                    variant="slide-left"
+                    delayMs={idx * 85}
+                  >
+                    <div
+                      className={`flex h-full items-center justify-between gap-3 rounded-[18px] p-4 transition-transform duration-200 hover:-translate-y-0.5 ${
+                        hub.alert
+                          ? "bg-[#c5430f] text-white"
+                          : "bg-[#005223] text-white"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-white">
+                          <img
+                            src={hub.icon}
+                            alt=""
+                            width={18}
+                            height={18}
+                            className={`h-[18px] w-[18px] ${
+                              hub.alert ? "" : "animate-ag-sun-spin-desktop"
+                            }`}
+                          />
+                          {hub.alert && (
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute -bottom-1.5 left-1.5 flex gap-[3px]"
+                            >
+                              <span className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#fff1ed]" />
+                              <span
+                                style={{ animationDelay: "0.35s" }}
+                                className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#fff1ed]"
+                              />
+                            </div>
+                          )}
+                        </div>
+                        <div>
+                          <p className="text-[14px] font-semibold">{hub.name}</p>
+                          <p className="font-mono-num text-[12px] text-white/85">
+                            {hub.forecast}
+                          </p>
+                        </div>
+                      </div>
+                      {hub.alert && (
+                        <span className="shrink-0 rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold">
+                          Load early
+                        </span>
+                      )}
+                    </div>
+                  </RevealOnScroll>
                 ))}
               </div>
             </div>
-
-            {/* Real Ghanaian Agriculture Corridor Gallery */}
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {[
-                {
-                  src: "/images/farmer-portrait.png",
-                  label: "Aburi Ridge Farms",
-                  cap: "Verified farm-gate packing",
-                },
-                {
-                  src: "/images/fresh-carrots.png",
-                  label: "Ejisu & Nsawam Hubs",
-                  cap: "Standardized daily crates",
-                },
-                {
-                  src: "/images/market-stall.png",
-                  label: "Makola & Kumasi Markets",
-                  cap: "Same-day trade handovers",
-                },
-              ].map((photo) => (
-                <div
-                  key={photo.label}
-                  className="group relative h-[155px] overflow-hidden rounded-[20px] sm:h-[175px]"
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.label}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-                  <div className="absolute bottom-3 left-3.5 right-3.5 text-left">
-                    <p className="font-display text-[15px] font-bold text-white">
-                      {photo.label}
-                    </p>
-                    <p className="text-[11px] text-[#c4edc6]">{photo.cap}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Live Weather Hub Outlook */}
-            <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
-              {WEATHER_HUBS.map((hub) => (
-                <div
-                  key={hub.name}
-                  className={`flex items-center justify-between gap-3 rounded-[18px] p-4 ${
-                    hub.alert
-                      ? "bg-[#c5430f] text-white"
-                      : "bg-[#005223] text-white"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-white">
-                      <img
-                        src={hub.icon}
-                        alt=""
-                        width={18}
-                        height={18}
-                        className={`h-[18px] w-[18px] ${
-                          hub.alert ? "" : "animate-ag-sun-spin-desktop"
-                        }`}
-                      />
-                      {hub.alert && (
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -bottom-1.5 left-1.5 flex gap-[3px]"
-                        >
-                          <span className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#fff1ed]" />
-                          <span
-                            style={{ animationDelay: "0.35s" }}
-                            className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#fff1ed]"
-                          />
-                        </div>
-                      )}
-                    </div>
-                    <div>
-                      <p className="text-[14px] font-semibold">{hub.name}</p>
-                      <p className="font-mono-num text-[12px] text-white/85">
-                        {hub.forecast}
-                      </p>
-                    </div>
-                  </div>
-                  {hub.alert && (
-                    <span className="shrink-0 rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold">
-                      Load early
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+          </RevealOnScroll>
         </section>
 
         {/* 8. Split FAQ Accordion + Harvest Digest Card */}
@@ -1081,151 +1101,200 @@ export default function HomePage() {
           className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-start gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12"
         >
           {/* Left 7 cols: Interactive FAQ Accordion */}
-          <div className="lg:col-span-7">
-            <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-[#1a1c19] sm:text-[40px] sm:leading-[46px]">
-              Got questions?
-            </h2>
+          <RevealOnScroll className="lg:col-span-7">
+            <div>
+              <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-[#1a1c19] sm:text-[40px] sm:leading-[46px]">
+                Got questions?
+              </h2>
 
-            <div className="mt-6 flex flex-col gap-3">
-              {FAQ_ITEMS.map((item, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div
-                    key={item.q}
-                    className="overflow-hidden rounded-[18px] bg-white shadow-[0_2px_8px_rgba(13,34,22,0.04)]"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left text-[15px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea]/40"
+              <div className="mt-6 flex flex-col gap-3">
+                {FAQ_ITEMS.map((item, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div
+                      key={item.q}
+                      className={`overflow-hidden rounded-[18px] border bg-white transition-all duration-300 ${
+                        isOpen
+                          ? "border-[#00652c]/35 shadow-[0_6px_18px_rgba(13,34,22,0.06)]"
+                          : "border-transparent shadow-[0_2px_8px_rgba(13,34,22,0.04)]"
+                      }`}
                     >
-                      <span className="flex items-center gap-2.5">
-                        <ChevronRight
-                          className={`h-4 w-4 shrink-0 text-[#00652c] transition-transform duration-200 ${
-                            isOpen ? "rotate-90" : ""
-                          }`}
-                        />
-                        <span>{item.q}</span>
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <div className="px-5 pb-4 pl-11 text-[14px] leading-[21px] text-[#3f493f]">
-                        {item.a}
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left text-[15px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea]/40"
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <ChevronRight
+                            className={`h-4 w-4 shrink-0 text-[#00652c] transition-transform duration-300 ease-out ${
+                              isOpen ? "rotate-90" : ""
+                            }`}
+                          />
+                          <span>{item.q}</span>
+                        </span>
+                      </button>
+                      <div
+                        className={`grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isOpen
+                            ? "grid-rows-[1fr] opacity-100"
+                            : "grid-rows-[0fr] opacity-0"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="px-5 pb-4 pl-11 text-[14px] leading-[21px] text-[#3f493f]">
+                            {item.a}
+                          </div>
+                        </div>
                       </div>
-                    )}
-                  </div>
-                );
-              })}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          </RevealOnScroll>
 
           {/* Right 5 cols: Harvest Digest Card (Page 2 Say Hi Inspiration in Mint/Terracotta) */}
-          <div className="relative overflow-hidden rounded-[24px] bg-[#c4edc6] p-5 text-[#1a1c19] shadow-[0_8px_24px_rgba(13,34,22,0.06)] sm:rounded-[26px] sm:p-8 lg:col-span-5">
-            <h3 className="font-display text-[24px] font-extrabold leading-tight text-[#1a1c19] sm:text-[26px]">
-              Still curious? Get our Monday digest.
-            </h3>
-            <p className="mt-2 text-[14px] leading-[20px] text-[#3f493f]">
-              Weekly regional crate prices and early storm notices straight to
-              your inbox.
-            </p>
+          <RevealOnScroll
+            variant="slide-left"
+            delayMs={100}
+            className="lg:col-span-5"
+          >
+            <div className="relative overflow-hidden rounded-[24px] bg-[#c4edc6] p-5 text-[#1a1c19] shadow-[0_8px_24px_rgba(13,34,22,0.06)] transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(13,34,22,0.1)] sm:rounded-[26px] sm:p-8">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 22 22"
+                fill="none"
+                className="animate-ag-leaf-drift pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 text-[#00652c] opacity-[0.07]"
+              >
+                <path
+                  d="M10.3 20.1C7.2 19.7 2.8 17 2.8 12.8c0-4.2 3.8-7.4 15.4-8 .3 6.2-.5 10.6-2.5 13-1.4 1.6-3.3 2.3-5.4 2.3Z"
+                  fill="currentColor"
+                />
+              </svg>
 
-            {subscribed ? (
-              <div className="animate-ag-card-pop mt-6 rounded-[18px] bg-[#00652c] p-5 text-white">
-                <div className="flex items-center gap-3">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#c4edc6] text-[#00652c]">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      className="h-4.5 w-4.5"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M5 13l4 4L19 7"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="animate-ag-tick-draw"
-                      />
-                    </svg>
-                  </span>
-                  <div>
-                    <p className="font-display text-[17px] font-bold">
-                      Subscribed cleanly!
-                    </p>
-                    <p className="text-[12px] text-[#c4edc6]">
-                      Your Monday market price brief is on the way.
-                    </p>
+              <h3 className="relative z-10 font-display text-[24px] font-extrabold leading-tight text-[#1a1c19] sm:text-[26px]">
+                Still curious? Get our Monday digest.
+              </h3>
+              <p className="relative z-10 mt-2 text-[14px] leading-[20px] text-[#3f493f]">
+                Weekly regional crate prices and early storm notices straight to
+                your inbox.
+              </p>
+
+              {subscribed ? (
+                <div className="animate-ag-card-pop relative z-10 mt-6 rounded-[18px] bg-[#00652c] p-5 text-white">
+                  <div className="flex items-center gap-3">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#c4edc6] text-[#00652c]">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="h-4.5 w-4.5"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M5 13l4 4L19 7"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="animate-ag-tick-draw"
+                        />
+                      </svg>
+                    </span>
+                    <div>
+                      <p className="font-display text-[17px] font-bold">
+                        Subscribed cleanly!
+                      </p>
+                      <p className="text-[12px] text-[#c4edc6]">
+                        Your Monday market price brief is on the way.
+                      </p>
+                    </div>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setSubscribed(false)}
+                    className="mt-3 text-[12px] font-semibold text-[#c4edc6] underline-offset-2 hover:underline"
+                  >
+                    Add another email
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSubscribed(false)}
-                  className="mt-3 text-[12px] font-semibold text-[#c4edc6] underline-offset-2 hover:underline"
+              ) : (
+                <form
+                  onSubmit={handleSubscribe}
+                  className="relative z-10 mt-6 space-y-3.5"
                 >
-                  Add another email
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="mt-6 space-y-3.5">
-                <label className="flex flex-col gap-1">
-                  <span className="text-[12px] font-semibold text-[#1a1c19]">
-                    Your name or farm
-                  </span>
-                  <input
-                    type="text"
-                    value={digestName}
-                    onChange={(e) => setDigestName(e.target.value)}
-                    placeholder="Kofi Mensah Farms"
-                    className="w-full rounded-[14px] border border-[#1a1c19] bg-white px-4 py-2.5 text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
-                  />
-                </label>
-                <label className="flex flex-col gap-1">
-                  <span className="text-[12px] font-semibold text-[#1a1c19]">
-                    Email address
-                  </span>
-                  <input
-                    type="email"
-                    required
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="w-full rounded-[14px] border border-[#1a1c19] bg-white px-4 py-2.5 text-[14px] text-[#1a1c19] focus:outline-none focus:ring-2 focus:ring-[#00652c]"
-                  />
-                </label>
-                <button
-                  type="submit"
-                  className="mt-1 w-full rounded-full bg-[#00652c] py-3 text-[14px] font-semibold text-white transition-all hover:bg-[#005223] active:scale-[0.98]"
-                >
-                  Send &amp; subscribe
-                </button>
-              </form>
-            )}
-          </div>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[12px] font-semibold text-[#1a1c19]">
+                      Your name or farm
+                    </span>
+                    <input
+                      type="text"
+                      value={digestName}
+                      onChange={(e) => setDigestName(e.target.value)}
+                      placeholder="Kofi Mensah Farms"
+                      className="w-full rounded-[14px] border border-[#1a1c19] bg-white px-4 py-2.5 text-[14px] text-[#1a1c19] transition-shadow focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[12px] font-semibold text-[#1a1c19]">
+                      Email address
+                    </span>
+                    <input
+                      type="email"
+                      required
+                      value={newsletterEmail}
+                      onChange={(e) => setNewsletterEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full rounded-[14px] border border-[#1a1c19] bg-white px-4 py-2.5 text-[14px] text-[#1a1c19] transition-shadow focus:outline-none focus:ring-2 focus:ring-[#00652c]"
+                    />
+                  </label>
+                  <button
+                    type="submit"
+                    className="mt-1 w-full rounded-full bg-[#00652c] py-3 text-[14px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005223] active:scale-[0.98]"
+                  >
+                    Send &amp; subscribe
+                  </button>
+                </form>
+              )}
+            </div>
+          </RevealOnScroll>
         </section>
 
         {/* 9. Bottom Emerald CTA Banner */}
         <section className="mx-auto w-full max-w-[1280px] px-4 pb-12 pt-4 sm:px-6 sm:pb-20">
-          <div className="rounded-[24px] bg-[#00652c] px-5 py-10 text-center text-white sm:rounded-[28px] sm:px-12 sm:py-16">
-            <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-white sm:text-[44px] sm:leading-[50px]">
-              Ready to harvest &amp; trade direct?
-            </h2>
-            <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Link
-                href="/signup"
-                className="rounded-full bg-[#c4edc6] px-7 py-3.5 text-[15px] font-semibold text-[#1a1c19] transition-transform hover:-translate-y-0.5 hover:bg-white"
+          <RevealOnScroll variant="sprout">
+            <div className="relative overflow-hidden rounded-[24px] bg-[#00652c] px-5 py-10 text-center text-white shadow-[0_18px_40px_rgba(0,101,44,0.16)] sm:rounded-[28px] sm:px-12 sm:py-16">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 22 22"
+                fill="none"
+                className="animate-ag-leaf-drift pointer-events-none absolute -left-8 -top-8 hidden h-44 w-44 text-[#c4edc6] opacity-[0.06] sm:block"
               >
-                Create free account
-              </Link>
-              <Link
-                href="/produce"
-                className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/20"
-              >
-                Explore marketplace
-              </Link>
+                <path
+                  d="M10.3 20.1C7.2 19.7 2.8 17 2.8 12.8c0-4.2 3.8-7.4 15.4-8 .3 6.2-.5 10.6-2.5 13-1.4 1.6-3.3 2.3-5.4 2.3Z"
+                  fill="currentColor"
+                />
+              </svg>
+
+              <h2 className="relative z-10 font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-white sm:text-[44px] sm:leading-[50px]">
+                Ready to harvest &amp; trade direct?
+              </h2>
+              <div className="relative z-10 mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <Link
+                  href="/signup"
+                  className="rounded-full bg-[#c4edc6] px-7 py-3.5 text-[15px] font-semibold text-[#1a1c19] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
+                >
+                  Create free account
+                </Link>
+                <Link
+                  href="/produce"
+                  className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-[15px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20"
+                >
+                  Explore marketplace
+                </Link>
+              </div>
             </div>
-          </div>
+          </RevealOnScroll>
         </section>
       </main>
 
@@ -1244,34 +1313,58 @@ export default function HomePage() {
           <div className="grid grid-cols-2 gap-6 text-[13px] sm:grid-cols-3 sm:gap-12">
             <div className="flex flex-col gap-2">
               <span className="font-semibold text-[#ffb399]">Market</span>
-              <Link href="/produce" className="text-white/80 hover:text-white">
+              <Link
+                href="/produce"
+                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+              >
                 Produce listings
               </Link>
-              <Link href="/buyer/pickups" className="text-white/80 hover:text-white">
+              <Link
+                href="/buyer/pickups"
+                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+              >
                 Pickup hubs
               </Link>
-              <Link href="/signup?role=farmer" className="text-white/80 hover:text-white">
+              <Link
+                href="/signup?role=farmer"
+                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+              >
                 List a harvest
               </Link>
             </div>
             <div className="flex flex-col gap-2">
               <span className="font-semibold text-[#c4edc6]">Portals</span>
-              <Link href="/farmer" className="text-white/80 hover:text-white">
+              <Link
+                href="/farmer"
+                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+              >
                 Farmer dashboard
               </Link>
-              <Link href="/buyer" className="text-white/80 hover:text-white">
+              <Link
+                href="/buyer"
+                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+              >
                 Buyer dashboard
               </Link>
-              <Link href="/login" className="text-white/80 hover:text-white">
+              <Link
+                href="/login"
+                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+              >
                 Sign in
               </Link>
             </div>
             <div className="flex flex-col gap-2">
               <span className="font-semibold text-[#b2e7d2]">Support</span>
-              <a href="#faq" className="text-white/80 hover:text-white">
+              <a
+                href="#faq"
+                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+              >
                 FAQ
               </a>
-              <a href="#regional-weather" className="text-white/80 hover:text-white">
+              <a
+                href="#regional-weather"
+                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+              >
                 Weather outlook
               </a>
             </div>
