@@ -1049,20 +1049,20 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
             {/* Grower Portal Card */}
-            <RevealOnScroll variant="sprout" className="h-full">
-              <Tilt3D maxDeg={4} className="h-full">
-                <div className="group flex h-full flex-col justify-between rounded-[26px] border border-[#becabc]/75 bg-white p-6 shadow-[0_8px_24px_rgba(13,34,22,0.04)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#00652c]/35 hover:shadow-[0_18px_40px_rgba(13,34,22,0.09)] sm:p-9">
-                <div>
-                  <div className="flex items-center justify-between gap-3">
+            <RevealOnScroll variant="depth-pop" className="h-full">
+              <Tilt3D maxDeg={5} elevatePx={10} className="h-full rounded-[26px]">
+                <div className="ag-preserve-3d group flex h-full flex-col justify-between rounded-[26px] border border-[#becabc]/75 bg-white p-6 shadow-[0_8px_24px_rgba(13,34,22,0.04)] transition-all duration-300 ease-out hover:border-[#00652c]/35 hover:shadow-[0_22px_46px_rgba(13,34,22,0.1)] sm:p-9">
+                <div className="ag-preserve-3d">
+                  <div className="ag-preserve-3d ag-depth-20 flex items-center justify-between gap-3">
                     <span className="rounded-full bg-[#e4f5ea] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#00652c]">
                       Grower Portal
                     </span>
-                    <span className="flex size-10 items-center justify-center rounded-full bg-[#e4f5ea] text-[#00652c] transition-transform duration-300 group-hover:scale-110">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-[#e4f5ea] text-[#00652c] shadow-xs transition-transform duration-300 group-hover:scale-110">
                       <Sprout className="h-5 w-5" />
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-display text-[24px] font-bold leading-tight text-[#1a1c19] sm:text-[28px]">
+                  <h3 className="ag-depth-12 mt-5 font-display text-[24px] font-bold leading-tight text-[#1a1c19] sm:text-[28px]">
                     Farmers &amp; Cooperatives
                   </h3>
                   <p className="mt-2 text-[15px] leading-[22px] text-[#3f493f]">
@@ -1088,7 +1088,7 @@ export default function HomePage() {
                   </ul>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#f4f4ef] pt-6">
+                <div className="ag-preserve-3d ag-depth-20 mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#f4f4ef] pt-6">
                   <Link
                     href="/signup?role=farmer"
                     className="solare-btn justify-between bg-[#00652c] py-1.5 pl-5 pr-1.5 text-[14px] font-semibold text-white hover:bg-[#005223]"
@@ -1114,20 +1114,20 @@ export default function HomePage() {
             </RevealOnScroll>
 
             {/* Buyer Exchange Card */}
-            <RevealOnScroll variant="sprout" delayMs={100} className="h-full">
-              <Tilt3D maxDeg={4} className="h-full">
-                <div className="group flex h-full flex-col justify-between rounded-[26px] bg-[#00652c] p-6 text-white shadow-[0_14px_34px_rgba(0,101,44,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_22px_48px_rgba(0,101,44,0.26)] sm:p-9">
-                <div>
-                  <div className="flex items-center justify-between gap-3">
+            <RevealOnScroll variant="depth-pop" delayMs={100} className="h-full">
+              <Tilt3D maxDeg={5} elevatePx={10} className="h-full rounded-[26px]">
+                <div className="ag-preserve-3d group flex h-full flex-col justify-between rounded-[26px] bg-[#00652c] p-6 text-white shadow-[0_14px_34px_rgba(0,101,44,0.16)] transition-all duration-300 ease-out hover:shadow-[0_24px_52px_rgba(0,101,44,0.28)] sm:p-9">
+                <div className="ag-preserve-3d">
+                  <div className="ag-preserve-3d ag-depth-20 flex items-center justify-between gap-3">
                     <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#c4edc6]">
                       Buyer Exchange
                     </span>
-                    <span className="flex size-10 items-center justify-center rounded-full bg-white/10 text-[#c4edc6] transition-transform duration-300 group-hover:scale-110">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-white/10 text-[#c4edc6] shadow-xs transition-transform duration-300 group-hover:scale-110">
                       <Store className="h-5 w-5" />
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-display text-[24px] font-bold leading-tight text-white sm:text-[28px]">
+                  <h3 className="ag-depth-12 mt-5 font-display text-[24px] font-bold leading-tight text-white sm:text-[28px]">
                     Wholesale &amp; Commercial Buyers
                   </h3>
                   <p className="mt-2 text-[15px] leading-[22px] text-[#d3ffd5]">
@@ -1154,7 +1154,7 @@ export default function HomePage() {
                   </ul>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
+                <div className="ag-preserve-3d ag-depth-20 mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
                   <Link
                     href="/produce"
                     className="solare-btn justify-between bg-[#c4edc6] py-1.5 pl-5 pr-1.5 text-[14px] font-semibold text-[#00652c] hover:bg-white"
