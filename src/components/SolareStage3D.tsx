@@ -89,8 +89,33 @@ export function SolareStage3D() {
   const handleOrbitLeave = () => {
     const el = orbitRef.current;
     if (!el) return;
-    el.style.setProperty("--orx", "12deg");
+    el.style.setProperty("--orx", "14deg");
     el.style.setProperty("--ory", "0deg");
+  };
+
+  const handleArchMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const el = archScrollRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.setProperty("--arch-px", `${(-ny * 10).toFixed(2)}deg`);
+    el.style.setProperty("--arch-py", `${(nx * 12).toFixed(2)}deg`);
+  };
+
+  const handleArchLeave = () => {
+    setArchFlipped(false);
+    const el = archScrollRef.current;
+    if (!el) return;
+    el.style.setProperty("--arch-px", "0deg");
+    el.style.setProperty("--arch-py", "0deg");
   };
 
   return (
@@ -119,7 +144,7 @@ export function SolareStage3D() {
 
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
         {/* Left 7 Cols: 3D Concentric Orbital Typography Rings */}
-        <RevealOnScroll variant="sprout" className="lg:col-span-7">
+        <RevealOnScroll variant="depth-pop" className="lg:col-span-7">
           <div
             onPointerMove={handleOrbitMove}
             onPointerLeave={handleOrbitLeave}
@@ -278,17 +303,18 @@ export function SolareStage3D() {
 
         {/* Right 5 Cols: Solare Sunlit 3D Flip-to-Reveal Arch Sanctuary */}
         <RevealOnScroll
-          variant="slide-left"
+          variant="tilt-in"
           delayMs={100}
           className="lg:col-span-5"
         >
           <div
             ref={archScrollRef}
             onMouseEnter={() => setArchFlipped(true)}
-            onMouseLeave={() => setArchFlipped(false)}
+            onMouseLeave={handleArchLeave}
+            onPointerMove={handleArchMove}
             style={{
               transform:
-                "perspective(1200px) rotateX(var(--arch-srx, 0deg)) rotateY(var(--arch-sry, 0deg))",
+                "perspective(1200px) rotateX(calc(var(--arch-srx, 0deg) + var(--arch-px, 0deg))) rotateY(calc(var(--arch-sry, 0deg) + var(--arch-py, 0deg)))",
               transition: "transform 0.45s cubic-bezier(0.19, 1, 0.22, 1)",
             }}
             className="ag-preserve-3d mx-auto w-full max-w-[400px]"
