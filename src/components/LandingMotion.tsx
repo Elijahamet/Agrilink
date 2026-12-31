@@ -63,106 +63,177 @@ export function RevealOnScroll({
       return;
     }
 
+    let activeAnim: Animation | null = null;
+    let hasRevealed = false;
+    let lastOutsideEdge: "top" | "bottom" = "bottom";
+
     const rect = el.getBoundingClientRect();
-    const isInitiallyBelowFold = rect.top > window.innerHeight * 0.94;
-    if (isInitiallyBelowFold && variant !== "clip-arch") {
+    const vh = window.innerHeight || 800;
+    const isInitiallyOffscreen = rect.top > vh * 0.95 || rect.bottom < 0;
+    if (rect.bottom < 0) {
+      lastOutsideEdge = "top";
+    }
+    if (isInitiallyOffscreen && variant !== "clip-arch") {
       el.style.opacity = "0";
     }
 
-    const keyframes: Keyframe[] =
-      variant === "clip-arch"
-        ? [
-            {
-              opacity: 0.72,
-              clipPath: "inset(4% 3% 0% 3% round 46px)",
-              transform: "translate3d(0, 22px, 0) scale(0.98)",
-            },
-            {
-              opacity: 1,
-              clipPath: "inset(0% 0% 0% 0% round 28px)",
-              transform: "translate3d(0, 0, 0) scale(1)",
-            },
-          ]
-        : variant === "flip-up"
-        ? [
-            {
-              opacity: 0,
-              transform:
-                "perspective(1100px) rotateX(18deg) translate3d(0, 26px, -24px)",
-            },
-            {
-              opacity: 1,
-              transform:
-                "perspective(1100px) rotateX(0deg) translate3d(0, 0, 0)",
-            },
-          ]
-        : variant === "tilt-in"
-        ? [
-            {
-              opacity: 0,
-              transform:
-                "perspective(1200px) rotateY(-14deg) rotateX(10deg) translate3d(-16px, 22px, -36px)",
-            },
-            {
-              opacity: 1,
-              transform:
-                "perspective(1200px) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0)",
-            },
-          ]
-        : variant === "depth-pop"
-        ? [
-            {
-              opacity: 0,
-              transform:
-                "perspective(1200px) translate3d(0, 24px, -90px) scale(0.92) rotateX(10deg)",
-            },
-            {
-              opacity: 1,
-              transform:
-                "perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg)",
-            },
-          ]
-        : variant === "sprout"
-        ? [
-            { opacity: 0, transform: "translateY(22px) scale(0.96)" },
-            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
-          ]
-        : variant === "slide-left"
-        ? [
-            { opacity: 0, transform: "translateX(24px)" },
-            { opacity: 1, transform: "translate3d(0, 0, 0)" },
-          ]
-        : [
-            { opacity: 0, transform: "translateY(18px)" },
-            { opacity: 1, transform: "translate3d(0, 0, 0)" },
-          ];
+    const buildKeyframes = (fromTop: boolean): Keyframe[] => {
+      const sign = fromTop ? -1 : 1;
+      if (variant === "clip-arch") {
+        return [
+          {
+            opacity: 0.72,
+            clipPath: "inset(4% 3% 0% 3% round 46px)",
+            transform: `perspective(1200px) rotateX(${sign * 8}deg) translate3d(0, ${
+              sign * 22
+            }px, -16px) scale(0.98)`,
+          },
+          {
+            opacity: 1,
+            clipPath: "inset(0% 0% 0% 0% round 28px)",
+            transform:
+              "perspective(1200px) rotateX(0deg) translate3d(0, 0, 0) scale(1)",
+          },
+        ];
+      }
+      if (variant === "flip-up") {
+        return [
+          {
+            opacity: 0,
+            transform: `perspective(1100px) rotateX(${
+              sign * 18
+            }deg) translate3d(0, ${sign * 26}px, -28px)`,
+          },
+          {
+            opacity: 1,
+            transform:
+              "perspective(1100px) rotateX(0deg) translate3d(0, 0, 0)",
+          },
+        ];
+      }
+      if (variant === "tilt-in") {
+        return [
+          {
+            opacity: 0,
+            transform: `perspective(1200px) rotateY(${
+              sign * -14
+            }deg) rotateX(${sign * 10}deg) translate3d(${
+              sign * -16
+            }px, ${sign * 22}px, -36px)`,
+          },
+          {
+            opacity: 1,
+            transform:
+              "perspective(1200px) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0)",
+          },
+        ];
+      }
+      if (variant === "depth-pop") {
+        return [
+          {
+            opacity: 0,
+            transform: `perspective(1200px) translate3d(0, ${
+              sign * 24
+            }px, -90px) scale(0.92) rotateX(${sign * 10}deg)`,
+          },
+          {
+            opacity: 1,
+            transform:
+              "perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg)",
+          },
+        ];
+      }
+      if (variant === "sprout") {
+        return [
+          {
+            opacity: 0,
+            transform: `translate3d(0, ${sign * 22}px, 0) scale(0.96)`,
+          },
+          { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+        ];
+      }
+      if (variant === "slide-left") {
+        return [
+          {
+            opacity: 0,
+            transform: `perspective(1000px) translate3d(${
+              sign * 24
+            }px, 0, -12px) rotateY(${sign * -6}deg)`,
+          },
+          {
+            opacity: 1,
+            transform:
+              "perspective(1000px) translate3d(0, 0, 0) rotateY(0deg)",
+          },
+        ];
+      }
+      return [
+        { opacity: 0, transform: `translate3d(0, ${sign * 18}px, 0)` },
+        { opacity: 1, transform: "translate3d(0, 0, 0)" },
+      ];
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          observer.unobserve(entry.target);
+          if (entry.isIntersecting) {
+            if (hasRevealed) continue;
+            if (entry.intersectionRatio < 0.04 && entry.boundingClientRect.height < (window.innerHeight || 800)) {
+              continue;
+            }
+            if (!repeat) {
+              observer.unobserve(entry.target);
+            }
 
-          const anim = el.animate(keyframes, {
-            duration: variant === "clip-arch" ? 850 : 750,
-            delay: delayMs,
-            easing: "cubic-bezier(0.19, 1, 0.22, 1)",
-            fill: "both",
-          });
+            const enteringFromTop = lastOutsideEdge === "top";
+            el.style.transformOrigin = enteringFromTop
+              ? "top center"
+              : "bottom center";
 
-          anim.onfinish = () => {
-            el.style.opacity = "";
-            anim.cancel();
-          };
-          onRevealRef.current?.();
+            activeAnim?.cancel();
+            const anim = el.animate(buildKeyframes(enteringFromTop), {
+              duration: variant === "clip-arch" ? 850 : 750,
+              delay: enteringFromTop ? Math.min(delayMs, 160) : delayMs,
+              easing: "cubic-bezier(0.19, 1, 0.22, 1)",
+              fill: "both",
+            });
+            activeAnim = anim;
+            hasRevealed = true;
+
+            anim.onfinish = () => {
+              if (activeAnim === anim) {
+                el.style.opacity = "";
+                anim.cancel();
+                activeAnim = null;
+              }
+            };
+            onRevealRef.current?.();
+          } else if (repeat) {
+            const b = entry.boundingClientRect;
+            const vhNow = window.innerHeight || 800;
+            lastOutsideEdge = b.top + b.height / 2 < vhNow / 2 ? "top" : "bottom";
+            activeAnim?.cancel();
+            activeAnim = null;
+            if (variant !== "clip-arch") {
+              el.style.opacity = "0";
+            }
+            if (hasRevealed) {
+              hasRevealed = false;
+              onExitRef.current?.();
+            }
+          }
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -20px 0px" }
+      { threshold: [0, 0.06] }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
-  }, [variant, delayMs]);
+    return () => {
+      observer.disconnect();
+      activeAnim?.cancel();
+      el.style.opacity = "";
+    };
+  }, [variant, delayMs, repeat]);
 
   return (
     <div
