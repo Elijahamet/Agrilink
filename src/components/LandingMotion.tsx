@@ -254,14 +254,22 @@ export function RevealOnScroll({
 interface Tilt3DProps {
   children: React.ReactNode;
   maxDeg?: number;
+  elevatePx?: number;
+  sheen?: boolean;
   className?: string;
 }
 
 /**
  * Lightweight 3D perspective card tilt driven by pointer coordinates
- * on desktop fine pointers. Keeps touch scrolling zero-overhead.
+ * on desktop fine pointers with optional specular sheen & Z lift.
  */
-export function Tilt3D({ children, maxDeg = 6, className = "" }: Tilt3DProps) {
+export function Tilt3D({
+  children,
+  maxDeg = 6,
+  elevatePx = 10,
+  sheen = true,
+  className = "",
+}: Tilt3DProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -269,12 +277,19 @@ export function Tilt3D({ children, maxDeg = 6, className = "" }: Tilt3DProps) {
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    const px = nx - 0.5;
+    const py = ny - 0.5;
     const rx = (-py * maxDeg * 2).toFixed(2);
     const ry = (px * maxDeg * 2).toFixed(2);
     el.style.setProperty("--rx", `${rx}deg`);
     el.style.setProperty("--ry", `${ry}deg`);
+    el.style.setProperty("--tz", `${elevatePx}px`);
+    if (sheen) {
+      el.style.setProperty("--glare-x", `${(nx * 100).toFixed(1)}%`);
+      el.style.setProperty("--glare-y", `${(ny * 100).toFixed(1)}%`);
+    }
   };
 
   const handlePointerLeave = () => {
@@ -282,6 +297,11 @@ export function Tilt3D({ children, maxDeg = 6, className = "" }: Tilt3DProps) {
     if (!el) return;
     el.style.setProperty("--rx", "0deg");
     el.style.setProperty("--ry", "0deg");
+    el.style.setProperty("--tz", "0px");
+    if (sheen) {
+      el.style.setProperty("--glare-x", "50%");
+      el.style.setProperty("--glare-y", "50%");
+    }
   };
 
   return (
@@ -289,7 +309,7 @@ export function Tilt3D({ children, maxDeg = 6, className = "" }: Tilt3DProps) {
       ref={ref}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`ag-tilt-card ${className}`}
+      className={`ag-tilt-card ${sheen ? "ag-sheen-card" : ""} ${className}`}
     >
       {children}
     </div>
