@@ -28,6 +28,7 @@ export function ThreeStepJourney({ steps }: ThreeStepJourneyProps) {
   const truckRef = useRef<HTMLDivElement>(null);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
   const mobileTruckRef = useRef<HTMLDivElement>(null);
+  const routePlaneRef = useRef<HTMLDivElement>(null);
 
   const [arrivedIndex, setArrivedIndex] = useState(-1);
   const arrivedRef = useRef(-1);
@@ -83,6 +84,13 @@ export function ThreeStepJourney({ steps }: ThreeStepJourneyProps) {
         truck.style.opacity = progress > 0.02 ? "1" : "0.75";
       }
 
+      if (routePlaneRef.current) {
+        const tilt = 16 - progress * 24;
+        routePlaneRef.current.style.transform = `perspective(1100px) rotateX(${tilt.toFixed(
+          1
+        )}deg)`;
+      }
+
       // Mobile vertical rail
       if (mobileTrackRef.current) {
         mobileTrackRef.current.style.transform = `scaleY(${progress})`;
@@ -121,8 +129,9 @@ export function ThreeStepJourney({ steps }: ThreeStepJourneyProps) {
     <div ref={sectionRef} className="relative">
       {/* Desktop horizontal curved dotted route */}
       <div
+        ref={routePlaneRef}
         aria-hidden="true"
-        className="relative mb-3 hidden h-[56px] w-full select-none md:block"
+        className="ag-preserve-3d relative mb-3 hidden h-[56px] w-full select-none transition-transform duration-150 ease-out md:block"
       >
         <svg
           viewBox="0 0 1000 56"
