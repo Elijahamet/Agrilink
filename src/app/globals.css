@@ -728,6 +728,27 @@ body {
   }
 }
 
+/* Keep mobile scrolling smooth with lighter 3D GPU compositor usage */
+@media (max-width: 639px) {
+  .ag-marquee-card-3d,
+  .ag-tilt-card,
+  .ag-scroll-depth-track {
+    will-change: auto;
+  }
+  .ag-depth-12 {
+    transform: translateZ(6px);
+  }
+  .ag-depth-20 {
+    transform: translateZ(10px);
+  }
+  .ag-depth-32 {
+    transform: translateZ(16px);
+  }
+  .ag-depth-48 {
+    transform: translateZ(24px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -775,5 +796,8 @@ body {
   }
   .ag-sheen-card::after {
     display: none !important;
+  }
+  .ag-preserve-3d {
+    transition-duration: 0.01ms !important;
   }
 }
