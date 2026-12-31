@@ -2,7 +2,6 @@
 
 A direct farm-to-market produce exchange connecting verified smallholder cooperatives and market buyers across Ghana with standardized crate weights, 4-digit pickup PIN verification, Mobile Money settlement tracking, and weather-informed harvest planning.
 
----
 
 ## Tech Stack
 
