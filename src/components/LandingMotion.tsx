@@ -9,30 +9,46 @@ function prefersReducedMotion(): boolean {
 
 interface RevealOnScrollProps {
   children: React.ReactNode;
-  variant?: "fade-up" | "sprout" | "slide-left" | "clip-arch" | "flip-up";
+  variant?:
+    | "fade-up"
+    | "sprout"
+    | "slide-left"
+    | "clip-arch"
+    | "flip-up"
+    | "tilt-in"
+    | "depth-pop";
   delayMs?: number;
   className?: string;
+  repeat?: boolean;
   onReveal?: () => void;
+  onExit?: () => void;
 }
 
 /**
  * Progressively animates elements when entering the viewport while keeping
  * initial SSR/no-JS HTML completely visible (opacity: 1).
- * Uses Solare-inspired exponential ease curves, 3D tilt reveals, and clip-path apertures.
+ * Supports bi-directional scroll replay plus Solare-inspired 3D perspective reveals.
  */
 export function RevealOnScroll({
   children,
   variant = "fade-up",
   delayMs = 0,
   className = "",
+  repeat = true,
   onReveal,
+  onExit,
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
   const onRevealRef = useRef(onReveal);
+  const onExitRef = useRef(onExit);
 
   useEffect(() => {
     onRevealRef.current = onReveal;
   }, [onReveal]);
+
+  useEffect(() => {
+    onExitRef.current = onExit;
+  }, [onExit]);
 
   useEffect(() => {
     const el = ref.current;
@@ -80,6 +96,32 @@ export function RevealOnScroll({
                 "perspective(1100px) rotateX(0deg) translate3d(0, 0, 0)",
             },
           ]
+        : variant === "tilt-in"
+        ? [
+            {
+              opacity: 0,
+              transform:
+                "perspective(1200px) rotateY(-14deg) rotateX(10deg) translate3d(-16px, 22px, -36px)",
+            },
+            {
+              opacity: 1,
+              transform:
+                "perspective(1200px) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0)",
+            },
+          ]
+        : variant === "depth-pop"
+        ? [
+            {
+              opacity: 0,
+              transform:
+                "perspective(1200px) translate3d(0, 24px, -90px) scale(0.92) rotateX(10deg)",
+            },
+            {
+              opacity: 1,
+              transform:
+                "perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg)",
+            },
+          ]
         : variant === "sprout"
         ? [
             { opacity: 0, transform: "translateY(22px) scale(0.96)" },
@@ -125,8 +167,9 @@ export function RevealOnScroll({
   return (
     <div
       ref={ref}
+      data-ag-repeat={repeat ? "true" : "false"}
       style={
-        variant === "sprout" || variant === "flip-up"
+        variant === "sprout" || variant === "flip-up" || variant === "tilt-in" || variant === "depth-pop"
           ? { transformOrigin: "bottom center" }
           : undefined
       }
