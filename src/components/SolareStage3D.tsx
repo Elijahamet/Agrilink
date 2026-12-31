@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Rotate3d, ShieldCheck } from "lucide-react";
 import { RevealOnScroll } from "@/components/LandingMotion";
@@ -13,8 +13,61 @@ import { RevealOnScroll } from "@/components/LandingMotion";
  *    hover or tap to reveal the Ghanaian cooperative harvest sanctuary.
  */
 export function SolareStage3D() {
+  const sectionRef = useRef<HTMLElement>(null);
   const orbitRef = useRef<HTMLDivElement>(null);
+  const centerOrbRef = useRef<HTMLDivElement>(null);
+  const archScrollRef = useRef<HTMLDivElement>(null);
   const [archFlipped, setArchFlipped] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let rafId = 0;
+
+    const updateScroll3D = () => {
+      rafId = 0;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const center = rect.top + rect.height / 2;
+      const offset = Math.max(-1, Math.min(1, (center - vh / 2) / (vh * 0.85)));
+      const centeredness = 1 - Math.abs(offset);
+
+      if (orbitRef.current) {
+        orbitRef.current.style.setProperty("--srx", `${(offset * 14).toFixed(2)}deg`);
+        orbitRef.current.style.setProperty("--srz", `${(-offset * 9).toFixed(2)}deg`);
+      }
+      if (centerOrbRef.current) {
+        const z = 36 + centeredness * 26;
+        centerOrbRef.current.style.transform = `translate3d(0, 0, ${z.toFixed(1)}px)`;
+      }
+      if (archScrollRef.current) {
+        archScrollRef.current.style.setProperty(
+          "--arch-srx",
+          `${(-offset * 6).toFixed(2)}deg`
+        );
+        archScrollRef.current.style.setProperty(
+          "--arch-sry",
+          `${(offset * 7).toFixed(2)}deg`
+        );
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateScroll3D);
+    };
+
+    updateScroll3D();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const handleOrbitMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
@@ -42,6 +95,7 @@ export function SolareStage3D() {
 
   return (
     <section
+      ref={sectionRef}
       id="sanctuary-3d"
       className="mx-auto w-full max-w-[1280px] overflow-hidden px-4 py-12 sm:px-6 sm:py-16"
     >
@@ -86,8 +140,8 @@ export function SolareStage3D() {
               ref={orbitRef}
               style={{
                 transform:
-                  "rotateX(var(--orx, 12deg)) rotateY(var(--ory, 0deg))",
-                transition: "transform 0.7s cubic-bezier(0.19, 1, 0.22, 1)",
+                  "rotateX(calc(var(--orx, 14deg) + var(--srx, 0deg))) rotateY(var(--ory, 0deg)) rotateZ(var(--srz, 0deg))",
+                transition: "transform 0.55s cubic-bezier(0.19, 1, 0.22, 1)",
               }}
               className="ag-preserve-3d relative flex aspect-square w-full max-w-[330px] items-center justify-center sm:max-w-[470px]"
             >
@@ -202,8 +256,9 @@ export function SolareStage3D() {
 
               {/* Floating 3D Sun / Emerald Centerpiece elevated on Z axis */}
               <div
-                style={{ transform: "translateZ(42px)" }}
-                className="pointer-events-none absolute flex size-[110px] flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#00652c] via-[#005223] to-[#1a1c19] p-3 text-center text-white shadow-[0_20px_42px_rgba(0,101,44,0.34)] ring-8 ring-[#e4f5ea]/90 sm:size-[138px]"
+                ref={centerOrbRef}
+                style={{ transform: "translate3d(0, 0, 42px)" }}
+                className="pointer-events-none absolute flex size-[110px] flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#00652c] via-[#005223] to-[#1a1c19] p-3 text-center text-white shadow-[0_20px_42px_rgba(0,101,44,0.34)] ring-8 ring-[#e4f5ea]/90 transition-transform duration-300 ease-out sm:size-[138px]"
               >
                 <img
                   src="/assets/figma/99c2f18bc8660db2.svg"
@@ -228,9 +283,15 @@ export function SolareStage3D() {
           className="lg:col-span-5"
         >
           <div
+            ref={archScrollRef}
             onMouseEnter={() => setArchFlipped(true)}
             onMouseLeave={() => setArchFlipped(false)}
-            className="ag-perspective-1200 mx-auto w-full max-w-[400px]"
+            style={{
+              transform:
+                "perspective(1200px) rotateX(var(--arch-srx, 0deg)) rotateY(var(--arch-sry, 0deg))",
+              transition: "transform 0.45s cubic-bezier(0.19, 1, 0.22, 1)",
+            }}
+            className="ag-preserve-3d mx-auto w-full max-w-[400px]"
           >
             <div
               onClick={() => setArchFlipped((f) => !f)}
