@@ -1249,7 +1249,7 @@ export default function HomePage() {
               </ScrollDepth3D>
 
               {/* Real Ghanaian Agriculture Corridor Gallery */}
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="ag-perspective-1200 mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {[
                   {
                     src: "/images/farmer-portrait.png",
@@ -1269,23 +1269,33 @@ export default function HomePage() {
                 ].map((photo, idx) => (
                   <RevealOnScroll
                     key={photo.label}
-                    variant="sprout"
+                    variant="tilt-in"
                     delayMs={idx * 90}
                   >
-                    <div className="group relative h-[155px] overflow-hidden rounded-[20px] shadow-xs sm:h-[175px]">
-                      <img
-                        src={photo.src}
-                        alt={photo.label}
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent transition-opacity duration-300 group-hover:from-black/85" />
-                      <div className="absolute bottom-3 left-3.5 right-3.5 text-left transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
-                        <p className="font-display text-[15px] font-bold text-white">
-                          {photo.label}
-                        </p>
-                        <p className="text-[11px] text-[#c4edc6]">{photo.cap}</p>
+                    <Tilt3D
+                      maxDeg={8}
+                      elevatePx={12}
+                      className="rounded-[20px]"
+                    >
+                      <div className="ag-preserve-3d group relative h-[155px] rounded-[20px] shadow-md sm:h-[175px]">
+                        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[20px]">
+                          <img
+                            src={photo.src}
+                            alt={photo.label}
+                            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent transition-opacity duration-300 group-hover:from-black/85" />
+                        </div>
+                        <div className="ag-depth-20 pointer-events-none absolute bottom-3 left-3.5 right-3.5 text-left transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
+                          <p className="font-display text-[15px] font-bold text-white drop-shadow-xs">
+                            {photo.label}
+                          </p>
+                          <p className="text-[11px] text-[#c4edc6] drop-shadow-xs">
+                            {photo.cap}
+                          </p>
+                        </div>
                       </div>
-                    </div>
+                    </Tilt3D>
                   </RevealOnScroll>
                 ))}
               </div>
