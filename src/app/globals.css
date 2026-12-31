@@ -548,12 +548,50 @@ body {
 }
 
 /* 3D Perspective Card & Arch Flip Utilities */
+.ag-perspective-800 {
+  perspective: 800px;
+}
+
 .ag-perspective-1200 {
   perspective: 1200px;
 }
 
+.ag-perspective-1600 {
+  perspective: 1600px;
+}
+
 .ag-preserve-3d {
   transform-style: preserve-3d;
+}
+
+.ag-depth-12 {
+  transform: translateZ(12px);
+}
+
+.ag-depth-20 {
+  transform: translateZ(20px);
+}
+
+.ag-depth-32 {
+  transform: translateZ(32px);
+}
+
+.ag-depth-48 {
+  transform: translateZ(48px);
+}
+
+.ag-marquee-card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.55s var(--solare-ease),
+    box-shadow 0.55s var(--solare-ease);
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .ag-marquee-card-3d:hover {
+    transform: perspective(900px) rotateX(6deg) rotateY(-5deg) translate3d(0, -6px, 14px);
+    box-shadow: 0 18px 34px rgba(13, 34, 22, 0.14);
+  }
 }
 
 .ag-backface-hidden {
@@ -675,5 +713,14 @@ body {
     animation: none !important;
     clip-path: none !important;
     stroke-dashoffset: 0 !important;
+  }
+  .ag-marquee-card-3d,
+  .ag-tilt-card,
+  .ag-depth-12,
+  .ag-depth-20,
+  .ag-depth-32,
+  .ag-depth-48 {
+    transform: none !important;
+    transition: none !important;
   }
 }
