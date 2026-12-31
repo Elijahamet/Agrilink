@@ -12,7 +12,6 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
-import { AgrilinkLogo } from "@/components/AgrilinkLogo";
 import { useAgrilink } from "@/components/AgrilinkStore";
 import { ListingDetailModal } from "@/components/ListingDetailModal";
 import { QuickOrderModal } from "@/components/QuickOrderModal";
@@ -68,56 +67,13 @@ export default function PublicProducePage() {
 
   return (
     <div className="min-h-screen w-full bg-[#f4f4ef] text-[#1a1c19]">
-      {/* Standalone Top Header — NO Workspace Sidebar */}
-      <header className="sticky top-0 z-30 border-b border-[#becabc]/60 bg-[#f4f4ef]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[64px] max-w-[1280px] items-center justify-between gap-2 px-4 sm:h-[76px] sm:px-6">
-          <div className="flex items-center gap-3">
-            <AgrilinkLogo variant="dark" />
-
-            <Link
-              href="/"
-              className="hidden items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#3f493f] transition-colors hover:bg-[#e4f5ea] sm:inline-flex"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Home</span>
-            </Link>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            {isSignedIn && authRole ? (
-              <Link
-                href={`/${authRole}`}
-                className="rounded-full bg-[#00652c] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#005223] sm:px-5 sm:text-[13px]"
-              >
-                Open Workspace
-              </Link>
-            ) : (
-              <>
-                <Link
-                  href="/login?role=buyer"
-                  className="rounded-full px-3.5 py-2 text-[12px] font-semibold text-[#1a1c19] transition-colors hover:bg-white sm:px-4 sm:text-[13px]"
-                >
-                  Log in
-                </Link>
-                <Link
-                  href="/signup?role=buyer"
-                  className="rounded-full bg-[#00652c] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#005223] sm:px-5 sm:text-[13px]"
-                >
-                  Create account
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
-      </header>
-
-      {/* Only the Produce Listings (No Side Navigation Bar) */}
-      <main className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-12">
+      {/* Only the Produce Listings (No Top or Side Navigation Bar) */}
+      <main className="mx-auto w-full max-w-[1280px] px-4 py-7 sm:px-6 sm:py-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <Link
               href="/"
-              className="mb-3 inline-flex items-center gap-1 text-[12px] font-semibold text-[#00652c] hover:underline sm:hidden"
+              className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#00652c] shadow-xs transition-colors hover:bg-[#e4f5ea]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to Home</span>
@@ -132,6 +88,15 @@ export default function PublicProducePage() {
                 "View-only mode — create a free account before reserving crates or paying."}
             </p>
           </div>
+
+          {isSignedIn && authRole && (
+            <Link
+              href={`/${authRole}`}
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#00652c] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#005223]"
+            >
+              Open Workspace
+            </Link>
+          )}
         </div>
 
         {/* Guest View-Only Notice Banner */}
@@ -146,17 +111,25 @@ export default function PublicProducePage() {
                   View-only produce browsing
                 </p>
                 <p className="text-[12px] text-[#3f493f]">
-                  Sign up for free to reserve crates, generate 4-digit pickup
-                  PINs, and pay via MoMo.
+                  Sign in or sign up for free to reserve crates, generate
+                  4-digit pickup PINs, and pay via MoMo.
                 </p>
               </div>
             </div>
-            <Link
-              href="/signup?role=buyer"
-              className="shrink-0 rounded-full bg-[#00652c] px-5 py-2 text-center text-[13px] font-semibold text-white transition-colors hover:bg-[#005223]"
-            >
-              Create free account
-            </Link>
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <Link
+                href="/login?role=buyer"
+                className="rounded-full border border-[#1a1c19]/20 bg-white px-4 py-2 text-center text-[13px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea]"
+              >
+                Log in
+              </Link>
+              <Link
+                href="/signup?role=buyer"
+                className="rounded-full bg-[#00652c] px-5 py-2 text-center text-[13px] font-semibold text-white transition-colors hover:bg-[#005223]"
+              >
+                Create free account
+              </Link>
+            </div>
           </div>
         )}
 

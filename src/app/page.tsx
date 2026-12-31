@@ -1689,7 +1689,7 @@ export default function HomePage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="rounded-full bg-[#c4edc6] px-3 py-1 text-[11px] font-semibold text-[#00652c]">
-                  {authRole ? "Order Request" : "View-Only Listing"}
+                  {authRole === "buyer" ? "Order Request" : "View-Only Listing"}
                 </span>
                 <h3 className="mt-2 font-display text-[22px] font-bold text-[#1a1c19]">
                   {activeRequest.name}
@@ -1708,7 +1708,7 @@ export default function HomePage() {
               </button>
             </div>
 
-            {!authRole ? (
+            {authRole !== "buyer" ? (
               <div className="mt-5 flex flex-col gap-4">
                 <div className="flex items-center justify-between rounded-[14px] bg-[#f4f4ef] p-3.5">
                   <span className="text-[13px] text-[#3f493f]">
@@ -1722,28 +1722,41 @@ export default function HomePage() {
                   <Lock className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#00652c]" />
                   <div>
                     <p className="text-[14px] font-semibold text-[#1a1c19]">
-                      Create an account to complete transactions
+                      {authRole
+                        ? "Buyer account required for transactions"
+                        : "Create an account to complete transactions"}
                     </p>
                     <p className="mt-1 text-[13px] leading-relaxed text-[#3f493f]">
-                      You can inspect produce lots, weights, and farm-gate pricing
-                      in view-only mode. Sign up or log in to reserve crates and
-                      unlock handover PINs.
+                      {authRole
+                        ? "Signed-in farmer or administrator accounts cannot submit buyer purchase requests directly. Open your workspace or switch to a Buyer account."
+                        : "You can inspect produce lots, weights, and farm-gate pricing in view-only mode. Sign up or log in to reserve crates and unlock handover PINs."}
                     </p>
                   </div>
                 </div>
                 <div className="flex flex-col gap-2.5 sm:flex-row">
-                  <Link
-                    href="/signup?role=buyer"
-                    className="flex-1 rounded-full bg-[#00652c] py-3 text-center text-[14px] font-semibold text-white transition-colors hover:bg-[#005223]"
-                  >
-                    Create account
-                  </Link>
-                  <Link
-                    href="/login?role=buyer"
-                    className="flex-1 rounded-full border border-[#becabc] bg-white py-3 text-center text-[14px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea]"
-                  >
-                    Log in
-                  </Link>
+                  {authRole ? (
+                    <Link
+                      href={`/${authRole}`}
+                      className="flex-1 rounded-full bg-[#00652c] py-3 text-center text-[14px] font-semibold text-white transition-colors hover:bg-[#005223]"
+                    >
+                      Open Workspace
+                    </Link>
+                  ) : (
+                    <>
+                      <Link
+                        href="/signup?role=buyer"
+                        className="flex-1 rounded-full bg-[#00652c] py-3 text-center text-[14px] font-semibold text-white transition-colors hover:bg-[#005223]"
+                      >
+                        Create account
+                      </Link>
+                      <Link
+                        href="/login?role=buyer"
+                        className="flex-1 rounded-full border border-[#becabc] bg-white py-3 text-center text-[14px] font-semibold text-[#1a1c19] transition-colors hover:bg-[#e4f5ea]"
+                      >
+                        Log in
+                      </Link>
+                    </>
+                  )}
                 </div>
               </div>
             ) : requestSubmitted ? (

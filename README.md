@@ -15,7 +15,7 @@ A direct farm-to-market produce exchange connecting verified smallholder coopera
 
 ### Public & Authentication
 - `/` — Landing page featuring a pointer-tracked and scroll-tilted 3D split hero pass stack with an arched sunlit backdrop and Z-floating PIN seal, dual-row 3D marquee, `SolareStage3D` concentric orbital typography rings and 3D flip-to-reveal arch showcase, pointer-tilted `#features` and `#portals` cards, bi-directional scroll-driven 3-step journey (`ThreeStepJourney`), 3D `#regional-weather` gallery and weather cards, interactive `#faq` flip-up accordion, `Tilt3D` Monday digest signup, 3D CTA/footer reveals, and view-only/authenticated Quick Order modal.
-- `/produce` — Standalone public Produce Market view with no workspace side navigation bar; supports category filters and search in view-only mode for guests and requires account creation or login before completing transactions.
+- `/produce` — Standalone public Produce Market view with no top or side navigation bar; supports category filters and search in view-only mode for guests and requires account creation or login before completing transactions.
 - `/login` — Split sign-in portal with `Farmer` and `Buyer` role switching and password visibility toggle.
 - `/signup` — 2-step onboarding flow (`Step 1` account & role selection, `Step 2` farmer cooperative or buyer sourcing setup persisted directly into active profile state).
 

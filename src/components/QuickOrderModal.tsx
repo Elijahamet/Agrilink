@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, X } from "lucide-react";
+import { CheckCircle2, Lock, X } from "lucide-react";
 import { BuyerOrderItem, HarvestItem } from "@/data/agrilink";
 import { useAgrilink } from "@/components/AgrilinkStore";
 
@@ -12,13 +12,14 @@ interface QuickOrderModalProps {
 }
 
 export function QuickOrderModal({ item, onClose }: QuickOrderModalProps) {
-  const { placeQuickOrder } = useAgrilink();
+  const { authRole, placeQuickOrder } = useAgrilink();
   const [crates, setCrates] = useState(5);
   const [selectedSlot, setSelectedSlot] = useState("");
   const [placedOrder, setPlacedOrder] = useState<BuyerOrderItem | null>(null);
 
   if (!item) return null;
 
+  const isBuyer = authRole === "buyer";
   const availableSlots =
     item.pickupSlots && item.pickupSlots.length > 0
       ? item.pickupSlots
@@ -30,6 +31,7 @@ export function QuickOrderModal({ item, onClose }: QuickOrderModalProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isBuyer) return;
     const order = placeQuickOrder(item, safeCrates, activeSlot);
     setPlacedOrder(order);
   };
@@ -66,7 +68,50 @@ export function QuickOrderModal({ item, onClose }: QuickOrderModalProps) {
           </button>
         </div>
 
-        {placedOrder ? (
+        {!isBuyer ? (
+          <div className="mt-5 space-y-4">
+            <div className="flex items-start gap-3 rounded-[16px] bg-[#e4f5ea] p-4">
+              <Lock className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#00652c]" />
+              <div>
+                <p className="text-[14px] font-semibold text-[#1a1c19]">
+                  {authRole
+                    ? "Buyer account required for orders"
+                    : "Sign in to place orders"}
+                </p>
+                <p className="mt-1 text-[13px] leading-relaxed text-[#3f493f]">
+                  {authRole
+                    ? "Switch out of your current workspace and sign into a Buyer account to complete purchases."
+                    : "Create an account or log in as a buyer before reserving produce crates or making payments."}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              {authRole ? (
+                <Link
+                  href={`/${authRole}`}
+                  className="flex-1 rounded-full bg-[#00652c] py-2.5 text-center text-[13px] font-semibold text-white hover:bg-[#005223]"
+                >
+                  Open Workspace
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    href="/signup?role=buyer"
+                    className="flex-1 rounded-full bg-[#00652c] py-2.5 text-center text-[13px] font-semibold text-white hover:bg-[#005223]"
+                  >
+                    Create account
+                  </Link>
+                  <Link
+                    href="/login?role=buyer"
+                    className="flex-1 rounded-full border border-[#becabc] bg-white py-2.5 text-center text-[13px] font-semibold text-[#1a1c19] hover:bg-[#e4f5ea]"
+                  >
+                    Log in
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+        ) : placedOrder ? (
           <div className="animate-ag-card-pop mt-5 space-y-4 rounded-[18px] bg-[#c4edc6] p-4 text-[#1a1c19]">
             <div className="flex items-center gap-2 text-[#00652c]">
               <CheckCircle2 className="h-5 w-5" />
