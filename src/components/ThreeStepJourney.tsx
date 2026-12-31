@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import { RevealOnScroll } from "@/components/LandingMotion";
+import { RevealOnScroll, Tilt3D } from "@/components/LandingMotion";
 
 export interface FlowStepItem {
   title: string;
@@ -269,35 +269,42 @@ export function ThreeStepJourney({ steps }: ThreeStepJourneyProps) {
                 ? "text-[#c5430f]"
                 : "text-[#496d4d]";
             return (
-              <RevealOnScroll key={step.title} delayMs={idx * 90} className="h-full">
-                <article className="group flex h-full flex-col justify-between gap-4 rounded-[22px] bg-white p-6 shadow-[0_2px_10px_rgba(13,34,22,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(13,34,22,0.08)] sm:p-7">
-                  <div>
-                    <div className="mb-4 flex items-center justify-between">
-                      <span
-                        className={`font-display text-[36px] font-extrabold leading-none ${numberColor} ${
-                          arrived ? "animate-ag-step-pop" : ""
-                        }`}
-                      >
-                        {idx + 1}
-                      </span>
-                      <div
-                        className={`flex size-10 items-center justify-center rounded-[12px] transition-transform duration-300 group-hover:scale-105 ${
-                          step.accent === "terracotta"
-                            ? "bg-[#c5430f] text-white"
-                            : "bg-[#c4edc6] text-[#00652c]"
-                        } ${arrived ? "animate-ag-step-pop" : ""}`}
-                      >
-                        <StepIcon className="h-5 w-5" strokeWidth={2.1} />
+              <RevealOnScroll
+                key={step.title}
+                variant="tilt-in"
+                delayMs={idx * 90}
+                className="h-full"
+              >
+                <Tilt3D maxDeg={6} className="h-full rounded-[22px]">
+                  <article className="ag-preserve-3d group flex h-full flex-col justify-between gap-4 rounded-[22px] bg-white p-6 shadow-[0_2px_10px_rgba(13,34,22,0.04)] transition-all duration-300 hover:shadow-[0_18px_36px_rgba(13,34,22,0.1)] sm:p-7">
+                    <div className="ag-preserve-3d">
+                      <div className="ag-preserve-3d ag-depth-20 mb-4 flex items-center justify-between">
+                        <span
+                          className={`font-display text-[36px] font-extrabold leading-none ${numberColor} ${
+                            arrived ? "animate-ag-step-pop" : ""
+                          }`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <div
+                          className={`flex size-10 items-center justify-center rounded-[12px] shadow-xs transition-transform duration-300 group-hover:scale-110 ${
+                            step.accent === "terracotta"
+                              ? "bg-[#c5430f] text-white"
+                              : "bg-[#c4edc6] text-[#00652c]"
+                          } ${arrived ? "animate-ag-step-pop" : ""}`}
+                        >
+                          <StepIcon className="h-5 w-5" strokeWidth={2.1} />
+                        </div>
                       </div>
+                      <h3 className="ag-depth-12 font-display text-[20px] font-bold leading-[26px] text-[#1a1c19]">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 text-[14px] leading-[21px] text-[#3f493f]">
+                        {step.description}
+                      </p>
                     </div>
-                    <h3 className="font-display text-[20px] font-bold leading-[26px] text-[#1a1c19]">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-[21px] text-[#3f493f]">
-                      {step.description}
-                    </p>
-                  </div>
-                </article>
+                  </article>
+                </Tilt3D>
               </RevealOnScroll>
             );
           })}
