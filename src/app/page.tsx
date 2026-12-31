@@ -1428,33 +1428,42 @@ export default function HomePage() {
 
           {/* Right 5 cols: Harvest Digest Card (Page 2 Say Hi Inspiration in Mint/Terracotta) */}
           <RevealOnScroll
-            variant="slide-left"
+            variant="tilt-in"
             delayMs={100}
             className="lg:col-span-5"
           >
-            <div className="relative overflow-hidden rounded-[24px] bg-[#c4edc6] p-5 text-[#1a1c19] shadow-[0_8px_24px_rgba(13,34,22,0.06)] transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(13,34,22,0.1)] sm:rounded-[26px] sm:p-8">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 22 22"
-                fill="none"
-                className="animate-ag-leaf-drift pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 text-[#00652c] opacity-[0.07]"
-              >
-                <path
-                  d="M10.3 20.1C7.2 19.7 2.8 17 2.8 12.8c0-4.2 3.8-7.4 15.4-8 .3 6.2-.5 10.6-2.5 13-1.4 1.6-3.3 2.3-5.4 2.3Z"
-                  fill="currentColor"
-                />
-              </svg>
+            <Tilt3D
+              maxDeg={5}
+              elevatePx={10}
+              className="rounded-[24px] sm:rounded-[26px]"
+            >
+              <div className="ag-preserve-3d relative rounded-[24px] bg-[#c4edc6] p-5 text-[#1a1c19] shadow-[0_8px_24px_rgba(13,34,22,0.06)] transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(13,34,22,0.12)] sm:rounded-[26px] sm:p-8">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] sm:rounded-[26px]"
+                >
+                  <svg
+                    viewBox="0 0 22 22"
+                    fill="none"
+                    className="animate-ag-leaf-drift pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 text-[#00652c] opacity-[0.07]"
+                  >
+                    <path
+                      d="M10.3 20.1C7.2 19.7 2.8 17 2.8 12.8c0-4.2 3.8-7.4 15.4-8 .3 6.2-.5 10.6-2.5 13-1.4 1.6-3.3 2.3-5.4 2.3Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </div>
 
-              <h3 className="relative z-10 font-display text-[24px] font-extrabold leading-tight text-[#1a1c19] sm:text-[26px]">
-                Still curious? Get our Monday digest.
-              </h3>
-              <p className="relative z-10 mt-2 text-[14px] leading-[20px] text-[#3f493f]">
-                Weekly regional crate prices and early storm notices straight to
-                your inbox.
-              </p>
+                <h3 className="ag-depth-12 relative z-10 font-display text-[24px] font-extrabold leading-tight text-[#1a1c19] sm:text-[26px]">
+                  Still curious? Get our Monday digest.
+                </h3>
+                <p className="ag-depth-12 relative z-10 mt-2 text-[14px] leading-[20px] text-[#3f493f]">
+                  Weekly regional crate prices and early storm notices straight to
+                  your inbox.
+                </p>
 
               {subscribed ? (
-                <div className="animate-ag-card-pop relative z-10 mt-6 rounded-[18px] bg-[#00652c] p-5 text-white">
+                <div className="ag-depth-20 animate-ag-card-pop relative z-10 mt-6 rounded-[18px] bg-[#00652c] p-5 text-white shadow-md">
                   <div className="flex items-center gap-3">
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#c4edc6] text-[#00652c]">
                       <svg
@@ -1493,9 +1502,9 @@ export default function HomePage() {
               ) : (
                 <form
                   onSubmit={handleSubscribe}
-                  className="relative z-10 mt-6 space-y-3.5"
+                  className="ag-preserve-3d relative z-10 mt-6 space-y-3.5"
                 >
-                  <label className="flex flex-col gap-1">
+                  <label className="ag-depth-12 flex flex-col gap-1">
                     <span className="text-[12px] font-semibold text-[#1a1c19]">
                       Your name or farm
                     </span>
@@ -1507,7 +1516,7 @@ export default function HomePage() {
                       className="w-full rounded-[14px] border border-[#1a1c19] bg-white px-4 py-2.5 text-[14px] text-[#1a1c19] transition-shadow focus:outline-none focus:ring-2 focus:ring-[#00652c]"
                     />
                   </label>
-                  <label className="flex flex-col gap-1">
+                  <label className="ag-depth-12 flex flex-col gap-1">
                     <span className="text-[12px] font-semibold text-[#1a1c19]">
                       Email address
                     </span>
@@ -1522,13 +1531,14 @@ export default function HomePage() {
                   </label>
                   <button
                     type="submit"
-                    className="mt-1 w-full rounded-full bg-[#00652c] py-3 text-[14px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005223] active:scale-[0.98]"
+                    className="ag-depth-20 mt-1 w-full rounded-full bg-[#00652c] py-3 text-[14px] font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005223] active:scale-[0.98]"
                   >
                     Send &amp; subscribe
                   </button>
                 </form>
               )}
-            </div>
+              </div>
+            </Tilt3D>
           </RevealOnScroll>
         </section>
 
