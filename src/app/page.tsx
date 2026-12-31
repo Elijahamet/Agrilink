@@ -1373,22 +1373,27 @@ export default function HomePage() {
           className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-start gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12"
         >
           {/* Left 7 cols: Interactive FAQ Accordion */}
-          <RevealOnScroll className="lg:col-span-7">
-            <div>
+          <div className="lg:col-span-7">
+            <RevealOnScroll variant="flip-up">
               <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-[#1a1c19] sm:text-[40px] sm:leading-[46px]">
                 Got questions?
               </h2>
+            </RevealOnScroll>
 
-              <div className="mt-6 flex flex-col gap-3">
-                {FAQ_ITEMS.map((item, idx) => {
-                  const isOpen = openFaq === idx;
-                  return (
+            <div className="ag-perspective-1200 mt-6 flex flex-col gap-3">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <RevealOnScroll
+                    key={item.q}
+                    variant="flip-up"
+                    delayMs={idx * 55}
+                  >
                     <div
-                      key={item.q}
                       className={`overflow-hidden rounded-[18px] border bg-white transition-all duration-300 ${
                         isOpen
-                          ? "border-[#00652c]/35 shadow-[0_6px_18px_rgba(13,34,22,0.06)]"
-                          : "border-transparent shadow-[0_2px_8px_rgba(13,34,22,0.04)]"
+                          ? "border-[#00652c]/35 shadow-[0_10px_24px_rgba(13,34,22,0.08)]"
+                          : "border-transparent shadow-[0_2px_8px_rgba(13,34,22,0.04)] hover:border-[#00652c]/20"
                       }`}
                     >
                       <button
@@ -1420,11 +1425,11 @@ export default function HomePage() {
                         </div>
                       </div>
                     </div>
-                  );
-                })}
-              </div>
+                  </RevealOnScroll>
+                );
+              })}
             </div>
-          </RevealOnScroll>
+          </div>
 
           {/* Right 5 cols: Harvest Digest Card (Page 2 Say Hi Inspiration in Mint/Terracotta) */}
           <RevealOnScroll
