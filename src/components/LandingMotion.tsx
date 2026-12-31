@@ -9,7 +9,7 @@ function prefersReducedMotion(): boolean {
 
 interface RevealOnScrollProps {
   children: React.ReactNode;
-  variant?: "fade-up" | "sprout" | "slide-left" | "clip-arch";
+  variant?: "fade-up" | "sprout" | "slide-left" | "clip-arch" | "flip-up";
   delayMs?: number;
   className?: string;
   onReveal?: () => void;
@@ -18,7 +18,7 @@ interface RevealOnScrollProps {
 /**
  * Progressively animates elements when entering the viewport while keeping
  * initial SSR/no-JS HTML completely visible (opacity: 1).
- * Uses Solare-inspired exponential ease curves and aperture clip-paths.
+ * Uses Solare-inspired exponential ease curves, 3D tilt reveals, and clip-path apertures.
  */
 export function RevealOnScroll({
   children,
@@ -67,6 +67,19 @@ export function RevealOnScroll({
               transform: "translate3d(0, 0, 0) scale(1)",
             },
           ]
+        : variant === "flip-up"
+        ? [
+            {
+              opacity: 0,
+              transform:
+                "perspective(1100px) rotateX(18deg) translate3d(0, 26px, -24px)",
+            },
+            {
+              opacity: 1,
+              transform:
+                "perspective(1100px) rotateX(0deg) translate3d(0, 0, 0)",
+            },
+          ]
         : variant === "sprout"
         ? [
             { opacity: 0, transform: "translateY(22px) scale(0.96)" },
@@ -89,7 +102,7 @@ export function RevealOnScroll({
           observer.unobserve(entry.target);
 
           const anim = el.animate(keyframes, {
-            duration: variant === "clip-arch" ? 850 : 720,
+            duration: variant === "clip-arch" ? 850 : 750,
             delay: delayMs,
             easing: "cubic-bezier(0.19, 1, 0.22, 1)",
             fill: "both",
@@ -112,8 +125,57 @@ export function RevealOnScroll({
   return (
     <div
       ref={ref}
-      style={variant === "sprout" ? { transformOrigin: "bottom center" } : undefined}
+      style={
+        variant === "sprout" || variant === "flip-up"
+          ? { transformOrigin: "bottom center" }
+          : undefined
+      }
       className={className}
+    >
+      {children}
+    </div>
+  );
+}
+
+interface Tilt3DProps {
+  children: React.ReactNode;
+  maxDeg?: number;
+  className?: string;
+}
+
+/**
+ * Lightweight 3D perspective card tilt driven by pointer coordinates
+ * on desktop fine pointers. Keeps touch scrolling zero-overhead.
+ */
+export function Tilt3D({ children, maxDeg = 6, className = "" }: Tilt3DProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || prefersReducedMotion()) return;
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    const rx = (-py * maxDeg * 2).toFixed(2);
+    const ry = (px * maxDeg * 2).toFixed(2);
+    el.style.setProperty("--rx", `${rx}deg`);
+    el.style.setProperty("--ry", `${ry}deg`);
+  };
+
+  const handlePointerLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+  };
+
+  return (
+    <div
+      ref={ref}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className={`ag-tilt-card ${className}`}
     >
       {children}
     </div>

@@ -347,6 +347,24 @@ body {
   }
 }
 
+@keyframes ag-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ag-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
 .animate-ag-hero-card {
   animation: ag-hero-float-card 6.5s ease-in-out infinite;
 }
@@ -511,6 +529,61 @@ body {
   animation: ag-solare-scroll-two 2.2s var(--solare-ease) infinite;
 }
 
+.animate-ag-orbit-cw {
+  animation: ag-orbit-cw 42s linear infinite;
+}
+
+.animate-ag-orbit-ccw {
+  animation: ag-orbit-ccw 32s linear infinite;
+}
+
+.animate-ag-orbit-inner {
+  animation: ag-orbit-cw 26s linear infinite;
+}
+
+.ag-orbit-stage:hover .animate-ag-orbit-cw,
+.ag-orbit-stage:hover .animate-ag-orbit-ccw,
+.ag-orbit-stage:hover .animate-ag-orbit-inner {
+  animation-play-state: paused;
+}
+
+/* 3D Perspective Card & Arch Flip Utilities */
+.ag-perspective-1200 {
+  perspective: 1200px;
+}
+
+.ag-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.ag-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ag-rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.ag-solare-blinds {
+  background-image: repeating-linear-gradient(
+    118deg,
+    rgba(0, 101, 44, 0.045) 0px,
+    rgba(0, 101, 44, 0.045) 26px,
+    rgba(196, 237, 198, 0.14) 26px,
+    rgba(196, 237, 198, 0.14) 56px,
+    transparent 56px,
+    transparent 96px
+  );
+}
+
+.ag-tilt-card {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.65s var(--solare-ease),
+    box-shadow 0.65s var(--solare-ease);
+  will-change: transform;
+}
+
 .animate-ag-marquee-left {
   animation: ag-marquee-left 36s linear infinite;
 }
@@ -584,6 +657,9 @@ body {
   .animate-ag-solare-arch,
   .animate-ag-scroll-one,
   .animate-ag-scroll-two,
+  .animate-ag-orbit-cw,
+  .animate-ag-orbit-ccw,
+  .animate-ag-orbit-inner,
   .animate-ag-marquee-left,
   .animate-ag-marquee-right,
   .animate-ag-card-pop,

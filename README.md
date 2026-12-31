@@ -14,7 +14,7 @@ A direct farm-to-market produce exchange connecting verified smallholder coopera
 ## Application Routes
 
 ### Public & Authentication
-- `/` — Landing page featuring a split hero with layered harvest passes, dual-row hub/produce marquee, color-coded feature highlights, Grower vs Commercial Buyer portal breakdown (`#portals`), scroll-driven 3-step journey (`ThreeStepJourney`), regional weather belt outlook, interactive FAQ accordion, Monday digest signup, and view-only/authenticated Quick Order modal.
+- `/` — Landing page featuring a pointer-tracked 3D split hero pass stack with an arched sunlit backdrop, dual-row hub/produce marquee, `SolareStage3D` concentric orbital typography rings and 3D flip-to-reveal arch showcase, pointer-tilted color-coded feature highlights, Grower vs Commercial Buyer portal breakdown (`#portals`), scroll-driven 3-step journey (`ThreeStepJourney`), regional weather belt outlook, interactive FAQ accordion, Monday digest signup, and view-only/authenticated Quick Order modal.
 - `/produce` — Standalone public Produce Market view with no workspace side navigation bar; supports category filters and search in view-only mode for guests and requires account creation or login before completing transactions.
 - `/login` — Split sign-in portal with `Farmer` and `Buyer` role switching and password visibility toggle.
 - `/signup` — 2-step onboarding flow (`Step 1` account & role selection, `Step 2` farmer cooperative or buyer sourcing setup persisted directly into active profile state).
@@ -48,7 +48,8 @@ A direct farm-to-market produce exchange connecting verified smallholder coopera
 - `src/components/PortalShell.tsx` — Fixed desktop `#00652c` emerald sidebar, sticky mobile header, RBAC access-control guard, live weather badge, and in-app notification drawer wrapping farmer, buyer, and administrator routes.
 - `src/components/ListingDetailModal.tsx` — Detailed produce inspection modal showing verification status, SVG price-trend sparkline, hub weather advisory, contact-privacy protection banner, pickup slots, buyer reviews, and moderation reporting.
 - `src/components/QuickOrderModal.tsx` — Reusable crate quantity, farmer pickup slot selector, and order request submission modal.
-- `src/components/LandingMotion.tsx` — Lightweight `RevealOnScroll` (Web Animations API) and `CountUpMetric` (`IntersectionObserver` + `requestAnimationFrame`) helpers that keep SSR content visible if JavaScript is disabled.
+- `src/components/LandingMotion.tsx` — Lightweight `RevealOnScroll` (Web Animations API, including 3D `flip-up` perspective reveals), pointer-tracked `Tilt3D`, and `CountUpMetric` (`IntersectionObserver` + `requestAnimationFrame`) helpers that keep SSR content visible if JavaScript is disabled.
+- `src/components/SolareStage3D.tsx` — Interactive 3D orbital typography rings (`SVG <textPath>`) on a pointer-tilted 3D plane paired with a hover/tap 180-degree 3D flip-to-reveal sunlit harvest sanctuary arch card.
 - `src/components/ThreeStepJourney.tsx` — Scroll-progress dotted truck route paired with numbered 3-step cards (horizontal curve on `md+`, vertical rail on mobile).
 - `src/data/agrilink.ts` — Seed listings, weather hub forecasts (`WEATHER_HUBS`), initial farmer/buyer data, and hub directories.
 

@@ -19,7 +19,8 @@ import {
   Truck,
   X,
 } from "lucide-react";
-import { CountUpMetric, RevealOnScroll } from "@/components/LandingMotion";
+import { CountUpMetric, RevealOnScroll, Tilt3D } from "@/components/LandingMotion";
+import { SolareStage3D } from "@/components/SolareStage3D";
 import { AgrilinkLogo } from "@/components/AgrilinkLogo";
 import { useAgrilink } from "@/components/AgrilinkStore";
 import { ThreeStepJourney } from "@/components/ThreeStepJourney";
@@ -260,6 +261,31 @@ export default function HomePage() {
     {}
   );
   const horizonRef = useRef<HTMLDivElement>(null);
+  const heroStageRef = useRef<HTMLDivElement>(null);
+
+  const handleHeroStageMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const el = heroStageRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.setProperty("--hrx", `${(-ny * 10).toFixed(2)}deg`);
+    el.style.setProperty("--hry", `${(nx * 12).toFixed(2)}deg`);
+  };
+
+  const handleHeroStageLeave = () => {
+    const el = heroStageRef.current;
+    if (!el) return;
+    el.style.setProperty("--hrx", "0deg");
+    el.style.setProperty("--hry", "0deg");
+  };
 
   useEffect(() => {
     let rafId = 0;
@@ -647,9 +673,33 @@ export default function HomePage() {
 
             {/* Layered Tilted Harvest Pass Stack (Every Card with Real Sharp Crop Photography) */}
             <div className="lg:col-span-6">
-              <div className="relative mx-auto flex min-h-[330px] max-w-[520px] items-center justify-center py-2 sm:min-h-[430px] sm:py-4">
-                {/* Left tilted terracotta pass */}
-                <div className="animate-ag-hero-fan-left absolute left-1 top-2 z-10 sm:left-2 sm:top-4">
+              <div
+                onPointerMove={handleHeroStageMove}
+                onPointerLeave={handleHeroStageLeave}
+                className="ag-perspective-1200 relative mx-auto flex min-h-[330px] max-w-[520px] items-center justify-center py-2 sm:min-h-[430px] sm:py-4"
+              >
+                <div
+                  ref={heroStageRef}
+                  style={{
+                    transform:
+                      "rotateX(var(--hrx, 0deg)) rotateY(var(--hry, 0deg))",
+                    transition: "transform 0.55s cubic-bezier(0.19, 1, 0.22, 1)",
+                  }}
+                  className="ag-preserve-3d relative flex min-h-[330px] w-full items-center justify-center sm:min-h-[430px]"
+                >
+                  {/* Sunlit architectural Arch backdrop plane behind cards */}
+                  <div
+                    aria-hidden="true"
+                    style={{ transform: "translateZ(-24px)" }}
+                    className="ag-solare-blinds pointer-events-none absolute inset-x-10 bottom-2 top-3 rounded-t-[240px] rounded-b-[28px] border border-[#00652c]/12 opacity-65 shadow-[inset_0_0_32px_rgba(255,255,255,0.7)] sm:inset-x-12"
+                  />
+
+                  {/* Left tilted terracotta pass */}
+                  <div
+                    style={{ transform: "translateZ(14px)" }}
+                    className="ag-preserve-3d absolute left-1 top-2 z-10 sm:left-2 sm:top-4"
+                  >
+                    <div className="animate-ag-hero-fan-left">
                   <button
                     type="button"
                     onClick={() => openQuickRequestById("pepper")}
@@ -670,10 +720,15 @@ export default function HomePage() {
                       GH₵ 42 · 15 kg
                     </p>
                   </button>
-                </div>
+                    </div>
+                  </div>
 
-                {/* Right tilted mint pass */}
-                <div className="animate-ag-hero-fan-right absolute right-1 top-1 z-10 sm:right-2 sm:top-3">
+                  {/* Right tilted mint pass */}
+                  <div
+                    style={{ transform: "translateZ(24px)" }}
+                    className="ag-preserve-3d absolute right-1 top-1 z-10 sm:right-2 sm:top-3"
+                  >
+                    <div className="animate-ag-hero-fan-right">
                   <button
                     type="button"
                     onClick={() => openQuickRequestById("apem-plantains")}
@@ -694,10 +749,15 @@ export default function HomePage() {
                       GH₵ 110 · 50 kg
                     </p>
                   </button>
-                </div>
+                    </div>
+                  </div>
 
-                {/* Center elevated foreground harvest pass with Solare arch clip reveal */}
-                <div className="animate-ag-hero-card relative z-20 mt-20 w-[206px] rounded-[22px] border border-[#becabc]/60 bg-white p-3.5 shadow-[0_26px_54px_rgba(13,34,22,0.16)] min-[390px]:w-[228px] sm:mt-24 sm:w-[290px] sm:rounded-[26px] sm:p-5">
+                  {/* Center elevated foreground harvest pass with Solare arch clip reveal */}
+                  <div
+                    style={{ transform: "translateZ(52px)" }}
+                    className="ag-preserve-3d relative z-20 mt-20 sm:mt-24"
+                  >
+                    <div className="animate-ag-hero-card w-[206px] rounded-[22px] border border-[#becabc]/60 bg-white p-3.5 shadow-[0_26px_54px_rgba(13,34,22,0.16)] min-[390px]:w-[228px] sm:w-[290px] sm:rounded-[26px] sm:p-5">
                   <div className="animate-ag-solare-arch relative h-[108px] w-full overflow-hidden rounded-[16px] bg-[#f4f4ef] sm:h-[150px] sm:rounded-[18px]">
                     <img
                       src="/assets/figma/ebe7ec1f2aaa0ef1.png"
@@ -730,6 +790,8 @@ export default function HomePage() {
                   >
                     Request crate
                   </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -821,12 +883,15 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* 3b. Casa di Solare Inspired 3D Kinetic Orbital Typography & Arch Sanctuary Reveal */}
+        <SolareStage3D />
+
         {/* 4. Everything You Need to Trade (4 Bold Color-Blocked Feature Bento Cards) */}
         <section
           id="features"
           className="mx-auto w-full max-w-[1280px] px-4 pb-10 pt-14 sm:px-6 sm:pb-14 sm:pt-20"
         >
-          <RevealOnScroll>
+          <RevealOnScroll variant="flip-up">
             <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-[#1a1c19] sm:text-[42px] sm:leading-[48px]">
               Everything you need to harvest &amp; buy.
             </h2>
@@ -845,9 +910,10 @@ export default function HomePage() {
                     )
                   }
                 >
-                  <div
-                    className={`group flex h-full min-h-[205px] flex-col justify-between rounded-[24px] p-6 shadow-xs transition-transform duration-300 hover:-translate-y-1.5 ${card.bg} ${card.text}`}
-                  >
+                  <Tilt3D maxDeg={6} className="h-full">
+                    <div
+                      className={`group flex h-full min-h-[205px] flex-col justify-between rounded-[24px] p-6 shadow-xs transition-transform duration-300 hover:-translate-y-1.5 ${card.bg} ${card.text}`}
+                    >
                     <div className="flex items-start justify-between">
                       <h3 className="font-display text-[22px] font-bold leading-[27px]">
                         {card.title}
@@ -864,7 +930,8 @@ export default function HomePage() {
                     <p className={`mt-5 text-[14px] leading-[21px] ${card.muted}`}>
                       {card.description}
                     </p>
-                  </div>
+                    </div>
+                  </Tilt3D>
                 </RevealOnScroll>
               );
             })}
@@ -876,7 +943,7 @@ export default function HomePage() {
           id="portals"
           className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-4 py-12 sm:px-6 sm:py-16"
         >
-          <RevealOnScroll>
+          <RevealOnScroll variant="flip-up">
             <div className="max-w-[680px]">
               <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00652c]">
                 Two Portals · One Standard
@@ -894,7 +961,8 @@ export default function HomePage() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
             {/* Grower Portal Card */}
             <RevealOnScroll variant="sprout" className="h-full">
-              <div className="group flex h-full flex-col justify-between rounded-[26px] border border-[#becabc]/75 bg-white p-6 shadow-[0_8px_24px_rgba(13,34,22,0.04)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#00652c]/35 hover:shadow-[0_18px_40px_rgba(13,34,22,0.09)] sm:p-9">
+              <Tilt3D maxDeg={4} className="h-full">
+                <div className="group flex h-full flex-col justify-between rounded-[26px] border border-[#becabc]/75 bg-white p-6 shadow-[0_8px_24px_rgba(13,34,22,0.04)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#00652c]/35 hover:shadow-[0_18px_40px_rgba(13,34,22,0.09)] sm:p-9">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="rounded-full bg-[#e4f5ea] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#00652c]">
@@ -952,12 +1020,14 @@ export default function HomePage() {
                     Grower sign in
                   </Link>
                 </div>
-              </div>
+                </div>
+              </Tilt3D>
             </RevealOnScroll>
 
             {/* Buyer Exchange Card */}
             <RevealOnScroll variant="sprout" delayMs={100} className="h-full">
-              <div className="group flex h-full flex-col justify-between rounded-[26px] bg-[#00652c] p-6 text-white shadow-[0_14px_34px_rgba(0,101,44,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_22px_48px_rgba(0,101,44,0.26)] sm:p-9">
+              <Tilt3D maxDeg={4} className="h-full">
+                <div className="group flex h-full flex-col justify-between rounded-[26px] bg-[#00652c] p-6 text-white shadow-[0_14px_34px_rgba(0,101,44,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_22px_48px_rgba(0,101,44,0.26)] sm:p-9">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#c4edc6]">
@@ -1016,7 +1086,8 @@ export default function HomePage() {
                     Create buyer account
                   </Link>
                 </div>
-              </div>
+                </div>
+              </Tilt3D>
             </RevealOnScroll>
           </div>
         </section>
@@ -1026,7 +1097,7 @@ export default function HomePage() {
           id="how-it-works"
           className="mx-auto w-full max-w-[1280px] px-4 py-12 sm:px-6 sm:py-16"
         >
-          <RevealOnScroll>
+          <RevealOnScroll variant="flip-up">
             <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-[#1a1c19] sm:text-[42px] sm:leading-[48px]">
               Live in 3 steps.
             </h2>
