@@ -6,7 +6,6 @@ import "./globals.css";
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
 });
 
 const instrumentSans = Instrument_Sans({

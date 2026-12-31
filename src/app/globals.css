@@ -307,40 +307,208 @@ body {
   animation: ag-badge-icon 5.2s ease-in-out 0.7s infinite;
 }
 
+/* Solare-inspired exponential deceleration easing */
+:root {
+  --solare-ease: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@keyframes ag-solare-arch {
+  0% {
+    clip-path: inset(8% 4% 0% 4% round 999px 999px 18px 18px);
+    transform: scale(1.06);
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 0% round 18px);
+    transform: scale(1);
+  }
+}
+
+@keyframes ag-solare-scroll-one {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  45%,
+  100% {
+    transform: translateY(130%);
+    opacity: 0;
+  }
+}
+
+@keyframes ag-solare-scroll-two {
+  0%,
+  45% {
+    transform: translateY(-130%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
 .animate-ag-hero-card {
   animation: ag-hero-float-card 6.5s ease-in-out infinite;
 }
 
 .animate-ag-hero-fan-left {
-  animation: ag-hero-fan-left 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  animation: ag-hero-fan-left 0.82s var(--solare-ease) 0.16s both;
 }
 
 .animate-ag-hero-fan-right {
-  animation: ag-hero-fan-right 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+  animation: ag-hero-fan-right 0.82s var(--solare-ease) 0.26s both;
 }
 
-.ag-nav-link {
+.animate-ag-solare-arch {
+  animation: ag-solare-arch 1.05s var(--solare-ease) 0.18s both;
+}
+
+/* Solare navigation link with expanding emerald indicator dot */
+.solare-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.45s ease-out, transform 0.75s var(--solare-ease);
+}
+
+.solare-link::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 0;
+  border-radius: 9999px;
+  background-color: var(--ag-primary);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.65s var(--solare-ease),
+    opacity 0.4s ease-out,
+    margin-right 0.65s var(--solare-ease);
+}
+
+.solare-link:hover,
+.solare-link:focus-visible {
+  color: var(--ag-primary);
+}
+
+.solare-link:hover::before,
+.solare-link:focus-visible::before {
+  transform: scale(1);
+  opacity: 1;
+  margin-right: 7px;
+}
+
+/* Solare signature morphing pill button with twin sliding arrows */
+.solare-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  transition: transform 0.65s var(--solare-ease),
+    box-shadow 0.65s var(--solare-ease);
+}
+
+.solare-btn__body {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 9999px;
+  clip-path: inset(0 0 0 0 round 9999px);
+  transition: clip-path 0.75s var(--solare-ease),
+    background-color 0.45s ease-out;
+}
+
+.solare-btn__circle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  clip-path: inset(0 round 9999px);
+  transition: transform 0.75s var(--solare-ease),
+    clip-path 0.75s var(--solare-ease),
+    background-color 0.45s ease-out;
+}
+
+.solare-btn:hover .solare-btn__circle,
+.solare-btn:focus-visible .solare-btn__circle {
+  transform: translateX(-4px) scale(0.92);
+  clip-path: inset(1px round 9999px);
+}
+
+.solare-btn__arrow {
+  transition: transform 0.65s var(--solare-ease);
+}
+
+.solare-btn__arrow--primary {
+  transition-delay: 0.08s;
+}
+
+.solare-btn:hover .solare-btn__arrow--primary,
+.solare-btn:focus-visible .solare-btn__arrow--primary {
+  transform: translateX(150%);
+  transition-delay: 0s;
+}
+
+.solare-btn__arrow--secondary {
+  position: absolute;
+  transform: translateX(-150%);
+  transition-delay: 0s;
+}
+
+.solare-btn:hover .solare-btn__arrow--secondary,
+.solare-btn:focus-visible .solare-btn__arrow--secondary {
+  transform: translateX(0);
+  transition-delay: 0.08s;
+}
+
+/* Solare variable font weight morph */
+.solare-word-morph {
+  display: inline-block;
+  font-variation-settings: "wght" 700;
+  transition: font-variation-settings 0.75s var(--solare-ease),
+    transform 0.75s var(--solare-ease),
+    color 0.45s ease-out;
+}
+
+.solare-word-morph:hover {
+  font-variation-settings: "wght" 900;
+  transform: translateY(-2px);
+}
+
+/* Solare row glide with hidden leading icon slide-in */
+.solare-item {
   position: relative;
 }
 
-.ag-nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 2px;
-  border-radius: 9999px;
-  background-color: var(--ag-primary);
-  transform: scaleX(0);
-  transform-origin: right center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+.solare-item__lead {
+  transition: transform 0.7s var(--solare-ease),
+    opacity 0.5s ease-out;
 }
 
-.ag-nav-link:hover::after,
-.ag-nav-link:focus-visible::after {
-  transform: scaleX(1);
-  transform-origin: left center;
+.solare-item__text {
+  transition: transform 0.7s var(--solare-ease);
+}
+
+@media (min-width: 640px) {
+  .solare-item:hover .solare-item__text {
+    transform: translateX(8px);
+  }
+  .solare-item:hover .solare-item__lead {
+    transform: scale(1.18) rotate(-4deg);
+  }
+}
+
+.animate-ag-scroll-one {
+  animation: ag-solare-scroll-one 2.2s var(--solare-ease) infinite;
+}
+
+.animate-ag-scroll-two {
+  animation: ag-solare-scroll-two 2.2s var(--solare-ease) infinite;
 }
 
 .animate-ag-marquee-left {
@@ -413,6 +581,9 @@ body {
   .animate-ag-hero-card,
   .animate-ag-hero-fan-left,
   .animate-ag-hero-fan-right,
+  .animate-ag-solare-arch,
+  .animate-ag-scroll-one,
+  .animate-ag-scroll-two,
   .animate-ag-marquee-left,
   .animate-ag-marquee-right,
   .animate-ag-card-pop,

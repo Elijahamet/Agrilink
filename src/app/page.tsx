@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowDown,
   ArrowRight,
   Check,
   ChevronRight,
@@ -258,13 +259,47 @@ export default function HomePage() {
   const [revealedTrust, setRevealedTrust] = useState<Record<string, boolean>>(
     {}
   );
+  const horizonRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    let rafId = 0;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      if (reduced || rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        if (horizonRef.current) {
+          const progress = Math.min(1, y / 600);
+          horizonRef.current.style.transform = `translate3d(-50%, ${Math.round(
+            progress * 36
+          )}px, 0) scale(${(1 + progress * 0.24).toFixed(3)})`;
+        }
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
+
+  const handleSpotlightMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty(
+      "--mx",
+      `${Math.round(e.clientX - rect.left)}px`
+    );
+    e.currentTarget.style.setProperty(
+      "--my",
+      `${Math.round(e.clientY - rect.top)}px`
+    );
+  };
 
   useEffect(() => {
     if (!menuOverlayOpen) return;
@@ -307,25 +342,25 @@ export default function HomePage() {
           <nav className="hidden items-center gap-7 lg:flex">
             <Link
               href="/produce"
-              className="ag-nav-link text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
+              className="solare-link text-[14px] font-semibold text-[#3f493f]"
             >
               Produce Market
             </Link>
             <a
               href="#features"
-              className="ag-nav-link text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
+              className="solare-link text-[14px] font-semibold text-[#3f493f]"
             >
               Features
             </a>
             <a
               href="#how-it-works"
-              className="ag-nav-link text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
+              className="solare-link text-[14px] font-semibold text-[#3f493f]"
             >
               How it works
             </a>
             <a
               href="#faq"
-              className="ag-nav-link text-[14px] font-semibold text-[#3f493f] transition-colors hover:text-[#00652c]"
+              className="solare-link text-[14px] font-semibold text-[#3f493f]"
             >
               FAQ
             </a>
@@ -460,13 +495,21 @@ export default function HomePage() {
       )}
 
       <main className="w-full">
-        {/* 2. Hero Split Section with Layered Tilted Harvest Pass Stack */}
+        {/* 2. Hero Split Section with Solare Horizon Halo & Layered Harvest Stack */}
         <section className="relative overflow-hidden pb-12 pt-8 sm:pb-16 sm:pt-14">
-          {/* Ambient drifting botanical leaves */}
+          {/* Solare-inspired expanding horizon halo + ambient leaves */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 overflow-hidden"
           >
+            <div
+              ref={horizonRef}
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(196,237,198,0.65) 0%, rgba(178,231,210,0.28) 42%, rgba(244,244,239,0) 72%)",
+              }}
+              className="absolute left-1/2 top-4 h-[460px] w-[460px] -translate-x-1/2 rounded-full transition-transform duration-300 ease-out sm:left-[72%] sm:top-[-40px] sm:h-[680px] sm:w-[680px]"
+            />
             <svg
               viewBox="0 0 22 22"
               fill="none"
@@ -508,7 +551,8 @@ export default function HomePage() {
               <h1 className="font-display text-[34px] font-extrabold leading-[39px] tracking-[-0.03em] text-[#1a1c19] min-[390px]:text-[40px] min-[390px]:leading-[44px] sm:text-[54px] sm:leading-[58px] lg:text-[62px] lg:leading-[64px]">
                 <span className="block overflow-hidden">
                   <span className="animate-ag-line-rise block">
-                    Fresh harvests,
+                    <span className="solare-word-morph">Fresh</span>{" "}
+                    <span className="solare-word-morph">harvests,</span>
                   </span>
                 </span>
                 <span className="block overflow-hidden">
@@ -516,7 +560,8 @@ export default function HomePage() {
                     style={{ animationDelay: "100ms" }}
                     className="animate-ag-line-rise block"
                   >
-                    direct from
+                    <span className="solare-word-morph">direct</span>{" "}
+                    <span className="solare-word-morph">from</span>
                   </span>
                 </span>
                 <span className="block overflow-hidden">
@@ -524,7 +569,8 @@ export default function HomePage() {
                     style={{ animationDelay: "200ms" }}
                     className="animate-ag-line-rise block text-[#00652c]"
                   >
-                    verified farms.
+                    <span className="solare-word-morph">verified</span>{" "}
+                    <span className="solare-word-morph">farms.</span>
                   </span>
                 </span>
               </h1>
@@ -544,20 +590,20 @@ export default function HomePage() {
               >
                 <Link
                   href="/produce"
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#00652c] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_6px_18px_rgba(0,101,44,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005223]"
+                  className="solare-btn justify-between bg-[#00652c] py-1.5 pl-6 pr-1.5 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(0,101,44,0.24)] hover:bg-[#005223]"
                 >
-                  <span>Browse produce</span>
-                  <img
-                    src="/assets/figma/e57d47dae8d82e14.svg"
-                    alt=""
-                    width={18}
-                    height={18}
-                    className="h-[18px] w-[18px] transition-transform duration-200 group-hover:translate-x-1"
-                  />
+                  <span className="py-2 pr-4">Browse produce</span>
+                  <span className="solare-btn__circle size-10 shrink-0 bg-[#c4edc6] text-[#00652c]">
+                    <ArrowRight className="solare-btn__arrow solare-btn__arrow--primary h-4 w-4" />
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="solare-btn__arrow solare-btn__arrow--secondary h-4 w-4"
+                    />
+                  </span>
                 </Link>
                 <Link
                   href="/signup?role=farmer"
-                  className="inline-flex items-center justify-center rounded-full border border-[#1a1c19] bg-white px-7 py-3.5 text-[15px] font-semibold text-[#1a1c19] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e4f5ea]"
+                  className="inline-flex items-center justify-center rounded-full border border-[#1a1c19] bg-white px-7 py-3.5 text-[15px] font-semibold text-[#1a1c19] transition-all duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-0.5 hover:bg-[#e4f5ea]"
                 >
                   List a harvest
                 </Link>
@@ -650,9 +696,9 @@ export default function HomePage() {
                   </button>
                 </div>
 
-                {/* Center elevated foreground harvest pass with sharp photograph */}
+                {/* Center elevated foreground harvest pass with Solare arch clip reveal */}
                 <div className="animate-ag-hero-card relative z-20 mt-20 w-[206px] rounded-[22px] border border-[#becabc]/60 bg-white p-3.5 shadow-[0_26px_54px_rgba(13,34,22,0.16)] min-[390px]:w-[228px] sm:mt-24 sm:w-[290px] sm:rounded-[26px] sm:p-5">
-                  <div className="relative h-[108px] w-full overflow-hidden rounded-[16px] bg-[#f4f4ef] sm:h-[150px] sm:rounded-[18px]">
+                  <div className="animate-ag-solare-arch relative h-[108px] w-full overflow-hidden rounded-[16px] bg-[#f4f4ef] sm:h-[150px] sm:rounded-[18px]">
                     <img
                       src="/assets/figma/ebe7ec1f2aaa0ef1.png"
                       alt="Farm workers harvesting fresh local produce"
@@ -687,6 +733,23 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Solare Twin-Chevron Scroll Cue */}
+          <div className="mx-auto mt-6 hidden max-w-[1280px] px-6 md:flex">
+            <a
+              href="#features"
+              className="group inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#3f493f] transition-colors hover:text-[#00652c]"
+            >
+              <span className="relative flex size-8 items-center justify-center overflow-hidden rounded-full border border-[#becabc] bg-white text-[#00652c] transition-colors group-hover:border-[#00652c] group-hover:bg-[#e4f5ea]">
+                <ArrowDown className="animate-ag-scroll-one h-3.5 w-3.5" />
+                <ArrowDown
+                  aria-hidden="true"
+                  className="animate-ag-scroll-two absolute h-3.5 w-3.5"
+                />
+              </span>
+              <span>Scroll to explore</span>
+            </a>
           </div>
         </section>
 
@@ -859,10 +922,10 @@ export default function HomePage() {
                     ].map((point) => (
                       <li
                         key={point}
-                        className="flex items-start gap-3 py-3.5 leading-[21px] transition-all duration-200 hover:pl-1.5"
+                        className="solare-item flex items-start gap-3 py-3.5 leading-[21px]"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#00652c]" />
-                        <span>{point}</span>
+                        <Check className="solare-item__lead mt-0.5 h-4 w-4 shrink-0 text-[#00652c]" />
+                        <span className="solare-item__text">{point}</span>
                       </li>
                     ))}
                   </ul>
@@ -871,10 +934,16 @@ export default function HomePage() {
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#f4f4ef] pt-6">
                   <Link
                     href="/signup?role=farmer"
-                    className="group/btn inline-flex items-center gap-2 rounded-full bg-[#00652c] px-6 py-3 text-[14px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005223]"
+                    className="solare-btn justify-between bg-[#00652c] py-1.5 pl-5 pr-1.5 text-[14px] font-semibold text-white hover:bg-[#005223]"
                   >
-                    <span>Start as a farmer</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
+                    <span className="py-1.5 pr-3">Start as a farmer</span>
+                    <span className="solare-btn__circle size-8 shrink-0 bg-[#c4edc6] text-[#00652c]">
+                      <ArrowRight className="solare-btn__arrow solare-btn__arrow--primary h-4 w-4" />
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="solare-btn__arrow solare-btn__arrow--secondary h-4 w-4"
+                      />
+                    </span>
                   </Link>
                   <Link
                     href="/login?role=farmer"
@@ -917,10 +986,10 @@ export default function HomePage() {
                     ].map((point) => (
                       <li
                         key={point}
-                        className="flex items-start gap-3 py-3.5 leading-[21px] transition-all duration-200 hover:pl-1.5"
+                        className="solare-item flex items-start gap-3 py-3.5 leading-[21px]"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#c4edc6]" />
-                        <span>{point}</span>
+                        <Check className="solare-item__lead mt-0.5 h-4 w-4 shrink-0 text-[#c4edc6]" />
+                        <span className="solare-item__text">{point}</span>
                       </li>
                     ))}
                   </ul>
@@ -929,10 +998,16 @@ export default function HomePage() {
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
                   <Link
                     href="/produce"
-                    className="group/btn inline-flex items-center gap-2 rounded-full bg-[#c4edc6] px-6 py-3 text-[14px] font-semibold text-[#00652c] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
+                    className="solare-btn justify-between bg-[#c4edc6] py-1.5 pl-5 pr-1.5 text-[14px] font-semibold text-[#00652c] hover:bg-white"
                   >
-                    <span>Browse Produce Market</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
+                    <span className="py-1.5 pr-3">Browse Produce Market</span>
+                    <span className="solare-btn__circle size-8 shrink-0 bg-[#00652c] text-white">
+                      <ArrowRight className="solare-btn__arrow solare-btn__arrow--primary h-4 w-4" />
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="solare-btn__arrow solare-btn__arrow--secondary h-4 w-4"
+                      />
+                    </span>
                   </Link>
                   <Link
                     href="/signup?role=buyer"
@@ -965,9 +1040,21 @@ export default function HomePage() {
           id="regional-weather"
           className="mx-auto w-full max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14"
         >
-          <RevealOnScroll variant="fade-up">
-            <div className="rounded-[24px] bg-[#00652c] p-5 text-white shadow-[0_18px_40px_rgba(0,101,44,0.18)] sm:rounded-[28px] sm:p-12">
-              <div className="mx-auto max-w-[680px] text-center">
+          <RevealOnScroll variant="clip-arch">
+            <div
+              onPointerMove={handleSpotlightMove}
+              className="group/glow relative overflow-hidden rounded-[24px] bg-[#00652c] p-5 text-white shadow-[0_18px_40px_rgba(0,101,44,0.18)] sm:rounded-[28px] sm:p-12"
+            >
+              {/* Solare subtle atmospheric solar radiance following pointer */}
+              <div
+                aria-hidden="true"
+                style={{
+                  background:
+                    "radial-gradient(420px circle at var(--mx, 50%) var(--my, 35%), rgba(196, 237, 198, 0.16), transparent 70%)",
+                }}
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/glow:opacity-100"
+              />
+              <div className="relative z-10 mx-auto max-w-[680px] text-center">
                 <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-white sm:text-[44px] sm:leading-[50px]">
                   From Aburi to every market.
                 </h2>
@@ -1262,7 +1349,7 @@ export default function HomePage() {
 
         {/* 9. Bottom Emerald CTA Banner */}
         <section className="mx-auto w-full max-w-[1280px] px-4 pb-12 pt-4 sm:px-6 sm:pb-20">
-          <RevealOnScroll variant="sprout">
+          <RevealOnScroll variant="clip-arch">
             <div className="relative overflow-hidden rounded-[24px] bg-[#00652c] px-5 py-10 text-center text-white shadow-[0_18px_40px_rgba(0,101,44,0.16)] sm:rounded-[28px] sm:px-12 sm:py-16">
               <svg
                 aria-hidden="true"
@@ -1282,13 +1369,20 @@ export default function HomePage() {
               <div className="relative z-10 mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
                   href="/signup"
-                  className="rounded-full bg-[#c4edc6] px-7 py-3.5 text-[15px] font-semibold text-[#1a1c19] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
+                  className="solare-btn justify-between bg-[#c4edc6] py-1.5 pl-6 pr-1.5 text-[15px] font-semibold text-[#1a1c19] hover:bg-white"
                 >
-                  Create free account
+                  <span className="py-2 pr-4">Create free account</span>
+                  <span className="solare-btn__circle size-10 shrink-0 bg-[#00652c] text-white">
+                    <ArrowRight className="solare-btn__arrow solare-btn__arrow--primary h-4 w-4" />
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="solare-btn__arrow solare-btn__arrow--secondary h-4 w-4"
+                    />
+                  </span>
                 </Link>
                 <Link
                   href="/produce"
-                  className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-[15px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20"
+                  className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-[15px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-0.5 hover:bg-white/20"
                 >
                   Explore marketplace
                 </Link>
@@ -1303,7 +1397,10 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-8 px-4 sm:gap-10 sm:px-6 lg:flex-row lg:items-end">
           <div>
             <p className="font-display text-[30px] font-extrabold leading-none tracking-[-0.03em] text-[#c4edc6] sm:text-[54px]">
-              See you at pickup.
+              <span className="solare-word-morph">See</span>{" "}
+              <span className="solare-word-morph">you</span>{" "}
+              <span className="solare-word-morph">at</span>{" "}
+              <span className="solare-word-morph">pickup.</span>
             </p>
             <p className="mt-3 text-[13px] text-white/75 sm:mt-4">
               Agrilink Produce Exchange · Ghana Direct Farm-to-Market

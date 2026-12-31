@@ -9,7 +9,7 @@ function prefersReducedMotion(): boolean {
 
 interface RevealOnScrollProps {
   children: React.ReactNode;
-  variant?: "fade-up" | "sprout" | "slide-left";
+  variant?: "fade-up" | "sprout" | "slide-left" | "clip-arch";
   delayMs?: number;
   className?: string;
   onReveal?: () => void;
@@ -18,6 +18,7 @@ interface RevealOnScrollProps {
 /**
  * Progressively animates elements when entering the viewport while keeping
  * initial SSR/no-JS HTML completely visible (opacity: 1).
+ * Uses Solare-inspired exponential ease curves and aperture clip-paths.
  */
 export function RevealOnScroll({
   children,
@@ -48,16 +49,38 @@ export function RevealOnScroll({
 
     const rect = el.getBoundingClientRect();
     const isInitiallyBelowFold = rect.top > window.innerHeight * 0.94;
-    if (isInitiallyBelowFold) {
+    if (isInitiallyBelowFold && variant !== "clip-arch") {
       el.style.opacity = "0";
     }
 
-    const fromTransform =
-      variant === "sprout"
-        ? "translateY(22px) scale(0.96)"
+    const keyframes: Keyframe[] =
+      variant === "clip-arch"
+        ? [
+            {
+              opacity: 0.72,
+              clipPath: "inset(4% 3% 0% 3% round 46px)",
+              transform: "translate3d(0, 22px, 0) scale(0.98)",
+            },
+            {
+              opacity: 1,
+              clipPath: "inset(0% 0% 0% 0% round 28px)",
+              transform: "translate3d(0, 0, 0) scale(1)",
+            },
+          ]
+        : variant === "sprout"
+        ? [
+            { opacity: 0, transform: "translateY(22px) scale(0.96)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+          ]
         : variant === "slide-left"
-        ? "translateX(20px)"
-        : "translateY(16px)";
+        ? [
+            { opacity: 0, transform: "translateX(24px)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0)" },
+          ]
+        : [
+            { opacity: 0, transform: "translateY(18px)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0)" },
+          ];
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -65,18 +88,12 @@ export function RevealOnScroll({
           if (!entry.isIntersecting) continue;
           observer.unobserve(entry.target);
 
-          const anim = el.animate(
-            [
-              { opacity: 0, transform: fromTransform },
-              { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
-            ],
-            {
-              duration: variant === "sprout" ? 560 : 520,
-              delay: delayMs,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              fill: "both",
-            }
-          );
+          const anim = el.animate(keyframes, {
+            duration: variant === "clip-arch" ? 850 : 720,
+            delay: delayMs,
+            easing: "cubic-bezier(0.19, 1, 0.22, 1)",
+            fill: "both",
+          });
 
           anim.onfinish = () => {
             el.style.opacity = "";
@@ -85,7 +102,7 @@ export function RevealOnScroll({
           onRevealRef.current?.();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -20px 0px" }
     );
 
     observer.observe(el);
@@ -136,7 +153,7 @@ export function CountUpMetric({
 
       const tick = (now: number) => {
         const progress = Math.min(1, (now - start) / durationMs);
-        const eased = 1 - Math.pow(1 - progress, 3);
+        const eased = 1 - Math.pow(1 - progress, 4);
         setDisplay(Math.round(eased * target));
         if (progress < 1) {
           rafId = requestAnimationFrame(tick);
