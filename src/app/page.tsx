@@ -872,38 +872,50 @@ export default function HomePage() {
         </section>
 
         {/* 3. Full-Bleed Dual-Row Harvest & Hub Marquee */}
-        <section className="ag-marquee-track w-full overflow-hidden py-4">
-          {/* Row 1 scrolling left */}
-          <div className="flex w-max animate-ag-marquee-left gap-4 px-2">
-            {[...MARQUEE_ROW_ONE, ...MARQUEE_ROW_ONE].map((card, i) => (
-              <button
-                key={`r1-${i}`}
-                type="button"
-                onClick={() => openQuickRequestById(card.listingId)}
-                className={`flex min-w-[215px] flex-col justify-between rounded-[20px] p-4 text-left shadow-xs transition-transform duration-200 hover:-translate-y-1 sm:min-w-[270px] sm:p-5 ${card.bg}`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <span
-                    className={`font-mono-num text-[11px] font-semibold uppercase tracking-[0.04em] ${card.subClass}`}
-                  >
-                    {card.tag}
-                  </span>
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    className="size-11 shrink-0 rounded-[12px] object-cover shadow-xs sm:size-12"
-                  />
-                </div>
-                <div className="mt-4">
-                  <p className="font-display text-[18px] font-bold leading-snug sm:text-[19px]">
-                    {card.title}
-                  </p>
-                  <p className={`mt-1 text-[12px] ${card.subClass}`}>
-                    {card.sub}
-                  </p>
-                </div>
-              </button>
-            ))}
+        <section
+          ref={marqueeTrackRef}
+          className="ag-marquee-track ag-perspective-1200 w-full overflow-hidden py-5"
+        >
+          {/* Row 1 scrolling left with scroll-driven 3D tilt */}
+          <div
+            style={{
+              transform:
+                "perspective(1200px) rotateX(var(--mr-rx, 0deg)) translate3d(var(--mr-shift, 0px), 0, 0)",
+              transition: "transform 0.35s cubic-bezier(0.19, 1, 0.22, 1)",
+            }}
+            className="ag-preserve-3d"
+          >
+            <div className="flex w-max animate-ag-marquee-left gap-4 px-2">
+              {[...MARQUEE_ROW_ONE, ...MARQUEE_ROW_ONE].map((card, i) => (
+                <button
+                  key={`r1-${i}`}
+                  type="button"
+                  onClick={() => openQuickRequestById(card.listingId)}
+                  className={`ag-marquee-card-3d flex min-w-[215px] flex-col justify-between rounded-[20px] p-4 text-left shadow-xs sm:min-w-[270px] sm:p-5 ${card.bg}`}
+                >
+                  <div className="ag-preserve-3d flex items-start justify-between gap-2">
+                    <span
+                      className={`font-mono-num text-[11px] font-semibold uppercase tracking-[0.04em] ${card.subClass}`}
+                    >
+                      {card.tag}
+                    </span>
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      className="ag-depth-12 size-11 shrink-0 rounded-[12px] object-cover shadow-sm sm:size-12"
+                    />
+                  </div>
+                  <div className="ag-depth-12 mt-4">
+                    <p className="font-display text-[18px] font-bold leading-snug sm:text-[19px]">
+                      {card.title}
+                    </p>
+                    <p className={`mt-1 text-[12px] ${card.subClass}`}>
+                      {card.sub}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Row 2 scrolling right */}
