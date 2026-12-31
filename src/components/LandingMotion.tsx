@@ -320,16 +320,18 @@ interface CountUpMetricProps {
   target: number;
   suffix?: string;
   durationMs?: number;
+  repeat?: boolean;
 }
 
 /**
  * Renders the real target value in SSR/no-JS HTML, then counts up smoothly
- * once scrolled into view.
+ * once scrolled into view (replaying smoothly on scroll up/down when repeat=true).
  */
 export function CountUpMetric({
   target,
   suffix = "",
   durationMs = 950,
+  repeat = true,
 }: CountUpMetricProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [display, setDisplay] = useState(target);
@@ -345,6 +347,7 @@ export function CountUpMetric({
     const runCount = () => {
       if (hasAnimatedRef.current) return;
       hasAnimatedRef.current = true;
+      if (rafId) cancelAnimationFrame(rafId);
       const start = performance.now();
 
       const tick = (now: number) => {
@@ -363,12 +366,18 @@ export function CountUpMetric({
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            observer.unobserve(entry.target);
+            if (!repeat) {
+              observer.unobserve(entry.target);
+            }
             runCount();
+          } else if (repeat) {
+            hasAnimatedRef.current = false;
+            if (rafId) cancelAnimationFrame(rafId);
+            setDisplay(0);
           }
         }
       },
-      { threshold: 0.25 }
+      { threshold: [0, 0.25] }
     );
 
     observer.observe(el);
@@ -376,7 +385,7 @@ export function CountUpMetric({
       observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [target, durationMs]);
+  }, [target, durationMs, repeat]);
 
   return (
     <span ref={ref} className="tabular-nums">
