@@ -77,7 +77,7 @@ export function ThreeStepJourney({ steps }: ThreeStepJourneyProps) {
         clipRect.setAttribute("width", String(pt.x));
         truck.style.left = `${(pt.x / 1000) * 100}%`;
         truck.style.top = `${(pt.y / 56) * 100}%`;
-        truck.style.transform = `translate(-50%, -62%) rotate(${angle.toFixed(
+        truck.style.transform = `translate3d(-50%, -62%, 18px) rotate(${angle.toFixed(
           1
         )}deg)`;
         truck.style.opacity = progress > 0.02 ? "1" : "0.75";
@@ -91,10 +91,10 @@ export function ThreeStepJourney({ steps }: ThreeStepJourneyProps) {
         mobileTruckRef.current.style.top = `${progress * 100}%`;
       }
 
-      // Step arrival thresholds
+      // Step arrival thresholds sync bi-directionally (scroll down and scroll up)
       const nextStep =
         progress >= 0.88 ? 2 : progress >= 0.45 ? 1 : progress >= 0.08 ? 0 : -1;
-      if (nextStep > arrivedRef.current) {
+      if (nextStep !== arrivedRef.current) {
         arrivedRef.current = nextStep;
         setArrivedIndex(nextStep);
       }
