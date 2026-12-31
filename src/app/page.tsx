@@ -918,36 +918,45 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Row 2 scrolling right */}
-          <div className="mt-4 flex w-max animate-ag-marquee-right gap-4 px-2">
-            {[...MARQUEE_ROW_TWO, ...MARQUEE_ROW_TWO].map((card, i) => (
-              <Link
-                key={`r2-${i}`}
-                href="/produce"
-                className={`flex min-w-[215px] flex-col justify-between rounded-[20px] p-4 shadow-xs transition-transform duration-200 hover:-translate-y-1 sm:min-w-[270px] sm:p-5 ${card.bg}`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <span
-                    className={`font-mono-num text-[11px] font-semibold uppercase tracking-[0.04em] ${card.subClass}`}
-                  >
-                    {card.tag}
-                  </span>
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    className="size-11 shrink-0 rounded-[12px] object-cover shadow-xs sm:size-12"
-                  />
-                </div>
-                <div className="mt-4">
-                  <p className="font-display text-[18px] font-bold leading-snug sm:text-[19px]">
-                    {card.title}
-                  </p>
-                  <p className={`mt-1 text-[12px] ${card.subClass}`}>
-                    {card.sub}
-                  </p>
-                </div>
-              </Link>
-            ))}
+          {/* Row 2 scrolling right with counter-weighted 3D scroll tilt */}
+          <div
+            style={{
+              transform:
+                "perspective(1200px) rotateX(calc(var(--mr-rx, 0deg) * -0.75)) translate3d(calc(var(--mr-shift, 0px) * -1), 0, 0)",
+              transition: "transform 0.35s cubic-bezier(0.19, 1, 0.22, 1)",
+            }}
+            className="ag-preserve-3d mt-4"
+          >
+            <div className="flex w-max animate-ag-marquee-right gap-4 px-2">
+              {[...MARQUEE_ROW_TWO, ...MARQUEE_ROW_TWO].map((card, i) => (
+                <Link
+                  key={`r2-${i}`}
+                  href="/produce"
+                  className={`ag-marquee-card-3d flex min-w-[215px] flex-col justify-between rounded-[20px] p-4 shadow-xs sm:min-w-[270px] sm:p-5 ${card.bg}`}
+                >
+                  <div className="ag-preserve-3d flex items-start justify-between gap-2">
+                    <span
+                      className={`font-mono-num text-[11px] font-semibold uppercase tracking-[0.04em] ${card.subClass}`}
+                    >
+                      {card.tag}
+                    </span>
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      className="ag-depth-12 size-11 shrink-0 rounded-[12px] object-cover shadow-sm sm:size-12"
+                    />
+                  </div>
+                  <div className="ag-depth-12 mt-4">
+                    <p className="font-display text-[18px] font-bold leading-snug sm:text-[19px]">
+                      {card.title}
+                    </p>
+                    <p className={`mt-1 text-[12px] ${card.subClass}`}>
+                      {card.sub}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
