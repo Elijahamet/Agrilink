@@ -980,33 +980,45 @@ export default function HomePage() {
               return (
                 <RevealOnScroll
                   key={card.title}
+                  variant="tilt-in"
                   delayMs={idx * 90}
                   onReveal={() =>
                     setRevealedTrust((prev) =>
                       prev[card.key] ? prev : { ...prev, [card.key]: true }
                     )
                   }
+                  onExit={() =>
+                    setRevealedTrust((prev) =>
+                      prev[card.key] ? { ...prev, [card.key]: false } : prev
+                    )
+                  }
                 >
-                  <Tilt3D maxDeg={6} className="h-full">
+                  <Tilt3D
+                    maxDeg={7}
+                    elevatePx={12}
+                    className="h-full rounded-[24px]"
+                  >
                     <div
-                      className={`group flex h-full min-h-[205px] flex-col justify-between rounded-[24px] p-6 shadow-xs transition-transform duration-300 hover:-translate-y-1.5 ${card.bg} ${card.text}`}
+                      className={`ag-preserve-3d group flex h-full min-h-[205px] flex-col justify-between rounded-[24px] p-6 shadow-xs transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(13,34,22,0.12)] ${card.bg} ${card.text}`}
                     >
-                    <div className="flex items-start justify-between">
-                      <h3 className="font-display text-[22px] font-bold leading-[27px]">
-                        {card.title}
-                      </h3>
-                      <div className="ml-3 flex size-10 shrink-0 items-center justify-center rounded-full bg-white/95 shadow-xs">
-                        <FeatureIcon
-                          className={`h-5 w-5 ${card.iconColor} ${
-                            revealedTrust[card.key] ? card.iconAnim : ""
-                          }`}
-                          strokeWidth={2.1}
-                        />
+                      <div className="ag-preserve-3d ag-depth-20 flex items-start justify-between">
+                        <h3 className="font-display text-[22px] font-bold leading-[27px]">
+                          {card.title}
+                        </h3>
+                        <div className="ml-3 flex size-10 shrink-0 items-center justify-center rounded-full bg-white/95 shadow-sm">
+                          <FeatureIcon
+                            className={`h-5 w-5 ${card.iconColor} ${
+                              revealedTrust[card.key] ? card.iconAnim : ""
+                            }`}
+                            strokeWidth={2.1}
+                          />
+                        </div>
                       </div>
-                    </div>
-                    <p className={`mt-5 text-[14px] leading-[21px] ${card.muted}`}>
-                      {card.description}
-                    </p>
+                      <p
+                        className={`ag-depth-12 mt-5 text-[14px] leading-[21px] ${card.muted}`}
+                      >
+                        {card.description}
+                      </p>
                     </div>
                   </Tilt3D>
                 </RevealOnScroll>
