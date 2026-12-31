@@ -312,15 +312,23 @@ export function SolareStage3D() {
                 archFlipped ? "ag-rotate-y-180" : ""
               }`}
             >
-              {/* FRONT FACE: Sunlit Architectural Arch + Monogram */}
-              <div className="ag-backface-hidden ag-solare-blinds absolute inset-0 flex flex-col items-center justify-between overflow-hidden rounded-t-[220px] rounded-b-[28px] border border-[#00652c]/30 bg-white p-7 text-center shadow-[0_18px_44px_rgba(13,34,22,0.08)] sm:p-9">
-                <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#e4f5ea] px-3 py-1 font-mono-num text-[10px] font-semibold uppercase tracking-[0.08em] text-[#00652c]">
+              {/* FRONT FACE: Sunlit Architectural Arch + Stereoscopic Z-Depth Emblem */}
+              <div className="ag-backface-hidden ag-preserve-3d absolute inset-0 flex flex-col items-center justify-between rounded-t-[220px] rounded-b-[28px] border border-[#00652c]/30 bg-white p-7 text-center shadow-[0_18px_44px_rgba(13,34,22,0.08)] sm:p-9">
+                <div
+                  aria-hidden="true"
+                  className="ag-solare-blinds pointer-events-none absolute inset-0 overflow-hidden rounded-t-[220px] rounded-b-[28px]"
+                />
+                <span className="ag-depth-12 relative z-10 mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#e4f5ea] px-3 py-1 font-mono-num text-[10px] font-semibold uppercase tracking-[0.08em] text-[#00652c] shadow-xs">
                   Aburi Ridge · Est. 2026
                 </span>
 
-                {/* Oversized Geometric Emblem */}
-                <div className="relative flex size-36 items-center justify-center rounded-full border-2 border-dashed border-[#00652c]/30 bg-[#f4f4ef]/80 shadow-inner sm:size-44">
-                  <div className="flex size-24 items-center justify-center rounded-full bg-[#00652c] shadow-[0_14px_30px_rgba(0,101,44,0.28)] sm:size-28">
+                {/* Oversized Geometric 3D Emblem */}
+                <div className="ag-preserve-3d ag-depth-20 relative z-10 flex size-36 items-center justify-center rounded-full border-2 border-dashed border-[#00652c]/35 bg-[#f4f4ef]/85 shadow-inner sm:size-44">
+                  <div
+                    aria-hidden="true"
+                    className="animate-ag-orbit-ccw pointer-events-none absolute inset-1.5 rounded-full border border-dotted border-[#c5430f]/40"
+                  />
+                  <div className="ag-depth-32 flex size-24 items-center justify-center rounded-full bg-[#00652c] shadow-[0_18px_36px_rgba(0,101,44,0.34)] ring-4 ring-white/90 sm:size-28">
                     <img
                       src="/assets/figma/99c2f18bc8660db2.svg"
                       alt="Agrilink emblem"
@@ -331,7 +339,7 @@ export function SolareStage3D() {
                   </div>
                 </div>
 
-                <div>
+                <div className="ag-depth-12 relative z-10">
                   <p className="font-display text-[22px] font-extrabold text-[#1a1c19]">
                     Direct from Farm Gate
                   </p>
@@ -342,8 +350,8 @@ export function SolareStage3D() {
               </div>
 
               {/* BACK FACE: Emerald Harvest Field & Direct Market Action */}
-              <div className="ag-backface-hidden ag-rotate-y-180 absolute inset-0 flex flex-col justify-between overflow-hidden rounded-t-[220px] rounded-b-[28px] bg-[#00652c] p-5 text-white shadow-[0_22px_50px_rgba(0,101,44,0.28)] sm:p-6">
-                <div className="relative h-[220px] w-full overflow-hidden rounded-t-[200px] rounded-b-[18px] bg-[#005223] sm:h-[260px]">
+              <div className="ag-backface-hidden ag-preserve-3d ag-rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-t-[220px] rounded-b-[28px] bg-[#00652c] p-5 text-white shadow-[0_22px_50px_rgba(0,101,44,0.28)] sm:p-6">
+                <div className="ag-depth-20 relative h-[220px] w-full overflow-hidden rounded-t-[200px] rounded-b-[18px] bg-[#005223] shadow-lg sm:h-[260px]">
                   <img
                     src="/images/farmer-portrait.png"
                     alt="Verified Ghanaian farm cooperative"
@@ -355,7 +363,7 @@ export function SolareStage3D() {
                   </span>
                 </div>
 
-                <div className="px-2 text-center">
+                <div className="ag-depth-12 px-2 text-center">
                   <h3 className="font-display text-[20px] font-bold leading-tight text-white">
                     Standardized, Verified &amp; Traceable
                   </h3>
@@ -368,7 +376,7 @@ export function SolareStage3D() {
                 <Link
                   href="/produce"
                   onClick={(e) => e.stopPropagation()}
-                  className="solare-btn justify-between bg-[#c4edc6] py-1.5 pl-5 pr-1.5 text-[13px] font-semibold text-[#00652c] hover:bg-white"
+                  className="solare-btn ag-depth-20 justify-between bg-[#c4edc6] py-1.5 pl-5 pr-1.5 text-[13px] font-semibold text-[#00652c] hover:bg-white"
                 >
                   <span className="py-1.5 pr-3">Explore Produce Market</span>
                   <span className="solare-btn__circle size-8 shrink-0 bg-[#00652c] text-white">
