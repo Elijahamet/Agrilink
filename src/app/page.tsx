@@ -1602,79 +1602,83 @@ export default function HomePage() {
       </main>
 
       {/* Bold Editorial Footer (Normal Green) */}
-      <footer className="w-full bg-[#00652c] py-10 text-white sm:py-16">
+      <footer className="ag-perspective-1200 w-full bg-[#00652c] py-10 text-white sm:py-16">
         <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-8 px-4 sm:gap-10 sm:px-6 lg:flex-row lg:items-end">
-          <div>
-            <p className="font-display text-[30px] font-extrabold leading-none tracking-[-0.03em] text-[#c4edc6] sm:text-[54px]">
-              <span className="solare-word-morph">See</span>{" "}
-              <span className="solare-word-morph">you</span>{" "}
-              <span className="solare-word-morph">at</span>{" "}
-              <span className="solare-word-morph">pickup.</span>
-            </p>
-            <p className="mt-3 text-[13px] text-white/75 sm:mt-4">
-              Agrilink Produce Exchange · Ghana Direct Farm-to-Market
-            </p>
-          </div>
+          <RevealOnScroll variant="flip-up">
+            <div>
+              <p className="font-display text-[30px] font-extrabold leading-none tracking-[-0.03em] text-[#c4edc6] sm:text-[54px]">
+                <span className="solare-word-morph">See</span>{" "}
+                <span className="solare-word-morph">you</span>{" "}
+                <span className="solare-word-morph">at</span>{" "}
+                <span className="solare-word-morph">pickup.</span>
+              </p>
+              <p className="mt-3 text-[13px] text-white/75 sm:mt-4">
+                Agrilink Produce Exchange · Ghana Direct Farm-to-Market
+              </p>
+            </div>
+          </RevealOnScroll>
 
-          <div className="grid grid-cols-2 gap-6 text-[13px] sm:grid-cols-3 sm:gap-12">
-            <div className="flex flex-col gap-2">
-              <span className="font-semibold text-[#ffb399]">Market</span>
-              <Link
-                href="/produce"
-                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
-              >
-                Produce listings
-              </Link>
-              <Link
-                href="/buyer/pickups"
-                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
-              >
-                Pickup hubs
-              </Link>
-              <Link
-                href="/signup?role=farmer"
-                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
-              >
-                List a harvest
-              </Link>
+          <RevealOnScroll variant="depth-pop" delayMs={80}>
+            <div className="grid grid-cols-2 gap-6 text-[13px] sm:grid-cols-3 sm:gap-12">
+              <div className="flex flex-col gap-2">
+                <span className="font-semibold text-[#ffb399]">Market</span>
+                <Link
+                  href="/produce"
+                  className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                >
+                  Produce listings
+                </Link>
+                <Link
+                  href="/buyer/pickups"
+                  className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                >
+                  Pickup hubs
+                </Link>
+                <Link
+                  href="/signup?role=farmer"
+                  className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                >
+                  List a harvest
+                </Link>
+              </div>
+              <div className="flex flex-col gap-2">
+                <span className="font-semibold text-[#c4edc6]">Portals</span>
+                <Link
+                  href="/farmer"
+                  className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                >
+                  Farmer dashboard
+                </Link>
+                <Link
+                  href="/buyer"
+                  className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                >
+                  Buyer dashboard
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                >
+                  Sign in
+                </Link>
+              </div>
+              <div className="flex flex-col gap-2">
+                <span className="font-semibold text-[#b2e7d2]">Support</span>
+                <a
+                  href="#faq"
+                  className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                >
+                  FAQ
+                </a>
+                <a
+                  href="#regional-weather"
+                  className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                >
+                  Weather outlook
+                </a>
+              </div>
             </div>
-            <div className="flex flex-col gap-2">
-              <span className="font-semibold text-[#c4edc6]">Portals</span>
-              <Link
-                href="/farmer"
-                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
-              >
-                Farmer dashboard
-              </Link>
-              <Link
-                href="/buyer"
-                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
-              >
-                Buyer dashboard
-              </Link>
-              <Link
-                href="/login"
-                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
-              >
-                Sign in
-              </Link>
-            </div>
-            <div className="flex flex-col gap-2">
-              <span className="font-semibold text-[#b2e7d2]">Support</span>
-              <a
-                href="#faq"
-                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
-              >
-                FAQ
-              </a>
-              <a
-                href="#regional-weather"
-                className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
-              >
-                Weather outlook
-              </a>
-            </div>
-          </div>
+          </RevealOnScroll>
         </div>
       </footer>
 
