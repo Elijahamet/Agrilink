@@ -1214,32 +1214,39 @@ export default function HomePage() {
                 }}
                 className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/glow:opacity-100"
               />
-              <div className="relative z-10 mx-auto max-w-[680px] text-center">
-                <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-white sm:text-[44px] sm:leading-[50px]">
-                  From Aburi to every market.
-                </h2>
-                <p className="mt-3 text-[15px] leading-[24px] text-[#d3ffd5] sm:text-[17px]">
-                  Verified cooperatives, standardized crate weights, and
-                  weather-informed pickup planning across Ghana&apos;s agricultural
-                  corridors.
-                </p>
+              <ScrollDepth3D
+                tiltXDeg={4}
+                shiftY={10}
+                depthZ={18}
+                className="relative z-10 mx-auto max-w-[680px] text-center"
+              >
+                <RevealOnScroll variant="flip-up">
+                  <h2 className="font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-white sm:text-[44px] sm:leading-[50px]">
+                    From Aburi to every market.
+                  </h2>
+                  <p className="mt-3 text-[15px] leading-[24px] text-[#d3ffd5] sm:text-[17px]">
+                    Verified cooperatives, standardized crate weights, and
+                    weather-informed pickup planning across Ghana&apos;s agricultural
+                    corridors.
+                  </p>
+                </RevealOnScroll>
 
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+                <div className="ag-perspective-800 mt-6 flex flex-wrap items-center justify-center gap-2.5">
                   {REGIONAL_PILLS.map((hub, idx) => (
                     <RevealOnScroll
                       key={hub.name}
-                      variant="sprout"
+                      variant="depth-pop"
                       delayMs={idx * 45}
                     >
                       <span
-                        className={`inline-block rounded-full px-4 py-1.5 text-[13px] font-semibold shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.04] ${hub.style}`}
+                        className={`ag-marquee-card-3d inline-block rounded-full px-4 py-1.5 text-[13px] font-semibold shadow-xs ${hub.style}`}
                       >
                         {hub.name}
                       </span>
                     </RevealOnScroll>
                   ))}
                 </div>
-              </div>
+              </ScrollDepth3D>
 
               {/* Real Ghanaian Agriculture Corridor Gallery */}
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
