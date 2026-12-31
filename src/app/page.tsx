@@ -1548,7 +1548,7 @@ export default function HomePage() {
         </section>
 
         {/* 9. Bottom Emerald CTA Banner */}
-        <section className="mx-auto w-full max-w-[1280px] px-4 pb-12 pt-4 sm:px-6 sm:pb-20">
+        <section className="ag-perspective-1200 mx-auto w-full max-w-[1280px] px-4 pb-12 pt-4 sm:px-6 sm:pb-20">
           <RevealOnScroll variant="clip-arch">
             <div className="relative overflow-hidden rounded-[24px] bg-[#00652c] px-5 py-10 text-center text-white shadow-[0_18px_40px_rgba(0,101,44,0.16)] sm:rounded-[28px] sm:px-12 sm:py-16">
               <svg
@@ -1563,30 +1563,39 @@ export default function HomePage() {
                 />
               </svg>
 
-              <h2 className="relative z-10 font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-white sm:text-[44px] sm:leading-[50px]">
-                Ready to harvest &amp; trade direct?
-              </h2>
-              <div className="relative z-10 mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <Link
-                  href="/signup"
-                  className="solare-btn justify-between bg-[#c4edc6] py-1.5 pl-6 pr-1.5 text-[15px] font-semibold text-[#1a1c19] hover:bg-white"
-                >
-                  <span className="py-2 pr-4">Create free account</span>
-                  <span className="solare-btn__circle size-10 shrink-0 bg-[#00652c] text-white">
-                    <ArrowRight className="solare-btn__arrow solare-btn__arrow--primary h-4 w-4" />
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="solare-btn__arrow solare-btn__arrow--secondary h-4 w-4"
-                    />
-                  </span>
-                </Link>
-                <Link
-                  href="/produce"
-                  className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-[15px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-0.5 hover:bg-white/20"
-                >
-                  Explore marketplace
-                </Link>
-              </div>
+              <ScrollDepth3D
+                tiltXDeg={5}
+                shiftY={8}
+                depthZ={18}
+                className="ag-preserve-3d relative z-10"
+              >
+                <RevealOnScroll variant="depth-pop">
+                  <h2 className="ag-depth-12 font-display text-[26px] font-extrabold leading-[32px] tracking-[-0.03em] text-white sm:text-[44px] sm:leading-[50px]">
+                    Ready to harvest &amp; trade direct?
+                  </h2>
+                </RevealOnScroll>
+                <div className="ag-depth-20 mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  <Link
+                    href="/signup"
+                    className="solare-btn justify-between bg-[#c4edc6] py-1.5 pl-6 pr-1.5 text-[15px] font-semibold text-[#1a1c19] hover:bg-white"
+                  >
+                    <span className="py-2 pr-4">Create free account</span>
+                    <span className="solare-btn__circle size-10 shrink-0 bg-[#00652c] text-white">
+                      <ArrowRight className="solare-btn__arrow solare-btn__arrow--primary h-4 w-4" />
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="solare-btn__arrow solare-btn__arrow--secondary h-4 w-4"
+                      />
+                    </span>
+                  </Link>
+                  <Link
+                    href="/produce"
+                    className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-[15px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-0.5 hover:bg-white/20"
+                  >
+                    Explore marketplace
+                  </Link>
+                </div>
+              </ScrollDepth3D>
             </div>
           </RevealOnScroll>
         </section>
