@@ -1301,57 +1301,65 @@ export default function HomePage() {
               </div>
 
               {/* Live Weather Hub Outlook */}
-              <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
+              <div className="ag-perspective-1200 mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
                 {WEATHER_HUBS.map((hub, idx) => (
                   <RevealOnScroll
                     key={hub.name}
-                    variant="slide-left"
+                    variant="depth-pop"
                     delayMs={idx * 85}
                   >
-                    <div
-                      className={`flex h-full items-center justify-between gap-3 rounded-[18px] p-4 transition-transform duration-200 hover:-translate-y-0.5 ${
-                        hub.alert
-                          ? "bg-[#c5430f] text-white"
-                          : "bg-[#005223] text-white"
-                      }`}
+                    <Tilt3D
+                      maxDeg={6}
+                      elevatePx={10}
+                      className="h-full rounded-[18px]"
                     >
-                      <div className="flex items-center gap-3">
-                        <div className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-white">
-                          <img
-                            src={hub.icon}
-                            alt=""
-                            width={18}
-                            height={18}
-                            className={`h-[18px] w-[18px] ${
-                              hub.alert ? "" : "animate-ag-sun-spin-desktop"
-                            }`}
-                          />
-                          {hub.alert && (
-                            <div
-                              aria-hidden="true"
-                              className="pointer-events-none absolute -bottom-1.5 left-1.5 flex gap-[3px]"
-                            >
-                              <span className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#fff1ed]" />
-                              <span
-                                style={{ animationDelay: "0.35s" }}
-                                className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#fff1ed]"
-                              />
-                            </div>
-                          )}
+                      <div
+                        className={`ag-preserve-3d flex h-full items-center justify-between gap-3 rounded-[18px] p-4 shadow-sm transition-shadow duration-200 hover:shadow-lg ${
+                          hub.alert
+                            ? "bg-[#c5430f] text-white"
+                            : "bg-[#005223] text-white"
+                        }`}
+                      >
+                        <div className="ag-preserve-3d flex items-center gap-3">
+                          <div className="ag-depth-20 relative flex size-8 shrink-0 items-center justify-center rounded-full bg-white shadow-xs">
+                            <img
+                              src={hub.icon}
+                              alt=""
+                              width={18}
+                              height={18}
+                              className={`h-[18px] w-[18px] ${
+                                hub.alert ? "" : "animate-ag-sun-spin-desktop"
+                              }`}
+                            />
+                            {hub.alert && (
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -bottom-1.5 left-1.5 flex gap-[3px]"
+                              >
+                                <span className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#fff1ed]" />
+                                <span
+                                  style={{ animationDelay: "0.35s" }}
+                                  className="animate-ag-raindrop h-[4px] w-[1.5px] rounded-full bg-[#fff1ed]"
+                                />
+                              </div>
+                            )}
+                          </div>
+                          <div className="ag-depth-12">
+                            <p className="text-[14px] font-semibold">
+                              {hub.name}
+                            </p>
+                            <p className="font-mono-num text-[12px] text-white/85">
+                              {hub.forecast}
+                            </p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="text-[14px] font-semibold">{hub.name}</p>
-                          <p className="font-mono-num text-[12px] text-white/85">
-                            {hub.forecast}
-                          </p>
-                        </div>
+                        {hub.alert && (
+                          <span className="ag-depth-20 shrink-0 rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold">
+                            Load early
+                          </span>
+                        )}
                       </div>
-                      {hub.alert && (
-                        <span className="shrink-0 rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold">
-                          Load early
-                        </span>
-                      )}
-                    </div>
+                    </Tilt3D>
                   </RevealOnScroll>
                 ))}
               </div>
